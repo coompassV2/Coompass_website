@@ -107,10 +107,12 @@ export function Hero() {
             variants={textVariants}
           >
             <a
-              href="https://app.coompass.org"
+              href="https://calendly.com/hello-coompass/sessao-coompass"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-white/70 bg-black/25 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-black/40"
             >
-              Open App
+              Schedule Demo
             </a>
             <a
               href="https://calendly.com/hello-coompass/sessao-coompass"

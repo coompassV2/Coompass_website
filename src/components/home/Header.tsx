@@ -60,9 +60,8 @@ export function Header({ variant = "dark" }: HeaderProps) {
   const navLink = isLight
     ? "text-gray-900 hover:text-green-600 transition-colors duration-300"
     : "text-white/80 hover:text-white transition-colors duration-300";
-  const mobileNavLink = isLight
-    ? "w-full rounded-lg px-3 py-2.5 text-left text-base text-gray-900 hover:bg-gray-100"
-    : "w-full rounded-lg px-3 py-2.5 text-left text-base text-white/90 hover:bg-white/10";
+  const mobileNavLink =
+    "w-full rounded-lg px-3 py-2.5 text-left text-base text-white hover:bg-white/10";
   const ctaBtn = isLight
     ? "text-gray-900/80 hover:text-gray-900 hover:bg-gray-900/10 transition-colors px-4 py-2 font-light tracking-wide rounded-md sm:px-6"
     : "text-white/80 hover:text-white hover:bg-white/10 transition-colors px-4 py-2 font-light tracking-wide rounded-md sm:px-6";
@@ -136,9 +135,12 @@ export function Header({ variant = "dark" }: HeaderProps) {
               <Menu className="h-6 w-6" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[min(100vw-2rem,20rem)] overflow-y-auto">
+          <SheetContent
+            side="right"
+            className="w-[min(100vw-2rem,20rem)] overflow-y-auto border-l border-white/10 bg-black/55 text-white backdrop-blur-md [&>button]:text-white [&>button]:hover:bg-white/10 [&>button]:hover:opacity-100"
+          >
             <SheetHeader>
-              <SheetTitle>Menu</SheetTitle>
+              <SheetTitle className="text-white">Menu</SheetTitle>
             </SheetHeader>
             <nav className="mt-6 flex flex-col gap-1">
               <button type="button" onClick={() => handleNavigation("/services")} className={mobileNavLink}>
@@ -150,7 +152,9 @@ export function Header({ variant = "dark" }: HeaderProps) {
               <button type="button" onClick={() => handleNavigation("/pricing")} className={mobileNavLink}>
                 Pricing
               </button>
-              <p className="px-3 pt-4 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Solutions</p>
+              <p className="px-3 pt-4 pb-1 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                Solutions
+              </p>
               {SOLUTION_LINKS.map(({ label, path, icon: Icon }) => (
                 <button
                   key={path}
@@ -158,7 +162,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
                   onClick={() => handleNavigation(path)}
                   className={`${mobileNavLink} inline-flex items-center gap-2`}
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <Icon className="h-4 w-4 shrink-0 text-white" />
                   {label}
                 </button>
               ))}
@@ -166,7 +170,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
                 href={CALENDLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-sky-500 px-6 py-3 text-sm font-medium text-white hover:bg-sky-600"
+                className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-white/70 bg-white/15 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/25"
                 onClick={() => setMobileOpen(false)}
               >
                 Book a demo
