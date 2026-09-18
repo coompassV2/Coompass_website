@@ -11,7 +11,7 @@ type PersonaSection = {
   offers: string[];
 };
 
-const meetingUrl = "https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true";
+const meetingUrl = "https://cal.com/coompass/30min";
 
 const personaSections: PersonaSection[] = [
   {

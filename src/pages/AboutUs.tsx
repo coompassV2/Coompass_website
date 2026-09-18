@@ -89,7 +89,7 @@ export default function AboutUs() {
                     Coompass was created to help teams move from intention to execution, with the tools, structure and visibility needed to run impact operations at scale.
                   </p>
                   <a
-                    href="https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true"
+                    href="https://cal.com/coompass/30min"
                     className="mt-8 inline-flex items-center justify-center rounded-full border border-white/65 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
                   >
                     Get a free consultation
@@ -213,7 +213,7 @@ export default function AboutUs() {
             title="Let’s build your impact infrastructure"
             description="Speak with our team about structuring and scaling your company’s impact operations."
             buttonText="Talk to the team"
-            buttonHref="https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true"
+            buttonHref="https://cal.com/coompass/30min"
           />
         </main>
       </div>

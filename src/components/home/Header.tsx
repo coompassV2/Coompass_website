@@ -18,7 +18,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-const CALENDLY_URL = "https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true";
+const CALENDLY_URL = "https://cal.com/coompass/30min";
 
 const SOLUTION_LINKS = [
   { label: "Companies", path: "/personas/companies", icon: Building2 },
