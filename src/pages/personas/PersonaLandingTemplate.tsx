@@ -90,7 +90,7 @@ type PersonaLandingTemplateProps = {
   afterPlatformSection?: ReactNode;
 };
 
-const calendlyUrl = "https://calendly.com/hello-coompass/sessao-coompass";
+const calendlyUrl = "https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true";
 
 /** Shared hero layout — aligned to municipalities persona */
 const PERSONA_HERO_MIN_HEIGHT = "min-h-[28rem] sm:min-h-[30rem] lg:min-h-[34rem]";

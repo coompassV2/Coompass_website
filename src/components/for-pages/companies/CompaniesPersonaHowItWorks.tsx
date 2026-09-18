@@ -3,7 +3,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-const CALENDLY_URL = "https://calendly.com/hello-coompass/sessao-coompass";
+const CALENDLY_URL = "https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true";
 
 const HOW_IT_WORKS_IMAGE = "/covers/companies-how-it-works-volunteering.png";
 

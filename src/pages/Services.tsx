@@ -35,7 +35,7 @@ type OrgItem = {
   href: string;
 };
 
-const talkToUsUrl = "https://calendly.com/hello-coompass/sessao-coompass";
+const talkToUsUrl = "https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true";
 
 const organizationItems: OrgItem[] = [
   {

@@ -29,7 +29,7 @@ type PricingSegment = {
 const ctaRoutes: Record<CtaLabel, string> = {
   "Get Started": "https://app.coompass.org",
   Subscribe: "https://buy.stripe.com/00w4gzaYs9Q60Jmc4s1Nu04",
-  Request: "https://calendly.com/hello-coompass/sessao-coompass",
+  Request: "https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true",
 };
 
 const nonprofitSubscribeUrl = "https://buy.stripe.com/cNiaEX7Mg6DU3Vyc4s1Nu05";

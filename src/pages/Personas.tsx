@@ -11,7 +11,7 @@ type PersonaSection = {
   offers: string[];
 };
 
-const meetingUrl = "https://calendly.com/hello-coompass/sessao-coompass";
+const meetingUrl = "https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true";
 
 const personaSections: PersonaSection[] = [
   {

@@ -11,7 +11,7 @@ export function HomeCtaSection({
   title = "Here when you're ready to begin",
   description = "Reach out for a quick conversation with someone from our team.",
   buttonText = "Talk to the team",
-  buttonHref = "https://calendly.com/hello-coompass/sessao-coompass",
+  buttonHref = "https://cal.com/coompass/15min?layout=month_view&overlayCalendar=true",
 }: HomeCtaSectionProps) {
   return (
     <Reveal as="section" className="bg-white">
