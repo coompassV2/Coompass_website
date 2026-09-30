@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { Header } from "@/components/home/Header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -26,13 +25,7 @@ type PricingSegment = {
   plans: PricingPlan[];
 };
 
-const ctaRoutes: Record<CtaLabel, string> = {
-  "Get Started": "https://app.coompass.org",
-  Subscribe: "https://buy.stripe.com/00w4gzaYs9Q60Jmc4s1Nu04",
-  Request: "https://cal.com/coompass/30min",
-};
-
-const nonprofitSubscribeUrl = "https://buy.stripe.com/cNiaEX7Mg6DU3Vyc4s1Nu05";
+const BOOKING_URL = "https://cal.com/coompass/30min";
 
 const pricingSegments: PricingSegment[] = [
   {
@@ -143,12 +136,6 @@ export default function Pricing() {
   };
   const selectedPlans =
     pricingSegments.find((segment) => segment.title === selectedSegment)?.plans ?? [];
-  const getPlanCtaRoute = (plan: PricingPlan): string => {
-    if (plan.cta === "Subscribe" && selectedSegment === "Nonprofits") {
-      return nonprofitSubscribeUrl;
-    }
-    return ctaRoutes[plan.cta];
-  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -294,7 +281,9 @@ export default function Pricing() {
                                 : "bg-cyan-400 text-slate-900 hover:bg-cyan-300"
                           )}
                         >
-                          <Link to={getPlanCtaRoute(plan)}>{plan.cta}</Link>
+                          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                            {plan.cta}
+                          </a>
                         </Button>
                       </Card>
                     </motion.div>
