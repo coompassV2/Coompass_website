@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/landing",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/landing-brisa",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/personas",
+      "destination": "/personas/companies",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/about-us", "destination": "/index.html" },
+    { "source": "/pricing", "destination": "/index.html" },
+    { "source": "/services", "destination": "/index.html" },
+    { "source": "/personas/companies", "destination": "/index.html" },
+    { "source": "/personas/nonprofits", "destination": "/index.html" },
+    { "source": "/personas/universities-schools", "destination": "/index.html" },
+    { "source": "/personas/municipalities", "destination": "/index.html" },
+    { "source": "/personas/investors-stakeholders", "destination": "/index.html" },
+    { "source": "/for-companies", "destination": "/index.html" },
+    { "source": "/for-nonprofits", "destination": "/index.html" },
+    { "source": "/for-volunteers", "destination": "/index.html" },
+    { "source": "/help-center", "destination": "/index.html" },
+    { "source": "/terms-conditions", "destination": "/index.html" },
+    { "source": "/privacy-policy", "destination": "/index.html" }
+  ]
+}
