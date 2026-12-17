@@ -8,7 +8,7 @@ import { GuideItem } from "./types";
 interface GuideCategoryProps {
   category: string;
   guides: GuideItem[];
-  onGuideClick: (guidePath: string) => void;
+  onGuideClick?: (guidePath: string) => void;
 }
 
 export function GuideCategory({ category, guides, onGuideClick }: GuideCategoryProps) {
@@ -27,13 +27,15 @@ export function GuideCategory({ category, guides, onGuideClick }: GuideCategoryP
             </CardHeader>
             <CardContent className="pt-4">
               <CardDescription className="text-sm">{guide.description}</CardDescription>
-              <Button 
-                variant="link" 
-                className="p-0 h-auto mt-2 text-coompass-success"
-                onClick={() => onGuideClick(guide.path)}
-              >
-                Read guide <ArrowRight className="ml-1 h-4 w-4" />
-              </Button>
+              {onGuideClick ? (
+                <Button
+                  variant="link"
+                  className="p-0 h-auto mt-2 text-coompass-success"
+                  onClick={() => onGuideClick(guide.path)}
+                >
+                  Read guide <ArrowRight className="ml-1 h-4 w-4" />
+                </Button>
+              ) : null}
             </CardContent>
           </Card>
         ))}

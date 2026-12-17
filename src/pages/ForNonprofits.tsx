@@ -7,7 +7,6 @@ import { CallToActionSection } from "@/components/for-pages/CallToActionSection"
 import { NonprofitBenefits } from "@/components/for-pages/nonprofits/NonprofitBenefits";
 import { NonprofitBentoGrid } from "@/components/for-pages/nonprofits/NonprofitBentoGrid";
 import { NonprofitHowItWorks } from "@/components/for-pages/nonprofits/NonprofitHowItWorks";
-import { NonprofitDemoButton } from "@/components/for-pages/nonprofits/NonprofitDemoButton";
 import { SEOManager } from "@/components/shared/SEOManager";
 import { StructuredData } from "@/components/shared/StructuredData";
 import NonprofitsHero from "@/components/for-pages/nonprofits/NonprofitsHero";
@@ -52,7 +51,6 @@ export default function ForNonprofits() {
                 <p className="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed text-sm">
                   Coompass connects your nonprofit with mission-aligned companies and skilled volunteers, providing a sustainable ecosystem to help you achieve your social impact goals.
                 </p>
-                <NonprofitDemoButton />
               </section>
               <BenefitsSection title="Key Benefits for Nonprofits">
                 <NonprofitBenefits />

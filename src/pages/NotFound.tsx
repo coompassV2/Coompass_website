@@ -45,18 +45,19 @@ const NotFound = () => {
           Don't worry, we've got your back.
         </h2>
         <div className="mt-12">
-          <Link to="/dashboard">
-            <Button 
-              className={`${
-                theme === 'dark' 
-                  ? 'bg-black/30 backdrop-blur-sm border border-white/10 text-white hover:bg-coompass-success hover:border-transparent' 
-                  : 'bg-white/30 backdrop-blur-sm border border-black/10 text-gray-900 hover:bg-coompass-success hover:border-transparent hover:text-white'
-              } transition-all duration-300`}
-            >
+          <Button
+            asChild
+            className={`${
+              theme === 'dark'
+                ? 'bg-black/30 backdrop-blur-sm border border-white/10 text-white hover:bg-coompass-success hover:border-transparent'
+                : 'bg-white/30 backdrop-blur-sm border border-black/10 text-gray-900 hover:bg-coompass-success hover:border-transparent hover:text-white'
+            } transition-all duration-300`}
+          >
+            <Link to="/">
               <Home className="mr-2 h-4 w-4" />
-              Jump to your dashboard
-            </Button>
-          </Link>
+              Back to homepage
+            </Link>
+          </Button>
         </div>
       </div>
     </div>
