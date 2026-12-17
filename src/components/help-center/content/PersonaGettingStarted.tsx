@@ -1,9 +1,7 @@
 
 import React from "react";
 import { PersonaType, personaLabels } from "@/utils/personaLabels";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface PersonaGettingStartedProps {
   persona: PersonaType;
@@ -28,17 +26,14 @@ export function PersonaGettingStarted({ persona }: PersonaGettingStartedProps) {
         {
           title: "Set up your company profile",
           description: "Add your company details, logo, and mission statement to establish your presence.",
-          link: "/company/profile"
         },
         {
           title: "Invite employees",
           description: "Grow your impact by inviting team members to join your company's volunteering initiatives.",
-          link: "/company/employees"
         },
         {
           title: "Track impact metrics",
           description: "Monitor your company's contribution and ESG performance through our analytics dashboard.",
-          link: "/company/analytics"
         }
       ]
     },
@@ -48,22 +43,18 @@ export function PersonaGettingStarted({ persona }: PersonaGettingStartedProps) {
         {
           title: "Complete your organization profile",
           description: "Showcase your mission, impact areas, and needs to attract potential partners.",
-          link: "/nonprofit/profile"
         },
         {
           title: "Create volunteer opportunities",
           description: "Post missions and projects that corporate volunteers can participate in.",
-          link: "/nonprofit/projects"
         },
         {
           title: "Connect with companies",
           description: "Explore and establish partnerships with companies aligned with your mission.",
-          link: "/nonprofit/partnerships"
         },
         {
           title: "Track volunteer engagement",
           description: "Monitor volunteer hours, impact metrics, and generate reports for stakeholders.",
-          link: "/nonprofit/impact"
         }
       ]
     },
@@ -73,17 +64,14 @@ export function PersonaGettingStarted({ persona }: PersonaGettingStartedProps) {
         {
           title: "Discover missions",
           description: "Browse and filter through available volunteering opportunities that match your interests.",
-          link: "/volunteer/missions"
         },
         {
           title: "Track your impact",
           description: "Monitor your volunteering hours, skills development, and overall contribution.",
-          link: "/volunteer/dashboard"
         },
         {
           title: "Connect with organizations",
           description: "Follow nonprofits and build relationships for ongoing volunteering opportunities.",
-          link: "/organizations"
         }
       ]
     }
@@ -92,7 +80,6 @@ export function PersonaGettingStarted({ persona }: PersonaGettingStartedProps) {
     steps: Array<{
       title: string;
       description: string;
-      link: string;
     }>;
   }>;
 
@@ -121,13 +108,6 @@ export function PersonaGettingStarted({ persona }: PersonaGettingStartedProps) {
             <CardContent>
               <CardDescription className="text-base">{step.description}</CardDescription>
             </CardContent>
-            <CardFooter>
-              <Button variant="outline" size="sm" className="ml-auto" asChild>
-                <a href={step.link}>
-                  Go to {step.title.split(" ").pop()} <ArrowRight className="ml-1 h-4 w-4" />
-                </a>
-              </Button>
-            </CardFooter>
           </Card>
         ))}
       </div>
@@ -135,7 +115,11 @@ export function PersonaGettingStarted({ persona }: PersonaGettingStartedProps) {
       <div className="mt-8 p-4 bg-coompass-success/10 rounded-lg">
         <h3 className="font-semibold mb-2">Need more help?</h3>
         <p className="text-sm text-gray-700">
-          Contact our support team or visit our detailed user guides for more information specific to your needs.
+          Need help with Coompass? Contact our team at{" "}
+          <a href="mailto:hello@coompass.org" className="text-coompass-success hover:underline">
+            hello@coompass.org
+          </a>
+          .
         </p>
       </div>
     </div>

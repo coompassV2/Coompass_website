@@ -1,6 +1,5 @@
 
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getBookmarkedGuides, getGuideTitleFromId, removeBookmark } from "../guide-details/guideUtils";
@@ -37,11 +36,12 @@ export function BookmarkedGuides() {
         <BookOpen className="h-12 w-12 text-gray-400 mb-4" />
         <h2 className="text-xl font-medium mb-2">No bookmarked guides yet</h2>
         <p className="text-gray-500 mb-4">
-          Save guides for quick reference by clicking the bookmark button when viewing a guide.
+          Need help with Coompass? Contact our team at{" "}
+          <a href="mailto:hello@coompass.org" className="text-coompass-success hover:underline">
+            hello@coompass.org
+          </a>
+          .
         </p>
-        <Button asChild>
-          <Link to="/help-center#guides">Browse guides</Link>
-        </Button>
       </div>
     );
   }
@@ -55,9 +55,7 @@ export function BookmarkedGuides() {
           <Card key={guideId} className="hover:border-primary/50 transition-colors">
             <CardContent className="p-4 flex justify-between items-center">
               <div className="flex-1">
-                <Link to={`/guides/${guideId}`} className="text-lg font-medium hover:text-primary transition-colors">
-                  {getGuideTitleFromId(guideId)}
-                </Link>
+                <p className="text-lg font-medium">{getGuideTitleFromId(guideId)}</p>
               </div>
               
               <Button 

@@ -3,7 +3,6 @@ import { IntroSection } from "@/components/for-pages/IntroSection";
 import { BenefitsSection } from "@/components/for-pages/BenefitsSection";
 import { ContentSection } from "@/components/for-pages/ContentSection";
 import { PageLayout } from "@/components/for-pages/PageLayout";
-import { CallToActionSection } from "@/components/for-pages/CallToActionSection";
 import { VolunteerBenefits } from "@/components/for-pages/volunteers/VolunteerBenefits";
 import { VolunteerBentoGrid } from "@/components/for-pages/volunteers/VolunteerBentoGrid";
 import { VolunteerHowItWorks } from "@/components/for-pages/volunteers/VolunteerHowItWorks";
@@ -55,14 +54,6 @@ export default function ForVolunteers() {
               </BenefitsSection>
               <VolunteerBentoGrid />
               <VolunteerHowItWorks />
-              <CallToActionSection 
-                title="Ready to start your volunteering journey?"
-                description="Join thousands of professionals using their skills to create positive change through meaningful volunteer opportunities."
-                buttonText="Sign Up as Volunteer"
-                buttonHref="/register"
-                bgColor="blue-50"
-                buttonColor="blue-600"
-              />
             </ContentSection>
           </div>
         </div>

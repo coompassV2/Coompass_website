@@ -6,7 +6,7 @@ import { GuideCategory } from "./guides/GuideCategory";
 import { EmptyGuides } from "./guides/EmptyGuides";
 import { VideoTutorials } from "./guides/VideoTutorials";
 import { guides } from "./guides/guidesData";
-import { filterGuidesBySearchQuery, handleGuideNavigation } from "./guides/guideUtils";
+import { filterGuidesBySearchQuery } from "./guides/guideUtils";
 import { UserGuidesProps } from "./guides/types";
 
 export function UserGuides({ persona, searchQuery }: UserGuidesProps) {
@@ -22,6 +22,13 @@ export function UserGuides({ persona, searchQuery }: UserGuidesProps) {
   return (
     <div>
       <h1 className="text-2xl font-bold mb-6">User Guides</h1>
+      <p className="mb-6 text-sm text-gray-700">
+        Need help with Coompass? Contact our team at{" "}
+        <a href="mailto:hello@coompass.org" className="text-coompass-success hover:underline">
+          hello@coompass.org
+        </a>
+        .
+      </p>
       
       <Tabs defaultValue="guides">
         <TabsList className="mb-4">
@@ -39,7 +46,6 @@ export function UserGuides({ persona, searchQuery }: UserGuidesProps) {
                   key={category}
                   category={category}
                   guides={categoryGuides}
-                  onGuideClick={handleGuideNavigation}
                 />
               ))}
             </div>
