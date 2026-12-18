@@ -16,7 +16,7 @@ export function GettingStartedGuide({ persona, searchQuery = "" }: GettingStarte
   
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">Getting Started with Coompass</h1>
+      <h2 className="text-2xl font-bold mb-6">Getting Started with Coompass</h2>
       
       <Card className="mb-8">
         <CardContent className="p-6">
