@@ -1,0 +1,47 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const root = process.cwd();
+const templatePath = join(root, "dist/index.html");
+const template = readFileSync(templatePath, "utf8");
+if (!template.includes('<div id="root"></div>')) {
+  throw new Error("Client template is missing an empty #root. Refusing to prerender over existing content.");
+}
+
+const serverEntry = pathToFileURL(join(root, "build/ssr/entry-server.js")).href;
+const { render, publicPaths } = await import(serverEntry);
+
+if (!Array.isArray(publicPaths) || publicPaths.length !== 15) {
+  throw new Error(`Expected 15 public paths, received ${publicPaths?.length ?? 0}`);
+}
+
+const assetReferences = [...template.matchAll(/\/assets\/[^"']+/g)].map((match) => match[0]);
+if (!assetReferences.some((asset) => asset.endsWith(".js")) || !assetReferences.some((asset) => asset.endsWith(".css"))) {
+  throw new Error("Client template is missing hashed JavaScript or CSS references.");
+}
+
+for (const routePath of publicPaths) {
+  const rendered = await render(routePath);
+  const htmlAttributes = rendered.htmlAttributes?.trim();
+  let document = template.replace("<html lang=\"en\">", htmlAttributes ? `<html ${htmlAttributes}>` : "<html lang=\"en\">");
+  document = document.replace("</head>", `${rendered.head}\n</head>`);
+  document = document.replace('<div id="root"></div>', `<div id="root">${rendered.html}</div>`);
+
+  const titleCount = document.match(/<title[\s>]/g)?.length ?? 0;
+  const descriptionCount = document.match(/name="description"/g)?.length ?? 0;
+  const canonicalCount = document.match(/rel="canonical"/g)?.length ?? 0;
+  if (titleCount !== 1 || descriptionCount !== 1 || canonicalCount !== 1 || !document.includes("<h1")) {
+    throw new Error(
+      `${routePath} failed head checks (titles=${titleCount}, descriptions=${descriptionCount}, canonicals=${canonicalCount})`,
+    );
+  }
+  if (document.includes("gptengineer") || document.includes("priceCurrency")) {
+    throw new Error(`${routePath} contains a removed script or unsupported price schema`);
+  }
+
+  const outputPath = routePath === "/" ? templatePath : join(root, "dist", `${routePath.slice(1)}.html`);
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(outputPath, document);
+  console.log(`prerendered ${routePath} -> ${outputPath}`);
+}

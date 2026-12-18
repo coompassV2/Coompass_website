@@ -23,16 +23,11 @@ const resources = {
   en_PT: { translation: ptPTTranslation as Record<string, string> },
 };
 
-function mapPersistedLng(lng: string | null): string {
-  return normalizeLanguageCode(lng);
-}
-
-const stored = typeof window !== "undefined" ? localStorage.getItem("i18nextLng") : null;
-const initialLng = mapPersistedLng(stored);
+let ignoreLanguagePersistence = true;
 
 i18n.use(initReactI18next).init({
   resources,
-  lng: initialLng,
+  lng: "en",
   fallbackLng: "en",
   supportedLngs: ["en", "pt-PT", "pt", "pt_PT", "en-PT", "en_PT"],
   interpolation: {
@@ -47,11 +42,21 @@ i18n.use(initReactI18next).init({
 });
 
 i18n.on("languageChanged", (lng: string) => {
-  const toStore = normalizeLanguageCode(lng);
-  if (typeof window !== "undefined") {
-    localStorage.setItem("i18nextLng", toStore);
-  }
+  if (ignoreLanguagePersistence || typeof window === "undefined") return;
+  localStorage.setItem("i18nextLng", normalizeLanguageCode(lng));
 });
+
+ignoreLanguagePersistence = false;
+
+export function applyStoredLanguagePreference() {
+  if (typeof window === "undefined") return;
+  const stored = localStorage.getItem("i18nextLng");
+  if (!stored) return;
+  const normalized = normalizeLanguageCode(stored);
+  if (i18n.language !== normalized) {
+    void i18n.changeLanguage(normalized);
+  }
+}
 
 export function isPortuguese(lng: string): boolean {
   const normalized = (lng ?? "").replace(/_/g, "-").toLowerCase();

@@ -6,33 +6,12 @@ import { PageLayout } from "@/components/for-pages/PageLayout";
 import { VolunteerBenefits } from "@/components/for-pages/volunteers/VolunteerBenefits";
 import { VolunteerBentoGrid } from "@/components/for-pages/volunteers/VolunteerBentoGrid";
 import { VolunteerHowItWorks } from "@/components/for-pages/volunteers/VolunteerHowItWorks";
-import { SEOManager } from "@/components/shared/SEOManager";
-import { StructuredData } from "@/components/shared/StructuredData";
 import VolunteersHero from "@/components/for-pages/volunteers/VolunteersHero";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 
 export default function ForVolunteers() {
-  const serviceData = {
-    name: "Coompass for Volunteers",
-    description: "Make an impact with your skills and time by connecting with meaningful volunteer opportunities through Coompass's AI-powered matching system.",
-    url: "https://coompass.org/for-volunteers",
-    provider: {
-      '@type': 'Organization',
-      name: 'Coompass',
-      url: 'https://coompass.org'
-    }
-  };
-
   return (
     <>
-      <SEOManager 
-        title="For Volunteers"
-        description="Make an impact with your skills and time by connecting with meaningful volunteer opportunities through Coompass's AI-powered matching system."
-        canonicalUrl="/for-volunteers"
-      />
-      
-      <StructuredData type="Service" data={serviceData} />
-
       {/* New Hero Section */}
       <VolunteersHero />
 

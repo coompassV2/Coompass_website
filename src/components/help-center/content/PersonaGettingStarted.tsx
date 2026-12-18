@@ -1,7 +1,7 @@
 
 import React from "react";
 import { PersonaType, personaLabels } from "@/utils/personaLabels";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 
 interface PersonaGettingStartedProps {
   persona: PersonaType;
@@ -91,19 +91,19 @@ export function PersonaGettingStarted({ persona }: PersonaGettingStartedProps) {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold mb-4">Getting Started as a {personaLabels[persona]?.title || "User"}</h2>
+      <h3 className="text-xl font-semibold mb-4">Getting Started as a {personaLabels[persona]?.title || "User"}</h3>
       <p className="text-gray-700 mb-6">{content.intro}</p>
       
       <div className="space-y-6">
         {content.steps.map((step, index) => (
           <Card key={index}>
             <CardHeader>
-              <CardTitle className="flex items-center">
+              <h4 className="text-2xl font-semibold leading-none tracking-tight flex items-center">
                 <span className="flex items-center justify-center bg-coompass-success text-white rounded-full w-6 h-6 text-sm mr-3">
                   {index + 1}
                 </span>
                 {step.title}
-              </CardTitle>
+              </h4>
             </CardHeader>
             <CardContent>
               <CardDescription className="text-base">{step.description}</CardDescription>
@@ -113,7 +113,7 @@ export function PersonaGettingStarted({ persona }: PersonaGettingStartedProps) {
       </div>
       
       <div className="mt-8 p-4 bg-coompass-success/10 rounded-lg">
-        <h3 className="font-semibold mb-2">Need more help?</h3>
+        <h4 className="font-semibold mb-2">Need more help?</h4>
         <p className="text-sm text-gray-700">
           Need help with Coompass? Contact our team at{" "}
           <a href="mailto:hello@coompass.org" className="text-coompass-success hover:underline">

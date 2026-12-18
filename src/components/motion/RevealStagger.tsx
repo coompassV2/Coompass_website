@@ -51,7 +51,7 @@ type RevealItemProps = {
 
 export function RevealItem({ children, className }: RevealItemProps) {
   return (
-    <motion.div className={cn(className)} variants={fadeUp}>
+    <motion.div className={cn(className)} data-static-reveal="true" variants={fadeUp}>
       {children}
     </motion.div>
   );

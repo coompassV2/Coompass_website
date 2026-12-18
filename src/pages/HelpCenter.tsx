@@ -3,8 +3,6 @@ import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/for-pages/PageLayout";
 import { HelpSidebar } from "@/components/help-center/HelpSidebar";
 import { HelpContent } from "@/components/help-center/HelpContent";
-import { SEOManager } from "@/components/shared/SEOManager";
-import { StructuredData } from "@/components/shared/StructuredData";
 import { PersonaType } from "@/utils/personaLabels";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 
@@ -54,12 +52,6 @@ export default function HelpCenter() {
   const [activeCategory, setActiveCategory] = useState<string>("getting-started");
   const [activePersona, setActivePersona] = useState<PersonaType>("company");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  
-  const pageData = {
-    name: "Coompass Help Center",
-    description: "Get help and learn how to use Coompass platform features for companies, nonprofits, volunteers, and service providers.",
-    url: "https://coompass.org/help-center"
-  };
 
   // Type-safe handlers
   const handleCategoryChange = (category: string) => {
@@ -72,14 +64,6 @@ export default function HelpCenter() {
 
   return (
     <>
-      <SEOManager 
-        title={t("Help Center")}
-        description={t("Access guides, tutorials, and FAQs to help you get the most out of the Coompass platform. Find answers to your questions about companies, nonprofits, volunteers, and service providers features.")}
-        canonicalUrl="/help-center"
-      />
-      
-      <StructuredData type="WebPage" data={pageData} />
-
       <HelpCenterHero />
       <PageLayout
         title={t("Help Center")}

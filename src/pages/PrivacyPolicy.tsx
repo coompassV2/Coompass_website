@@ -1,32 +1,10 @@
 
 import { Header } from "@/components/home/Header";
 import { Card, CardContent } from "@/components/ui/card";
-import { SEOManager } from "@/components/shared/SEOManager";
-import { StructuredData } from "@/components/shared/StructuredData";
 
 export default function PrivacyPolicy() {
-  const pageData = {
-    name: "Privacy Policy",
-    description: "Information on how Coompass collects and processes user data",
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": "https://coompass.org/privacy-policy"
-    },
-    datePublished: "2025-05-16",
-    dateModified: "2025-05-16"
-  };
-
   return (
     <div className="min-h-screen flex flex-col">
-      <SEOManager 
-        title="Privacy Policy"
-        description="Coompass's privacy policy details how we collect, use, and protect your personal information when you use our platform for ESG initiatives and volunteering."
-        canonicalUrl="/privacy-policy"
-        keywords="privacy policy, data protection, personal information, GDPR compliance, data security, ESG platform privacy, volunteer data"
-      />
-      
-      <StructuredData type="WebPage" data={pageData} />
-      
       <div className="bg-gray-900">
         <Header variant="light" />
       </div>

@@ -5,7 +5,6 @@ import { Header } from "@/components/home/Header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Reveal, RevealItem, RevealStagger } from "@/components/motion";
-import { SEOManager } from "@/components/shared/SEOManager";
 import { CorporateImpactPlatformHub } from "@/components/personas/CorporateImpactPlatformHub";
 import { heroContainer, heroItem } from "@/lib/motion-presets";
 import { cn } from "@/lib/utils";
@@ -126,9 +125,6 @@ function getHeroPhotoFadeMask(backgroundSize: string): string {
 }
 
 export default function PersonaLandingTemplate({
-  seoTitle,
-  seoDescription,
-  canonicalUrl,
   eyebrow,
   heroTitle,
   heroDescription,
@@ -182,7 +178,6 @@ export default function PersonaLandingTemplate({
 
   return (
     <div className="min-h-screen bg-white">
-      <SEOManager title={seoTitle} description={seoDescription} canonicalUrl={canonicalUrl} />
       <Header />
       <main>
         <section className={cn("relative overflow-hidden", PERSONA_HERO_MIN_HEIGHT, heroSectionClassName)}>
@@ -217,16 +212,18 @@ export default function PersonaLandingTemplate({
             <div className={cn(heroGridClassName, "relative z-10 w-full")}>
             <motion.div
               variants={heroContainer}
+              data-static-reveal="true"
               initial="hidden"
               animate="visible"
               className={cn(hideWhyCard && "flex min-h-[14rem] flex-col justify-center sm:min-h-[15rem] lg:min-h-[16rem]")}
             >
               {eyebrow ? (
-                <motion.p variants={heroItem} className="text-sm font-light tracking-[0.12em] text-white/80">
+                <motion.p variants={heroItem} data-static-reveal="true" className="text-sm font-light tracking-[0.12em] text-white/80">
                   {eyebrow}
                 </motion.p>
               ) : null}
               <motion.h1
+                data-static-reveal="true"
                 className={cn(
                   "whitespace-pre-line text-4xl font-light leading-tight tracking-[-0.02em] text-white md:text-5xl",
                   eyebrow ? "mt-4" : "",
@@ -236,11 +233,12 @@ export default function PersonaLandingTemplate({
               </motion.h1>
               <motion.p
                 variants={heroItem}
+                data-static-reveal="true"
                 className="mt-6 max-w-2xl text-base font-light leading-relaxed text-slate-100 md:text-lg"
               >
                 {heroDescription}
               </motion.p>
-              <motion.div variants={heroItem} className="mt-8">
+              <motion.div variants={heroItem} data-static-reveal="true" className="mt-8">
                 <Button asChild size="lg" className="rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600">
                   <a href={calendlyUrl} target="_blank" rel="noopener noreferrer">
                     Request a demo

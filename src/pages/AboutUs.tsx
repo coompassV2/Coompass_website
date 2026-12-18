@@ -1,7 +1,5 @@
 import { Header } from "@/components/home/Header";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
-import { SEOManager } from "@/components/shared/SEOManager";
-import { StructuredData } from "@/components/shared/StructuredData";
 import { motion } from "framer-motion";
 
 const fadeInUp = {
@@ -26,52 +24,12 @@ export default function AboutUs() {
   const aboutFoundersImageSrc = "/about-founders.png";
   const aboutVisionImageSrc = "/about-vision-road.png";
 
-  const pageData = {
-    name: "About Coompass",
-    description: "Learn why Coompass was built and how we are building the infrastructure layer for corporate impact operations.",
-    url: "https://coompass.org/about-us",
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": "https://coompass.org/about-us"
-    },
-    datePublished: "2026-04-30",
-    dateModified: "2026-04-30"
-  };
-
-  const breadcrumbData = {
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://coompass.org/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "About Us",
-        "item": "https://coompass.org/about-us"
-      }
-    ]
-  };
-
   return (
-    <>
-      <SEOManager 
-        title="About Us - Building the infrastructure for corporate impact"
-        description="Coompass helps companies move from intention to execution with the infrastructure to run impact operations at scale."
-        canonicalUrl="/about-us"
-        keywords="about Coompass, corporate impact infrastructure, impact operations platform, impact execution software, company impact management"
-      />
-      
-      <StructuredData type="WebPage" data={pageData} />
-      <StructuredData type="BreadcrumbList" data={breadcrumbData} />
-
       <div className="min-h-screen relative bg-white">
         <Header />
 
         <main className="relative z-10">
-          <motion.section
+          <motion.section data-static-reveal="true"
             className="bg-[linear-gradient(115deg,#0b1a3a_0%,#123268_48%,#9bd9b3_100%)]"
             variants={fadeIn}
             initial="hidden"
@@ -80,7 +38,7 @@ export default function AboutUs() {
           >
             <div className="mx-auto w-full max-w-7xl px-8 pb-20 pt-40 lg:px-12 lg:pb-24 lg:pt-48">
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_420px]">
-                <motion.div variants={fadeInUp}>
+                <motion.div data-static-reveal="true" variants={fadeInUp}>
                   <p className="mb-5 text-sm font-light tracking-[0.14em] text-white/75">About Coompass</p>
                   <h1 className="max-w-4xl text-5xl font-light leading-[0.95] tracking-[-0.02em] text-white md:text-6xl lg:text-[72px]">
                     We´re building the missing infrastructure for corporate impact.
@@ -95,7 +53,7 @@ export default function AboutUs() {
                     Get a free consultation
                   </a>
                 </motion.div>
-                <motion.div
+                <motion.div data-static-reveal="true"
                   className="mx-auto w-full max-w-[360px] overflow-hidden rounded-3xl border border-white/25 shadow-[0_28px_50px_-30px_rgba(0,0,0,0.7)] sm:max-w-[420px] lg:mx-0 lg:max-w-[420px]"
                   variants={fadeInUp}
                 >
@@ -110,7 +68,7 @@ export default function AboutUs() {
             </div>
           </motion.section>
 
-          <motion.section
+          <motion.section data-static-reveal="true"
             className="bg-[#e8f6ea]"
             variants={fadeInUp}
             initial="hidden"
@@ -130,7 +88,7 @@ export default function AboutUs() {
             </div>
           </motion.section>
 
-          <motion.section
+          <motion.section data-static-reveal="true"
             className="border-t border-gray-100 bg-white"
             variants={fadeInUp}
             initial="hidden"
@@ -139,7 +97,7 @@ export default function AboutUs() {
           >
             <div className="mx-auto w-full max-w-7xl px-8 py-20 lg:px-12 lg:py-24">
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
-                <motion.div variants={fadeInUp} className="min-w-0">
+                <motion.div data-static-reveal="true" variants={fadeInUp} className="min-w-0">
                   <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-[40px]">Why we built Coompass</h2>
                   <div className="mt-8 space-y-6 text-base font-light leading-relaxed text-gray-700 md:text-lg">
                     <p>
@@ -159,7 +117,7 @@ export default function AboutUs() {
                     </p>
                   </div>
                 </motion.div>
-                <motion.div
+                <motion.div data-static-reveal="true"
                   className="mx-auto w-full min-w-0 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 shadow-[0_22px_45px_-28px_rgba(15,23,42,0.45)] lg:mx-0"
                   variants={fadeInUp}
                 >
@@ -174,7 +132,7 @@ export default function AboutUs() {
             </div>
           </motion.section>
 
-          <motion.section
+          <motion.section data-static-reveal="true"
             className="border-t border-gray-100 bg-[#f5f5f5]"
             variants={fadeInUp}
             initial="hidden"
@@ -183,7 +141,7 @@ export default function AboutUs() {
           >
             <div className="mx-auto w-full max-w-7xl px-8 py-20 lg:px-12 lg:py-24">
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-[420px_minmax(0,1fr)] lg:items-center">
-                <motion.div
+                <motion.div data-static-reveal="true"
                   className="order-2 mx-auto w-full max-w-[420px] overflow-hidden rounded-2xl border border-gray-200 shadow-[0_22px_45px_-28px_rgba(15,23,42,0.45)] lg:order-1 lg:mx-0"
                   variants={fadeInUp}
                 >
@@ -194,7 +152,7 @@ export default function AboutUs() {
                     loading="lazy"
                   />
                 </motion.div>
-                <motion.div className="order-1 lg:order-2 lg:text-left" variants={fadeInUp}>
+                <motion.div data-static-reveal="true" className="order-1 lg:order-2 lg:text-left" variants={fadeInUp}>
                   <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-[40px]">Where we are going</h2>
                   <div className="mt-8 space-y-6 text-base font-light leading-relaxed text-gray-700 md:text-lg">
                     <p>
@@ -217,6 +175,5 @@ export default function AboutUs() {
           />
         </main>
       </div>
-    </>
   );
 }
