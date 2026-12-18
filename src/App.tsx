@@ -1,8 +1,13 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { ReactNode } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Footer } from "@/components/home/Footer";
+import { LanguageHydration } from "@/seo/LanguageHydration";
+import { RouteSeo } from "@/seo/RouteSeo";
+import { normalizePublicPath } from "@/seo/routes";
+import { useTheme } from "@/hooks/useTheme";
 import NotFound from "@/pages/NotFound";
 import Homepage from "@/pages/Homepage";
 import TermsConditions from "@/pages/TermsConditions";
@@ -20,12 +25,16 @@ import UniversitiesSchoolsPersona from "@/pages/personas/UniversitiesSchoolsPers
 import InvestorsStakeholdersPersona from "@/pages/personas/InvestorsStakeholdersPersona";
 import HelpCenter from "@/pages/HelpCenter";
 
-function App() {
+export function AppTree() {
+  const location = useLocation();
+  const normalizedPath = normalizePublicPath(location.pathname);
+  const routeLocation = normalizedPath === location.pathname ? location : { ...location, pathname: normalizedPath };
+
   return (
-    <TooltipProvider>
-      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <GoogleAnalytics />
-        <Routes>
+    <LanguageHydration>
+      <GoogleAnalytics />
+      <RouteSeo />
+      <Routes location={routeLocation}>
           <Route path="/" element={<Homepage />} />
           <Route path="/landing" element={<Navigate to="/" replace />} />
           <Route path="/landing-brisa" element={<Navigate to="/" replace />} />
@@ -47,10 +56,26 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
-        <Toaster />
-      </Router>
+    </LanguageHydration>
+  );
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+  useTheme();
+  return (
+    <TooltipProvider>
+      {children}
+      <Toaster />
     </TooltipProvider>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <AppShell>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <AppTree />
+      </BrowserRouter>
+    </AppShell>
+  );
+}

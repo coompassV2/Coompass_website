@@ -57,6 +57,7 @@ export function Reveal({
   return (
     <Component
       className={cn(className)}
+      data-static-reveal="true"
       variants={variants}
       initial="hidden"
       {...(immediate

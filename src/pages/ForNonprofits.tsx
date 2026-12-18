@@ -7,33 +7,12 @@ import { CallToActionSection } from "@/components/for-pages/CallToActionSection"
 import { NonprofitBenefits } from "@/components/for-pages/nonprofits/NonprofitBenefits";
 import { NonprofitBentoGrid } from "@/components/for-pages/nonprofits/NonprofitBentoGrid";
 import { NonprofitHowItWorks } from "@/components/for-pages/nonprofits/NonprofitHowItWorks";
-import { SEOManager } from "@/components/shared/SEOManager";
-import { StructuredData } from "@/components/shared/StructuredData";
 import NonprofitsHero from "@/components/for-pages/nonprofits/NonprofitsHero";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 
 export default function ForNonprofits() {
-  const serviceData = {
-    name: "Coompass for Nonprofits",
-    description: "Expand your nonprofit's reach and amplify your impact by connecting with mission-aligned companies and skilled volunteers through Coompass.",
-    url: "https://coompass.org/for-nonprofits",
-    provider: {
-      '@type': 'Organization',
-      name: 'Coompass',
-      url: 'https://coompass.org'
-    }
-  };
-
   return (
     <>
-      <SEOManager 
-        title="For Nonprofits"
-        description="Expand your nonprofit's reach and amplify your impact by connecting with mission-aligned companies and skilled volunteers through Coompass."
-        canonicalUrl="/for-nonprofits"
-      />
-      
-      <StructuredData type="Service" data={serviceData} />
-
       {/* New Hero Section */}
       <NonprofitsHero />
 

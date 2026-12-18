@@ -1,32 +1,10 @@
 
 import { Header } from "@/components/home/Header";
 import { Card, CardContent } from "@/components/ui/card";
-import { SEOManager } from "@/components/shared/SEOManager";
-import { StructuredData } from "@/components/shared/StructuredData";
 
 export default function TermsConditions() {
-  const pageData = {
-    name: "Terms and Conditions",
-    description: "Legal terms governing the use of Coompass's social impact platform",
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": "https://coompass.org/terms-conditions"
-    },
-    datePublished: "2026-06-01",
-    dateModified: "2026-06-01"
-  };
-
   return (
     <div className="min-h-screen flex flex-col">
-      <SEOManager 
-        title="Terms and Conditions"
-        description="Read Coompass's terms and conditions to understand your rights and responsibilities when using our platform for social impact initiatives."
-        canonicalUrl="/terms-conditions"
-        keywords="terms and conditions, legal terms, Coompass platform, social impact, volunteering terms, user agreement"
-      />
-      
-      <StructuredData type="WebPage" data={pageData} />
-      
       <div className="bg-gray-900">
         <Header variant="light" />
       </div>

@@ -1,7 +1,5 @@
 
 import { Header } from "@/components/home/Header";
-import { AuroraText } from "@/components/ui/aurora-text";
-import { SEOManager } from "@/components/shared/SEOManager";
 import { ReactNode } from "react";
 
 interface PageLayoutProps {
@@ -10,35 +8,11 @@ interface PageLayoutProps {
   children: ReactNode;
   textColor?: string;
   hideCallToAction?: boolean;
-  seoTitle?: string;
-  seoDescription?: string;
-  seoKeywords?: string;
 }
 
-export function PageLayout({ 
-  title, 
-  subtitle, 
-  children, 
-  textColor = "green-500",
-  hideCallToAction = false,
-  seoTitle,
-  seoDescription,
-  seoKeywords
-}: PageLayoutProps) {
-  // Generate SEO-optimized content based on the page type
-  const defaultSeoTitle = `Coompass for ${title}`;
-  const defaultSeoDescription = `${subtitle} Join Coompass to connect with partners and create meaningful social impact.`;
-  const defaultSeoKeywords = `coompass ${title.toLowerCase()}, ESG platform for ${title.toLowerCase()}, ${title.toLowerCase()} volunteering, corporate social responsibility ${title.toLowerCase()}`;
-
+export function PageLayout({ children }: PageLayoutProps) {
   return (
     <div className="min-h-screen flex flex-col">
-      <SEOManager 
-        title={seoTitle || defaultSeoTitle}
-        description={seoDescription || defaultSeoDescription}
-        canonicalUrl={`/for-${title.toLowerCase()}`}
-        keywords={seoKeywords || defaultSeoKeywords}
-      />
-      
       {/* Use the default Header (no variant prop, no bg wrapper) */}
       <Header />
       

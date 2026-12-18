@@ -24,8 +24,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Reveal, RevealItem, RevealStagger } from "@/components/motion";
-import { SEOManager } from "@/components/shared/SEOManager";
-
 type OrgItem = {
   title: string;
   description: string;
@@ -109,11 +107,6 @@ const impactNotifications = [
 export default function Services() {
   return (
     <div className="min-h-screen bg-white">
-      <SEOManager
-        title="Services"
-        description="Coompass helps organizations structure, automate and report social impact operations with greater efficiency and visibility."
-        canonicalUrl="/services"
-      />
       <Header />
 
       <main>

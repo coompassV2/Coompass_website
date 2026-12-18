@@ -5,9 +5,6 @@ import { Card } from "@/components/ui/card";
 import { Check } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { SEOManager } from "@/components/shared/SEOManager";
-import { StructuredData } from "@/components/shared/StructuredData";
-
 type CtaLabel = "Get Started" | "Subscribe" | "Request";
 type SegmentToggle = "Volunteers" | "Nonprofits" | "Companies";
 
@@ -128,24 +125,11 @@ const segmentLabelClasses =
 export default function Pricing() {
   const [selectedSegment, setSelectedSegment] = useState<SegmentToggle>("Volunteers");
 
-  const pageData = {
-    name: "Coompass Pricing",
-    description:
-      "Simple pricing for volunteers, nonprofits, and companies creating measurable social impact.",
-    url: "https://coompass.org/pricing",
-  };
   const selectedPlans =
     pricingSegments.find((segment) => segment.title === selectedSegment)?.plans ?? [];
 
   return (
     <div className="min-h-screen bg-white">
-      <SEOManager
-        title="Pricing"
-        description="Simple pricing for volunteers, nonprofits, and companies creating measurable social impact."
-        canonicalUrl="/pricing"
-      />
-      <StructuredData type="WebPage" data={pageData} />
-
       <Header />
 
       <main>
@@ -212,6 +196,7 @@ export default function Pricing() {
               <motion.div
                 key={selectedSegment}
                 className="mt-8 grid gap-6 md:grid-cols-2"
+                data-static-reveal="true"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
@@ -223,6 +208,7 @@ export default function Pricing() {
                   return (
                     <motion.div
                       key={`${selectedSegment}-${plan.name}`}
+                      data-static-reveal="true"
                       initial={{ opacity: 0, y: 14 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.24, delay: index * 0.05, ease: "easeOut" }}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { getABTestVariant, trackABTestEvent } from '@/utils/abTesting';
 
@@ -11,15 +11,14 @@ const heroVideos = {
 };
 
 export function Hero() {
-  // Generate random video selection on every component render
-  const variants = ['A', 'B', 'C', 'E'];
-  const randomVariant = variants[Math.floor(Math.random() * variants.length)];
-  const selectedVideo = heroVideos[randomVariant as keyof typeof heroVideos];
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
 
   useEffect(() => {
-    // Track the video view
-    trackABTestEvent('heroVideo', randomVariant, 'view');
-  }, [randomVariant]);
+    const variants = ["A", "B", "C", "E"] as const;
+    const randomVariant = variants[Math.floor(Math.random() * variants.length)];
+    setSelectedVideo(heroVideos[randomVariant]);
+    trackABTestEvent("heroVideo", randomVariant, "view");
+  }, []);
 
   // Animation variants
   const containerVariants = {
@@ -61,13 +60,13 @@ export function Hero() {
     <div className="relative z-10 flex min-h-[100dvh] w-full flex-col overflow-hidden">
       {/* Video Background with overlay */}
       <div className="absolute inset-0 z-0">
-        <video 
-          autoPlay 
-          muted 
-          loop 
+        <video
+          autoPlay
+          muted
+          loop
           className="w-full h-full object-cover"
         >
-          <source src={selectedVideo} type="video/mp4" />
+          {selectedVideo ? <source src={selectedVideo} type="video/mp4" /> : null}
         </video>
         <div className="absolute inset-0 bg-black/50 z-10"></div>
       </div>
@@ -75,6 +74,7 @@ export function Hero() {
       {/* Main Content Area - left-aligned, vertically centered */}
       <motion.div 
         className="relative z-20 mt-20 flex flex-1 items-end justify-start px-4 pb-8 sm:mt-24 sm:px-6 lg:pb-12 lg:px-12"
+        data-static-reveal="true"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -83,10 +83,12 @@ export function Hero() {
           {/* Headline */}
           <motion.h1 
             className="mb-6 text-3xl font-light leading-tight sm:mb-8 sm:text-4xl md:text-5xl md:leading-none lg:text-6xl xl:text-7xl"
+            data-static-reveal="true"
             variants={headlineVariants}
           >
             <motion.span 
               className="block text-white mb-4"
+              data-static-reveal="true"
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
@@ -98,12 +100,14 @@ export function Hero() {
           {/* Paragraph */}
           <motion.p 
             className="lg:max-w-3xl text-white font-normal text-lg leading-relaxed"
+            data-static-reveal="true"
             variants={textVariants}
           >
             Connect your company with the social economy, mobilize your people, track every initiative, and report your impact with the same rigor you apply to financial performance.
           </motion.p>
           <motion.div
             className="mt-6 flex flex-wrap gap-3"
+            data-static-reveal="true"
             variants={textVariants}
           >
             <a
