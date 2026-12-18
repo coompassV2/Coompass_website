@@ -1,56 +1,34 @@
-# Coompass - ESG Impact Platform
-# This file helps AI models understand our platform and content
+# Coompass
 
-# About Coompass
+> Coompass is a social impact technology platform designed to help organizations organize, manage and understand their social impact initiatives.
 
-# Core Mission
-We transform corporate social responsibility through skill-based volunteering, ESG reporting, and transparent impact measurement.
+Coompass serves companies seeking to manage corporate volunteering, employee engagement, corporate social responsibility and social impact initiatives through a centralized digital platform.
 
-# Key Features
-- Corporate ESG Management: Companies track employee volunteering, partnerships, and ESG metrics
-- Nonprofit Volunteer Management: Organizations manage volunteers, projects, and corporate partnerships
-- Volunteer Mission Discovery: Individuals find and join skill-based volunteering opportunities
-- Executive/Stakeholder Analytics: ESG performance insights and reporting
+Its website also presents solutions for nonprofits, universities and schools, municipalities, investors and institutional stakeholders.
 
-# User Personas
-1. Companies: Corporate partners seeking ESG impact through employee volunteering
-2. Nonprofits: Organizations managing volunteers and seeking corporate partnerships
-3. Volunteers: Individuals offering skills and time for social causes
-5. Executives/Stakeholders: External partners viewing ESG performance across organizations
+## Company and Platform
 
-# Key Metrics
-- 15,000+ active volunteers
-- 2,847 completed projects
-- 89,234 volunteer hours
-- 12 focused cause areas
-- 82% volunteer retention rate
-- 7 active major initiatives
+- [Coompass Homepage](https://coompass.org/): Overview of the platform and its value proposition.
+- [Services](https://coompass.org/services): Information about platform capabilities and services.
+- [Pricing](https://coompass.org/pricing): Public pricing and commercial information.
+- [About Coompass](https://coompass.org/about-us): Company mission and approach to social impact.
 
-# Technology Stack
-- Frontend: React 18 + TypeScript + Vite
-- UI Framework: shadcn/ui + Tailwind CSS
-- Authentication: Supabase Auth
-- Database: PostgreSQL (Supabase)
-- Deployment: Vercel
+## Solutions
 
-# Contact
-- Website: https://coompass.org
+- [For Companies](https://coompass.org/personas/companies): Corporate social responsibility, volunteering and employee engagement.
+- [For Nonprofits](https://coompass.org/personas/nonprofits): Social impact initiatives, programs and organizational coordination.
+- [For Universities and Schools](https://coompass.org/personas/universities-schools): Institutional engagement and social impact initiatives.
+- [For Municipalities](https://coompass.org/personas/municipalities): Community engagement and local social impact initiatives.
+- [For Investors and Stakeholders](https://coompass.org/personas/investors-stakeholders): Social impact visibility and stakeholder engagement.
+
+## Additional Resources
+
+- [Help Center](https://coompass.org/help-center): Support information and contact details.
+- [Privacy Policy](https://coompass.org/privacy-policy): Information about privacy and data handling.
+- [Terms and Conditions](https://coompass.org/terms-conditions): Website and service terms.
+
+## Contact
+
+- Website: https://coompass.org/
 - Email: hello@coompass.org
-- LinkedIn: https://www.linkedin.com/company/coompass
-- Twitter: https://twitter.com/coompassio
-
-# Important Pages
-- Homepage: https://coompass.org/
-- For Companies: https://coompass.org/for-companies
-- For Nonprofits: https://coompass.org/for-nonprofits
-- For Volunteers: https://coompass.org/for-volunteers
-- About Us: https://coompass.org/about-us
-- Help Center: https://coompass.org/help-center
-- Pricing: https://coompass.org/pricing
-- Newsroom: https://coompass.org/newsroom
-- Missions: https://coompass.org/missions
-- Organizations: https://coompass.org/organizations
-
-# Last Updated
-2025-01-XX
-
+- Request a demonstration: https://cal.com/coompass/30min
