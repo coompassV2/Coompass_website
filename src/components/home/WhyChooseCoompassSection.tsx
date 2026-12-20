@@ -55,8 +55,7 @@ export function WhyChooseCoompassSection() {
             Why choose Coompass
           </h2>
           <p className="mt-4 text-base font-light leading-relaxed text-white/85 md:text-lg">
-            One size does not fit all. Impact looks different across every sector and every business.
-            Unique needs deserve a unique solution.
+            Companies lead most rollouts. Nonprofits, universities, municipalities and foundations use Coompass to coordinate programs, partners and reporting with the same operating structure.
           </p>
         </div>
 

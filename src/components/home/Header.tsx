@@ -119,7 +119,12 @@ export function Header({ variant = "dark" }: HeaderProps) {
       </nav>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-        <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={`${ctaBtn} hidden sm:inline-flex`}>
+        <a
+          href={CALENDLY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${ctaBtn} inline-flex px-3 text-sm sm:px-6`}
+        >
           Book a demo
         </a>
 

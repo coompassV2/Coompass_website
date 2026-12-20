@@ -42,14 +42,14 @@ export default function NonprofitsPersona() {
       resultsImageSrc="/covers/nonprofit-powerful-results.png"
       resultsImageAlt="Coompass nonprofit results overview"
       processSectionTitle="How It Works"
-      processSectionDescription="See exactly how your nonprofit can use Coompass today. From volunteer management tools, to reporting and AI assistance. Everything your organization needs to scale."
+      processSectionDescription="See how a nonprofit can use Coompass to coordinate volunteers, partners and reporting."
       processSteps={[
         { number: 1, title: "Sign up and create your organization's public profile." },
         { number: 2, title: "Post new projects or missions with your current needs." },
         { number: 3, title: "Respond to companies or volunteers who apply to help." },
         { number: 4, title: "Track volunteer involvement and manage partners." },
         { number: 5, title: "Downlod reports anytime to share your impact." },
-        { number: 6, title: "Use our AI assistant to better create your missions and programs." },
+        { number: 6, title: "Share activity updates with partners and supporters." },
       ]}
       ctaTitle="See how Coompass supports your nonprofit"
       ctaDescription="Book a walkthrough of the nonprofit workflow and reporting model aligned to your mission delivery."

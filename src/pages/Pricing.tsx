@@ -123,7 +123,7 @@ const segmentLabelClasses =
   "rounded-full px-5 py-2 text-sm font-light tracking-[0.01em] transition-colors";
 
 export default function Pricing() {
-  const [selectedSegment, setSelectedSegment] = useState<SegmentToggle>("Volunteers");
+  const [selectedSegment, setSelectedSegment] = useState<SegmentToggle>("Companies");
 
   const selectedPlans =
     pricingSegments.find((segment) => segment.title === selectedSegment)?.plans ?? [];
@@ -137,10 +137,10 @@ export default function Pricing() {
           <div className="mx-auto w-full max-w-7xl px-6 sm:px-4 sm:px-6 lg:px-12">
             <section className="mx-auto max-w-4xl text-center">
               <h1 className="text-4xl font-light leading-[1.02] tracking-[-0.02em] text-white md:text-5xl lg:text-6xl">
-                Simple Plans. No Complexity.
+                Plans for companies and partner organizations
               </h1>
               <p className="mx-auto mt-5 max-w-3xl text-base font-light leading-relaxed text-slate-300 md:text-lg">
-                Choose the plan that fits your impact
+                Company rollouts start with a conversation. Nonprofit and individual plans remain available.
               </p>
             </section>
 
@@ -150,13 +150,13 @@ export default function Pricing() {
                   type="button"
                   className={cn(
                     segmentLabelClasses,
-                    selectedSegment === "Volunteers"
+                    selectedSegment === "Companies"
                       ? "bg-white text-slate-900"
                       : "text-slate-300 hover:text-white"
                   )}
-                  onClick={() => setSelectedSegment("Volunteers")}
+                  onClick={() => setSelectedSegment("Companies")}
                 >
-                  Individuals
+                  Companies
                 </button>
                 <button
                   type="button"
@@ -174,13 +174,13 @@ export default function Pricing() {
                   type="button"
                   className={cn(
                     segmentLabelClasses,
-                    selectedSegment === "Companies"
+                    selectedSegment === "Volunteers"
                       ? "bg-white text-slate-900"
                       : "text-slate-300 hover:text-white"
                   )}
-                  onClick={() => setSelectedSegment("Companies")}
+                  onClick={() => setSelectedSegment("Volunteers")}
                 >
-                  Companies
+                  Individuals
                 </button>
               </div>
             </div>
@@ -268,7 +268,7 @@ export default function Pricing() {
                           )}
                         >
                           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                            {plan.cta}
+                            {isCompanySegment ? "Book a demo" : plan.cta}
                           </a>
                         </Button>
                       </Card>

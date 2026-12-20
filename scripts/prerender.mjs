@@ -12,8 +12,8 @@ if (!template.includes('<div id="root"></div>')) {
 const serverEntry = pathToFileURL(join(root, "build/ssr/entry-server.js")).href;
 const { render, publicPaths } = await import(serverEntry);
 
-if (!Array.isArray(publicPaths) || publicPaths.length !== 15) {
-  throw new Error(`Expected 15 public paths, received ${publicPaths?.length ?? 0}`);
+if (!Array.isArray(publicPaths) || publicPaths.length !== 14) {
+  throw new Error(`Expected 14 public paths, received ${publicPaths?.length ?? 0}`);
 }
 
 const assetReferences = [...template.matchAll(/\/assets\/[^"']+/g)].map((match) => match[0]);

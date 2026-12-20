@@ -8,22 +8,22 @@ type StatCard = {
 
 const STATS: StatCard[] = [
   {
-    value: "70+",
-    title: "Causes & Missions Supported",
+    value: "Engage",
+    title: "Employee and volunteer participation",
     description:
-      "Helping companies connect their impact programs with real initiatives ready to be activated.",
+      "Give people a clear way to join initiatives and keep participation records in one place.",
   },
   {
-    value: "100+",
-    title: "Nonprofits in the Network",
+    value: "Partner",
+    title: "Nonprofit and community collaboration",
     description:
-      "A growing ecosystem of verified social organisations available for corporate impact programs.",
+      "Coordinate with social organizations and keep partnership activity visible to the teams involved.",
   },
   {
-    value: "10k+",
-    title: "Corporate Volunteers Reached",
+    value: "Report",
+    title: "Structured impact records",
     description:
-      "Supporting companies with the infrastructure to engage, manage and measure participation at scale.",
+      "Turn initiatives, participation and partner activity into reports teams can share internally.",
   },
 ];
 
@@ -34,7 +34,7 @@ export function ImpactStatsSection() {
         <Reveal className="mb-10 max-w-3xl text-center md:mb-12 md:mx-auto">
           <p className="mb-3 text-sm font-light text-black/60">Our Impact</p>
           <h2 className="text-4xl font-light leading-tight text-black md:text-5xl">
-            Impact infrastructure already in motion
+            From participation to reporting
           </h2>
         </Reveal>
 
@@ -60,7 +60,7 @@ export function ImpactStatsSection() {
 
                 <div className={`relative z-10 ${index === 0 ? "text-white" : "text-black"}`}>
                   <p
-                    className={`mb-3 text-5xl font-semibold leading-none md:text-6xl ${index === 0 ? "text-white" : "text-black"}`}
+                    className={`mb-3 text-3xl font-semibold leading-none md:text-4xl ${index === 0 ? "text-white" : "text-black"}`}
                   >
                     {stat.value}
                   </p>

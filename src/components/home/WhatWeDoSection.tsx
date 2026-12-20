@@ -91,9 +91,9 @@ export function WhatWeDoSection() {
       <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto mb-10 max-w-[700px] text-center md:mb-12">
           <p className="mb-3 text-sm font-light text-black/60">Our Work</p>
-          <h2 className="text-4xl font-light leading-tight text-black md:text-5xl">What we do?</h2>
+          <h2 className="text-4xl font-light leading-tight text-black md:text-5xl">What teams can run with Coompass</h2>
           <p className="mt-4 text-sm font-light leading-relaxed text-black/70 md:text-base">
-            Services designed to turn insight into action, with structure built for execution.
+            Manage initiatives, engage people, collaborate with partners and report social impact from one platform.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">

@@ -9,11 +9,11 @@ const HOW_IT_WORKS_IMAGE = "/covers/companies-how-it-works-volunteering.png";
 
 const STEPS = [
   "Set up your company profile and ESG goals",
-  "Connect with verified nonprofits and service providers",
+  "Connect with nonprofit partners and service providers",
   "Create missions aligned with your company values",
   "Enable employees to participate based on their skills and interests",
   "Track impact through transparent activity records and verified participation",
-  "Generate comprehensive reports for stakeholders and regulatory compliance",
+  "Generate structured reports for internal teams and stakeholders",
 ] as const;
 
 export function CompaniesPersonaHowItWorks() {
@@ -74,7 +74,7 @@ export function CompaniesPersonaHowItWorks() {
                 "rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600",
               )}
             >
-              Talk to the team
+              Book a demo
             </a>
           </div>
         </Card>

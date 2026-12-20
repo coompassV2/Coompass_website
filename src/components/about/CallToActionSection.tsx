@@ -124,7 +124,7 @@ export function CallToActionSection() {
           >
             <Button 
               className="bg-white text-blue-900 hover:bg-gray-100 shadow-lg"
-              onClick={() => handleNavigation('/for-companies')}
+              onClick={() => handleNavigation('/personas/companies')}
             >
               For Companies
             </Button>

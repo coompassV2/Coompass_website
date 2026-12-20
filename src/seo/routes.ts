@@ -51,14 +51,14 @@ function route(
 export const publicRoutes: PublicRouteSeo[] = [
   route(
     "/",
-    "Social Impact Platform for Companies | Coompass",
-    "Coompass helps companies organize volunteering, partnerships and impact reporting in one platform.",
+    "Social Impact Management Platform | Coompass",
+    "Coompass helps organizations manage volunteering, employee engagement, partnerships and impact reporting in one platform.",
     [organization],
   ),
   route(
     "/about-us",
     "About Us - Technology for Social Impact | Coompass",
-    "Coompass builds the infrastructure companies use to run social impact operations.",
+    "Coompass builds the infrastructure organizations use to run social impact operations.",
   ),
   route(
     "/services",
@@ -72,8 +72,8 @@ export const publicRoutes: PublicRouteSeo[] = [
   ),
   route(
     "/personas/companies",
-    "Corporate Volunteering & CSR Platform | Coompass",
-    "Run corporate volunteering and employee participation with clearer records and less administration.",
+    "Social Impact Management for Companies | Coompass",
+    "Run corporate volunteering, employee engagement, partner collaboration and impact reporting with clearer records.",
   ),
   route(
     "/personas/nonprofits",
@@ -94,11 +94,6 @@ export const publicRoutes: PublicRouteSeo[] = [
     "/personas/investors-stakeholders",
     "Social Impact for Investors & Stakeholders | Coompass",
     "Give boards and stakeholders a clearer view of social impact programs and participation.",
-  ),
-  route(
-    "/for-companies",
-    "Employee Engagement & Impact Programs | Coompass",
-    "How companies use Coompass for employee engagement and CSR program management.",
   ),
   route(
     "/for-nonprofits",

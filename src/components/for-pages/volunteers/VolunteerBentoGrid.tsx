@@ -52,7 +52,7 @@ export function VolunteerBentoGrid() {
       icon: Users,
       title: "Community Network",
       description: "Connect with other professionals who share your passion for social impact and build meaningful relationships.",
-      badge: "5,000+ active volunteers",
+      badge: "Community network",
       bgColorClass: "from-indigo-50 to-indigo-100",
       textColorClass: "text-indigo-600",
       colSpan: 2
@@ -68,7 +68,7 @@ export function VolunteerBentoGrid() {
     {
       icon: BadgeCheck,
       title: "Verified Certificates",
-      description: "Receive blockchain-verified certificates that document your contributions and can be shared on LinkedIn and other professional platforms.",
+      description: "Keep a record of volunteer contributions that can be shared with organizations and professional networks.",
       badge: "Professional recognition",
       bgColorClass: "from-rose-50 to-rose-100",
       textColorClass: "text-rose-600",
