@@ -1,5 +1,5 @@
 export const SITE_ORIGIN = "https://coompass.org";
-export const OG_IMAGE_URL = "https://i.ibb.co/G43g8L2j/lovable-thumbnail-join-coompass.png";
+export const OG_IMAGE_URL = "https://coompass.org/og/coompass-og.jpg";
 
 export type PublicRouteSeo = {
   path: string;

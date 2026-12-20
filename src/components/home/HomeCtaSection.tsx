@@ -18,7 +18,7 @@ export function HomeCtaSection({
       <div className="mx-auto mb-[37px] mt-[37px] w-full max-w-7xl px-4 pb-12 pt-4 sm:px-6 lg:px-12 lg:pb-16">
         <Reveal variant="scaleIn" className="relative overflow-hidden rounded-[28px] bg-[#93eac1] md:rounded-[30px]">
           <img
-            src="https://unsplash.com/photos/vasBHKO3GSs/download?force=true&w=1920"
+            src="/images/marketing/v1/home-cta.webp"
             alt="Team collaborating around charts"
             className="absolute inset-0 h-full w-full object-cover object-right [mask-repeat:no-repeat] [-webkit-mask-repeat:no-repeat] md:[mask-image:linear-gradient(to_left,rgba(0,0,0,1)_0%,rgba(0,0,0,0)_100%)] md:[-webkit-mask-image:linear-gradient(to_left,rgba(0,0,0,1)_0%,rgba(0,0,0,0)_100%)]"
             loading="lazy"

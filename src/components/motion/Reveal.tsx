@@ -16,7 +16,7 @@ type RevealProps = {
   amount?: number;
   /** Use for above-the-fold hero content (animates on mount, not scroll). */
   immediate?: boolean;
-} & Omit<HTMLMotionProps<"motion.div">, "children" | "initial" | "animate" | "whileInView" | "variants" | "viewport">;
+} & Omit<HTMLMotionProps<"div">, "children" | "initial" | "animate" | "whileInView" | "variants" | "viewport">;
 
 const motionComponents = {
   "motion.div": motion.div,
@@ -41,7 +41,7 @@ export function Reveal({
   immediate = false,
   ...rest
 }: RevealProps) {
-  const Component = motionComponents[as];
+  const Component = motionComponents[as] as typeof motion.div;
   const base = motionVariantMap[variant];
   const hidden = base.hidden;
   const visibleBase = typeof base.visible === "object" ? base.visible : { opacity: 1 };

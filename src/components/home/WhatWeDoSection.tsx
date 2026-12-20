@@ -16,7 +16,7 @@ const FEATURES: WhatWeDoFeature[] = [
     description:
       "Bring volunteering, donations, partnerships and internal programs into one single platform with full visibility across your organisation.",
     icon: Target,
-    image: "https://unsplash.com/photos/aEPGPO5ofz8/download?force=true&w=1200",
+    image: "/images/marketing/v1/what-we-do-initiatives.webp",
     imageAlt: "Wind turbines in a field",
     imageClassName: "scale-y-[1.34] scale-x-[1.78] object-[center_58%]",
   },
@@ -25,7 +25,7 @@ const FEATURES: WhatWeDoFeature[] = [
     description:
       "Plan, launch and manage initiatives at scale, with the structure and tools your team needs to execute consistently.",
     icon: Settings2,
-    image: "https://unsplash.com/photos/Lks7vei-eAg/download?force=true&w=1200",
+    image: "/images/marketing/v1/what-we-do-execute.webp",
     imageAlt: "Data dashboard on a laptop screen",
   },
   {
@@ -33,7 +33,7 @@ const FEATURES: WhatWeDoFeature[] = [
     description:
       "Access real-time data on participation, outcomes and performance, turning activity into measurable results.",
     icon: BarChart3,
-    image: "https://unsplash.com/photos/IrRbSND5EUc/download?force=true&w=1200",
+    image: "/images/marketing/v1/what-we-do-measure.webp",
     imageAlt: "Solar panels and clean energy landscape",
   },
   {
@@ -41,8 +41,7 @@ const FEATURES: WhatWeDoFeature[] = [
     description:
       "Generate structured reports that make it easy to communicate impact internally and externally, without manual work.",
     icon: FileText,
-    image:
-      "https://images.unsplash.com/photo-1473445361085-b9a07f55608b?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/marketing/v1/what-we-do-report.webp",
     imageAlt: "Nature restoration and environmental monitoring",
   },
 ];

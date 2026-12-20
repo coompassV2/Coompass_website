@@ -77,7 +77,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
         <img
           src={
             isLight
-              ? "https://coompass.lovable.app/lovable-uploads/ed0df35e-439d-4191-8e03-881490d2a245.png"
+              ? "/lovable-uploads/ed0df35e-439d-4191-8e03-881490d2a245.png"
               : "/lovable-uploads/4be2e00f-693c-4dd3-be7d-8a3ddce5c065.png"
           }
           alt="Coompass Logo"

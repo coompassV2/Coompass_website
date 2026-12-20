@@ -15,12 +15,12 @@ function normalizeLanguageCode(lng: string | null): string {
 }
 
 const resources = {
-  en: { translation: enTranslation as Record<string, string> },
-  "pt-PT": { translation: ptPTTranslation as Record<string, string> },
-  pt: { translation: ptPTTranslation as Record<string, string> },
-  pt_PT: { translation: ptPTTranslation as Record<string, string> },
-  "en-PT": { translation: ptPTTranslation as Record<string, string> },
-  en_PT: { translation: ptPTTranslation as Record<string, string> },
+  en: { translation: enTranslation as unknown as Record<string, string> },
+  "pt-PT": { translation: ptPTTranslation as unknown as Record<string, string> },
+  pt: { translation: ptPTTranslation as unknown as Record<string, string> },
+  pt_PT: { translation: ptPTTranslation as unknown as Record<string, string> },
+  "en-PT": { translation: ptPTTranslation as unknown as Record<string, string> },
+  en_PT: { translation: ptPTTranslation as unknown as Record<string, string> },
 };
 
 let ignoreLanguagePersistence = true;

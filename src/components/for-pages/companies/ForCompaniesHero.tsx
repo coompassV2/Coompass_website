@@ -7,7 +7,7 @@ export default function ForCompaniesHero() {
       variant="fadeIn"
       className="relative flex h-[60vh] min-h-[400px] w-full items-center justify-center"
       style={{
-        backgroundImage: "url('/for-companies-hero.jpg.jpg')",
+        backgroundImage: "url('/for-companies-hero.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

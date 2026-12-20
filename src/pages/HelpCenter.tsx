@@ -28,7 +28,7 @@ function HelpCenterHero() {
     <div
       className="relative w-full h-[60vh] min-h-[400px] flex items-center justify-center"
       style={{
-        backgroundImage: "url('/help-center-hero.png')",
+        backgroundImage: "url('/help-center-hero.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
