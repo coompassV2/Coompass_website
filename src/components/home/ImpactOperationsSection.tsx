@@ -70,7 +70,7 @@ export function ImpactOperationsSection() {
               className="rounded-full bg-white px-8 text-sm font-medium text-[#111827] hover:bg-white/90"
             >
               <a href="https://cal.com/coompass/30min" target="_blank" rel="noopener noreferrer">
-                Schedule demo
+                Book a demo
               </a>
             </Button>
           </div>

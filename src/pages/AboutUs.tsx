@@ -41,16 +41,16 @@ export default function AboutUs() {
                 <motion.div data-static-reveal="true" variants={fadeInUp}>
                   <p className="mb-5 text-sm font-light tracking-[0.14em] text-white/75">About Coompass</p>
                   <h1 className="max-w-4xl text-5xl font-light leading-[0.95] tracking-[-0.02em] text-white md:text-6xl lg:text-[72px]">
-                    We´re building the missing infrastructure for corporate impact.
+                    We are building the missing infrastructure for social impact management.
                   </h1>
                   <p className="mt-8 max-w-3xl text-lg font-light leading-relaxed text-white/85 md:text-xl">
-                    Coompass was created to help teams move from intention to execution, with the tools, structure and visibility needed to run impact operations at scale.
+                    Coompass helps companies and partner organizations move from intention to execution, with the structure and visibility needed to run volunteering, engagement and reporting.
                   </p>
                   <a
                     href="https://cal.com/coompass/30min"
                     className="mt-8 inline-flex items-center justify-center rounded-full border border-white/65 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
                   >
-                    Get a free consultation
+                    Book a demo
                   </a>
                 </motion.div>
                 <motion.div data-static-reveal="true"
@@ -82,7 +82,7 @@ export default function AboutUs() {
                   A future where social impact is easier to manage for every organization.
                 </h2>
                 <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-[#0f5a46]/85 md:text-lg">
-                  We help teams turn removing complexity, simplifying daily operations, and giving organizations the tools they need to create, manage, and grow long-term impact
+                  We help organizations reduce complexity, simplify daily operations, and manage social impact with clearer records and follow-through.
                 </p>
               </div>
             </div>
@@ -170,7 +170,7 @@ export default function AboutUs() {
           <HomeCtaSection
             title="Let’s build your impact infrastructure"
             description="Speak with our team about structuring and scaling your company’s impact operations."
-            buttonText="Talk to the team"
+            buttonText="Book a demo"
             buttonHref="https://cal.com/coompass/30min"
           />
         </main>

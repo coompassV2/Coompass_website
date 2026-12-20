@@ -119,12 +119,12 @@ export default function Services() {
               </RevealItem>
               <RevealItem>
                 <h1 className="text-3xl font-light leading-[1.02] tracking-[-0.02em] text-white sm:text-4xl md:text-5xl lg:text-6xl">
-                  Everything You Need to Manage Social Good Confidently
+                  Manage social impact with structure and visibility
                 </h1>
               </RevealItem>
               <RevealItem>
                 <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-slate-100 md:text-lg">
-                  Built to help you manage your CSR programs confidently, with clarity, security, and real-time control.
+                  Coompass helps companies run volunteering, employee engagement, partner collaboration and impact reporting. Nonprofits, universities, municipalities and foundations can use the same platform to coordinate programs.
                 </p>
               </RevealItem>
             </RevealStagger>
@@ -372,7 +372,7 @@ export default function Services() {
                   />
                   <h3 className="relative z-10 max-w-sm text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">Works with the tools and teams you already use</h3>
                   <p className="relative z-10 mt-4 max-w-md text-sm font-light leading-relaxed text-gray-600">
-                    Connect your impact operations with your internal workflows, partners, reporting needs, and stakeholder visibility.
+                    Keep impact operations aligned with the teams, partners and reporting needs already involved in your programs.
                   </p>
                   <div className="relative z-10 mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
                     {[
@@ -443,7 +443,7 @@ export default function Services() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg" className="rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600">
                 <a href={talkToUsUrl} target="_blank" rel="noopener noreferrer">
-                  Schedule a meeting
+                  Book a demo
                 </a>
               </Button>
             </div>

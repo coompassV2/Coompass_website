@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { trackABTestEvent } from "@/utils/abTesting";
 import { HeroPlaybackControl } from "@/components/home/HeroPlaybackControl";
 import {
@@ -153,7 +154,7 @@ export function Hero() {
             data-static-reveal="true"
           >
             <span className="block text-white mb-4">
-              Your Company’s Impact, Finally Connected. Fully Structured.
+              Social impact, made actionable.
             </span>
           </h1>
           
@@ -162,25 +163,23 @@ export function Hero() {
             className="lg:max-w-3xl text-white font-normal text-lg leading-relaxed"
             data-static-reveal="true"
           >
-            Connect your company with the social economy, mobilize your people, track every initiative, and report your impact with the same rigor you apply to financial performance.
+            Coompass is a social impact management platform. Companies use it to engage employees, run volunteering, collaborate with partners and report what was delivered. Nonprofits, universities, municipalities and foundations use the same operating structure.
           </p>
           <div className="mt-6 flex flex-wrap gap-3" data-static-reveal="true">
             <a
               href="https://cal.com/coompass/30min"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-white/70 bg-black/25 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-black/40"
-            >
-              Schedule Demo
-            </a>
-            <a
-              href="https://cal.com/coompass/30min"
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-white/90"
             >
-              Custom Solution
+              Book a demo
             </a>
+            <Link
+              to="/personas/companies"
+              className="inline-flex items-center justify-center rounded-full border border-white/70 bg-black/25 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-black/40"
+            >
+              See company solutions
+            </Link>
           </div>
         </div>
       </div>

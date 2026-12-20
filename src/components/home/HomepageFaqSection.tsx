@@ -5,12 +5,12 @@ const faqItems = [
   {
     question: "What is Coompass?",
     answer:
-      "Coompass is a software platform designed to help companies manage their entire corporate responsibility operations in one place. From planning and execution to tracking and reporting, Coompass provides the infrastructure to run impact programs with clarity and control.",
+      "Coompass is a social impact management platform. It helps organizations plan initiatives, engage employees and volunteers, collaborate with partners, and report participation and activity in one place.",
   },
   {
     question: "What can companies do with Coompass?",
     answer:
-      "Companies use Coompass to centralise initiatives such as volunteering, donations, partnerships and internal programs, while gaining full visibility over their impact and performance.",
+      "Companies use Coompass to run volunteering and employee engagement, coordinate nonprofit partners, and keep structured records for internal reporting.",
   },
   {
     question: "Does Coompass offer customised solutions?",
@@ -23,9 +23,9 @@ const faqItems = [
       "No. While Coompass is built with enterprise needs in mind, it can be adapted to organisations of different sizes looking to structure and scale their impact operations.",
   },
   {
-    question: "Is there a way for individuals to get involved?",
+    question: "Is Coompass only for companies?",
     answer:
-      "Yes. Coompass also offers a base application where individuals can discover and support nonprofit organisations, making it easier to contribute to meaningful causes.",
+      "No. Companies are the primary commercial focus. Nonprofits, universities, municipalities and foundations can also use Coompass to coordinate programs, partners and reporting.",
   },
 ];
 

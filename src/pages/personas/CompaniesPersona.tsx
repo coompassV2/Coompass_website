@@ -6,10 +6,10 @@ export default function CompaniesPersona() {
   return (
     <PersonaLandingTemplate
       seoTitle="Coompass for Companies"
-      seoDescription="Empower employee volunteering and manage corporate social impact programs with clear reporting and automation."
+      seoDescription="Manage corporate volunteering, employee engagement, partner collaboration and impact reporting in one platform."
       canonicalUrl="/personas/companies"
-      heroTitle="Complete CSR solutions for your team."
-      heroDescription="Coompass offers companies the platform to better run social initiatives with less manual work, stronger employee engagement and clear ESG evidence."
+      heroTitle="Social impact management for company teams."
+      heroDescription="Coompass helps companies engage employees, run volunteering, collaborate with nonprofit partners and keep structured records for reporting."
       heroBackgroundImageSrc="/covers/companies-csr-hero.png"
       heroBackgroundSize="80% auto"
       heroBackgroundPosition="right center"
@@ -46,14 +46,14 @@ export default function CompaniesPersona() {
           title: "Employee Engagement Hub",
           description:
             "Boost team morale and retention by enabling employees to participate in causes aligned with their values, skills, and interests.",
-          tag: "75% higher employee satisfaction",
+          tag: "Employee participation",
           previewImageSrc: "/covers/platform-card-employee-engagement.png",
           previewImageAlt: "Employee engagement icon",
         },
         {
           title: "ESG Metrics",
           description:
-            "Easily track and report on environmental, social, and governance metrics for compliance and stakeholders.",
+            "Track participation and social impact activity, then share structured updates with internal stakeholders.",
           tag: "Real-time reporting",
           previewImageSrc: "/covers/platform-card-esg-metrics.png",
           previewImageAlt: "ESG metrics icon",
@@ -69,8 +69,8 @@ export default function CompaniesPersona() {
         {
           title: "Partnership Ecosystem",
           description:
-            "Access a curated network of verified nonprofits and service providers to create meaningful partnerships and initiatives that align with your company's mission.",
-          tag: "1000+ verified partners worldwide",
+            "Coordinate with nonprofit partners and service providers on initiatives that align with your company's priorities.",
+          tag: "Partner collaboration",
           previewImageSrc: "/covers/platform-card-partnership.png",
           previewImageAlt: "Partnership network icon",
         },
@@ -86,7 +86,7 @@ export default function CompaniesPersona() {
           title: "Impact Verification",
           description:
             "Measure and report social impact with transparent data, verified activities, and easy-to-share reports.",
-          tag: "Tamper-proof records",
+          tag: "Activity records",
           previewImageSrc: "/covers/platform-card-impact-verification.png",
           previewImageAlt: "Impact verification icon",
         },
@@ -114,7 +114,7 @@ export default function CompaniesPersona() {
         </>
       }
       ctaTitle="See Coompass in action for your company"
-      ctaDescription="Book a walkthrough focused on your CSR priorities, employee engagement goals and reporting requirements."
+      ctaDescription="Book a demo focused on volunteering, employee engagement, partner collaboration and reporting needs."
     />
   );
 }

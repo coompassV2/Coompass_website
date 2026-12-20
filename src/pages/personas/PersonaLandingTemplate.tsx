@@ -241,7 +241,7 @@ export default function PersonaLandingTemplate({
               <motion.div variants={heroItem} data-static-reveal="true" className="mt-8">
                 <Button asChild size="lg" className="rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600">
                   <a href={calendlyUrl} target="_blank" rel="noopener noreferrer">
-                    Request a demo
+                    Book a demo
                   </a>
                 </Button>
               </motion.div>
@@ -462,7 +462,7 @@ export default function PersonaLandingTemplate({
             <div className="mt-8 flex justify-center">
               <Button asChild size="lg" className="rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600">
                 <a href={calendlyUrl} target="_blank" rel="noopener noreferrer">
-                  Request a demo
+                  Book a demo
                 </a>
               </Button>
             </div>

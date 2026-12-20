@@ -10,7 +10,7 @@ interface HomeCtaSectionProps {
 export function HomeCtaSection({
   title = "Here when you're ready to begin",
   description = "Reach out for a quick conversation with someone from our team.",
-  buttonText = "Talk to the team",
+  buttonText = "Book a demo",
   buttonHref = "https://cal.com/coompass/30min",
 }: HomeCtaSectionProps) {
   return (

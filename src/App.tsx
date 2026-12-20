@@ -12,7 +12,6 @@ import NotFound from "@/pages/NotFound";
 import Homepage from "@/pages/Homepage";
 import TermsConditions from "@/pages/TermsConditions";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
-import ForCompanies from "@/pages/ForCompanies";
 import ForNonprofits from "@/pages/ForNonprofits";
 import ForVolunteers from "@/pages/ForVolunteers";
 import AboutUs from "@/pages/AboutUs";
@@ -47,7 +46,7 @@ export function AppTree() {
           <Route path="/personas/universities-schools" element={<UniversitiesSchoolsPersona />} />
           <Route path="/personas/municipalities" element={<MunicipalitiesPersona />} />
           <Route path="/personas/investors-stakeholders" element={<InvestorsStakeholdersPersona />} />
-          <Route path="/for-companies" element={<ForCompanies />} />
+          <Route path="/for-companies" element={<Navigate to="/personas/companies" replace />} />
           <Route path="/for-nonprofits" element={<ForNonprofits />} />
           <Route path="/for-volunteers" element={<ForVolunteers />} />
           <Route path="/help-center" element={<HelpCenter />} />
