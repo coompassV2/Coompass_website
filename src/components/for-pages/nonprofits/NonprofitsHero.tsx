@@ -5,7 +5,7 @@ export default function NonprofitsHero() {
     <div
       className="relative w-full h-[60vh] min-h-[400px] flex items-center justify-center"
       style={{
-        backgroundImage: "url('/for-nonprofits-hero.jpg.jpg')",
+        backgroundImage: "url('/for-nonprofits-hero.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

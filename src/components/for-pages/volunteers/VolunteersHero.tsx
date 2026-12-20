@@ -5,7 +5,7 @@ export default function VolunteersHero() {
     <div
       className="relative w-full h-[60vh] min-h-[400px] flex items-center justify-center"
       style={{
-        backgroundImage: "url('/for-volunteers-hero.jpg.jpg')",
+        backgroundImage: "url('/for-volunteers-hero.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

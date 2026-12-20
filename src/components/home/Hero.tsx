@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { trackABTestEvent } from "@/utils/abTesting";
 import { HeroPlaybackControl } from "@/components/home/HeroPlaybackControl";
 import {
@@ -92,42 +91,6 @@ export function Hero() {
   const activeVideo = activeVariant ? HERO_VIDEOS[activeVariant] : null;
   const showPlaybackControl = Boolean(activeVideo) && !playbackFailed;
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 1,
-        staggerChildren: 0.3
-      }
-    }
-  };
-
-  const textVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  const headlineVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 1,
-        ease: "easeOut"
-      }
-    }
-  };
-
   return (
     <div className="relative z-10 flex min-h-[100dvh] w-full flex-col overflow-hidden">
       {/* Poster, optional desktop video, and existing overlay */}
@@ -179,44 +142,29 @@ export function Hero() {
       </div>
       
       {/* Main Content Area - left-aligned, vertically centered */}
-      <motion.div 
+      <div
         className="relative z-20 mt-20 flex flex-1 items-end justify-start px-4 pb-8 sm:mt-24 sm:px-6 lg:pb-12 lg:px-12"
         data-static-reveal="true"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
       >
         <div className="max-w-4xl w-full">
           {/* Headline */}
-          <motion.h1 
+          <h1
             className="mb-6 text-3xl font-light leading-tight sm:mb-8 sm:text-4xl md:text-5xl md:leading-none lg:text-6xl xl:text-7xl"
             data-static-reveal="true"
-            variants={headlineVariants}
           >
-            <motion.span 
-              className="block text-white mb-4"
-              data-static-reveal="true"
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
-            >
+            <span className="block text-white mb-4">
               Your Company’s Impact, Finally Connected. Fully Structured.
-            </motion.span>
-          </motion.h1>
+            </span>
+          </h1>
           
           {/* Paragraph */}
-          <motion.p 
+          <p
             className="lg:max-w-3xl text-white font-normal text-lg leading-relaxed"
             data-static-reveal="true"
-            variants={textVariants}
           >
             Connect your company with the social economy, mobilize your people, track every initiative, and report your impact with the same rigor you apply to financial performance.
-          </motion.p>
-          <motion.div
-            className="mt-6 flex flex-wrap gap-3"
-            data-static-reveal="true"
-            variants={textVariants}
-          >
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3" data-static-reveal="true">
             <a
               href="https://cal.com/coompass/30min"
               target="_blank"
@@ -233,9 +181,9 @@ export function Hero() {
             >
               Custom Solution
             </a>
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
       {showPlaybackControl ? (
         <div className="absolute bottom-4 right-4 z-20">
           <HeroPlaybackControl paused={pausedByUser || autoplayBlocked} onToggle={handlePlaybackToggle} />

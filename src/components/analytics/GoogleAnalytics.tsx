@@ -32,7 +32,7 @@ function initGoogleAnalytics(measurementId: string) {
   };
 
   const initKey = `__ga_initialized_${measurementId}`;
-  const globalState = window as Window & Record<string, unknown>;
+  const globalState = window as unknown as Window & Record<string, unknown>;
   if (!globalState[initKey]) {
     window.gtag("js", new Date());
     window.gtag("config", measurementId, {

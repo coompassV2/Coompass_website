@@ -1,0 +1,25 @@
+---
+description: Public Coompass marketing website development rules
+alwaysApply: true
+---
+
+# Coompass website
+
+This repository publishes the public marketing site at https://coompass.org. Do not modify the authenticated SaaS platform.
+
+## Preserve
+- Commercial copy, pricing, brand identity, SEO, pre-rendering, and routing
+- Approved hero videos and posters in `src/components/home/heroMedia.ts`
+- Existing public routes in `src/App.tsx`
+
+## Assets
+- Prefer local files under `public/` with versioned paths such as `/images/marketing/v1/`
+- Reuse the Vercel Blob store `coompass-website-media` only for approved first-party media
+- Do not add Unsplash, Lovable, icons8, ImgBB, or Google Fonts asset URLs
+- Do not upload third-party media or enable new paid services without founder approval
+
+## Engineering
+- Use `npm run typecheck` and `npm run check`; do not chase historical TypeScript or ESLint diagnostics outside the public site
+- Avoid framework migrations, blanket dependency upgrades, and `npm audit fix --force`
+- Keep internal reports and credentials out of the public repository
+- Open a PR with a Vercel Preview; do not merge into `main` without founder approval

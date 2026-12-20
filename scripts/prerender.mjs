@@ -39,6 +39,17 @@ for (const routePath of publicPaths) {
   if (document.includes("gptengineer") || document.includes("priceCurrency")) {
     throw new Error(`${routePath} contains a removed script or unsupported price schema`);
   }
+  for (const blocked of ["unsplash.com", "images.unsplash.com", "coompass.lovable.app", "img.icons8.com", "i.ibb.co", "fonts.googleapis.com"]) {
+    if (document.includes(blocked)) {
+      throw new Error(`${routePath} still references blocked external asset host: ${blocked}`);
+    }
+  }
+  if (!document.includes("https://coompass.org/og/coompass-og.jpg")) {
+    throw new Error(`${routePath} is missing the local Open Graph image`);
+  }
+  if (routePath === "/" && (!document.includes("/images/marketing/v1/what-we-do-initiatives.webp") || !document.includes("C-4.7-desktop.webp"))) {
+    throw new Error("Homepage is missing local marketing images or approved hero posters");
+  }
 
   const outputPath = routePath === "/" ? templatePath : join(root, "dist", `${routePath.slice(1)}.html`);
   mkdirSync(dirname(outputPath), { recursive: true });

@@ -39,7 +39,7 @@ export const SEOManager: FC<SEOManagerProps> = ({
   description,
   canonicalUrl,
   ogType = 'website',
-  ogImage = 'https://i.ibb.co/G43g8L2j/lovable-thumbnail-join-coompass.png',
+  ogImage = 'https://coompass.org/og/coompass-og.jpg',
   keywords = 'ESG platform, corporate volunteering, social impact, sustainability initiatives, nonprofit partnerships, CSR platform, employee engagement, volunteering',
   noIndex = false,
   structuredData,
