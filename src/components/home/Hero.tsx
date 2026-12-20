@@ -1,24 +1,96 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { getABTestVariant, trackABTestEvent } from '@/utils/abTesting';
-
-// Video URLs for A/B testing
-const heroVideos = {
-  A: "https://videos.pexels.com/video-files/7056594/7056594-uhd_2732_1318_30fps.mp4",
-  B: "https://videos.pexels.com/video-files/7517692/7517692-uhd_2560_1440_25fps.mp4",
-  C: "https://videos.pexels.com/video-files/4770929/4770929-uhd_2560_1440_24fps.mp4",
-  E: "https://videos.pexels.com/video-files/6893741/6893741-uhd_3840_2160_25fps.mp4",
-};
+import { trackABTestEvent } from "@/utils/abTesting";
+import { HeroPlaybackControl } from "@/components/home/HeroPlaybackControl";
+import {
+  HERO_POSTERS,
+  HERO_VIDEOS,
+  getHeroPlaybackPausedByUser,
+  getSessionHeroVideoVariant,
+  hasTrackedHeroVideoView,
+  isDesktopVideoEligible,
+  markHeroVideoViewTracked,
+  setHeroPlaybackPausedByUser,
+  subscribeHeroEligibility,
+  type HeroVideoVariant,
+} from "@/components/home/heroMedia";
 
 export function Hero() {
-  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [activeVariant, setActiveVariant] = useState<HeroVideoVariant | null>(null);
+  const [videoVisible, setVideoVisible] = useState(false);
+  const [playbackFailed, setPlaybackFailed] = useState(false);
+  const [pausedByUser, setPausedByUser] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
   useEffect(() => {
-    const variants = ["A", "B", "C", "E"] as const;
-    const randomVariant = variants[Math.floor(Math.random() * variants.length)];
-    setSelectedVideo(heroVideos[randomVariant]);
-    trackABTestEvent("heroVideo", randomVariant, "view");
+    const syncEligibility = () => {
+      if (!isDesktopVideoEligible()) {
+        setActiveVariant(null);
+        setVideoVisible(false);
+        setPlaybackFailed(false);
+        setAutoplayBlocked(false);
+        return;
+      }
+
+      const variant = getSessionHeroVideoVariant();
+      setActiveVariant(variant);
+      setPausedByUser(getHeroPlaybackPausedByUser());
+      if (!hasTrackedHeroVideoView()) {
+        trackABTestEvent("heroVideo", variant, "view");
+        markHeroVideoViewTracked();
+      }
+    };
+
+    syncEligibility();
+    return subscribeHeroEligibility(syncEligibility);
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !activeVariant || playbackFailed) {
+      return;
+    }
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    if (pausedByUser) {
+      video.pause();
+      return;
+    }
+
+    const playAttempt = video.play();
+    if (playAttempt) {
+      playAttempt.catch(() => {
+        setVideoVisible(false);
+        setAutoplayBlocked(true);
+      });
+    }
+  }, [activeVariant, pausedByUser, playbackFailed]);
+
+  const handlePlaybackToggle = () => {
+    const shouldResume = pausedByUser || autoplayBlocked;
+    setHeroPlaybackPausedByUser(!shouldResume);
+    setPausedByUser(!shouldResume);
+    if (shouldResume) {
+      setAutoplayBlocked(false);
+      const video = videoRef.current;
+      if (video) {
+        const playAttempt = video.play();
+        if (playAttempt) {
+          playAttempt.catch(() => {
+            setVideoVisible(false);
+            setAutoplayBlocked(true);
+          });
+        }
+      }
+    }
+  };
+
+  const activeVideo = activeVariant ? HERO_VIDEOS[activeVariant] : null;
+  const showPlaybackControl = Boolean(activeVideo) && !playbackFailed;
 
   // Animation variants
   const containerVariants = {
@@ -58,16 +130,51 @@ export function Hero() {
 
   return (
     <div className="relative z-10 flex min-h-[100dvh] w-full flex-col overflow-hidden">
-      {/* Video Background with overlay */}
+      {/* Poster, optional desktop video, and existing overlay */}
       <div className="absolute inset-0 z-0">
-        <video
-          autoPlay
-          muted
-          loop
-          className="w-full h-full object-cover"
-        >
-          {selectedVideo ? <source src={selectedVideo} type="video/mp4" /> : null}
-        </video>
+        <picture>
+          <source
+            media="(max-width: 1023px)"
+            srcSet={HERO_POSTERS.mobile.src}
+            type={HERO_POSTERS.mobile.type}
+            width={HERO_POSTERS.mobile.width}
+            height={HERO_POSTERS.mobile.height}
+          />
+          <img
+            src={HERO_POSTERS.desktop.src}
+            alt=""
+            width={HERO_POSTERS.desktop.width}
+            height={HERO_POSTERS.desktop.height}
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </picture>
+        {activeVideo && !playbackFailed ? (
+          <video
+            ref={videoRef}
+            className={`absolute inset-0 h-full w-full object-cover ${videoVisible ? "opacity-100" : "opacity-0"}`}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onPlaying={() => {
+              setAutoplayBlocked(false);
+              setVideoVisible(true);
+            }}
+            onPause={() => {
+              if (!videoVisible) {
+                setVideoVisible(false);
+              }
+            }}
+            onError={() => {
+              setVideoVisible(false);
+              setPlaybackFailed(true);
+            }}
+          >
+            <source src={activeVideo.src} type={activeVideo.type} />
+          </video>
+        ) : null}
         <div className="absolute inset-0 bg-black/50 z-10"></div>
       </div>
       
@@ -129,6 +236,11 @@ export function Hero() {
           </motion.div>
         </div>
       </motion.div>
+      {showPlaybackControl ? (
+        <div className="absolute bottom-4 right-4 z-20">
+          <HeroPlaybackControl paused={pausedByUser || autoplayBlocked} onToggle={handlePlaybackToggle} />
+        </div>
+      ) : null}
     </div>
   );
 }
