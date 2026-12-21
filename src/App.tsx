@@ -56,6 +56,7 @@ export function AppTree() {
           <Route path="/customer-stories/brisa" element={<CustomerStoryDetail slug="brisa" />} />
           <Route path="/customer-stories/cruz-vermelha-sonae-sierra" element={<CustomerStoryDetail slug="cruz-vermelha-sonae-sierra" />} />
           <Route path="/customer-stories/iseg" element={<CustomerStoryDetail slug="iseg" />} />
+          <Route path="/customer-stories/grace" element={<CustomerStoryDetail slug="grace" />} />
           <Route path="/terms-conditions" element={<TermsConditions />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />

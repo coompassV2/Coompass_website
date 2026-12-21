@@ -24,7 +24,7 @@ export function CustomerStoryCard({ story }: { story: CustomerStory }) {
       <p className="mt-3 flex-1 text-sm font-light leading-relaxed text-slate-600">
         {story.overview ?? "Founder-approved narrative pending."}
       </p>
-      <dl className="mt-5 grid grid-cols-2 gap-3">
+      <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {featuredKpis.map((kpi) => (
           <div key={kpi.id} className="rounded-xl bg-slate-50 px-3 py-2">
             <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">{kpi.label}</dt>

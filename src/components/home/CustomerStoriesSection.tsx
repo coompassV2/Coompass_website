@@ -1,8 +1,8 @@
 import { CustomerStoryCard } from "@/components/customer-stories/CustomerStoryCard";
-import { getVisibleCustomerStories } from "@/content/customerStories";
+import { getFeaturedHomepageStories } from "@/content/customerStories";
 
 export function CustomerStoriesSection() {
-  const stories = getVisibleCustomerStories();
+  const stories = getFeaturedHomepageStories();
 
   if (stories.length === 0) {
     return null;

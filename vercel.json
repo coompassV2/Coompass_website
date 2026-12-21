@@ -35,7 +35,8 @@
     { "source": "/customer-stories.html", "destination": "/customer-stories", "permanent": true },
     { "source": "/customer-stories/brisa.html", "destination": "/customer-stories/brisa", "permanent": true },
     { "source": "/customer-stories/cruz-vermelha-sonae-sierra.html", "destination": "/customer-stories/cruz-vermelha-sonae-sierra", "permanent": true },
-    { "source": "/customer-stories/iseg.html", "destination": "/customer-stories/iseg", "permanent": true }
+    { "source": "/customer-stories/iseg.html", "destination": "/customer-stories/iseg", "permanent": true },
+    { "source": "/customer-stories/grace.html", "destination": "/customer-stories/grace", "permanent": true }
   ],
   "rewrites": [
     { "source": "/about-us", "destination": "/about-us.html" },
@@ -54,7 +55,8 @@
     { "source": "/customer-stories", "destination": "/customer-stories.html" },
     { "source": "/customer-stories/brisa", "destination": "/customer-stories/brisa.html" },
     { "source": "/customer-stories/cruz-vermelha-sonae-sierra", "destination": "/customer-stories/cruz-vermelha-sonae-sierra.html" },
-    { "source": "/customer-stories/iseg", "destination": "/customer-stories/iseg.html" }
+    { "source": "/customer-stories/iseg", "destination": "/customer-stories/iseg.html" },
+    { "source": "/customer-stories/grace", "destination": "/customer-stories/grace.html" }
   ],
   "headers": [
     {

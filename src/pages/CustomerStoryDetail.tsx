@@ -46,7 +46,7 @@ export default function CustomerStoryDetail({ slug }: { slug: string }) {
           </div>
         </section>
 
-        <section className="mx-auto grid w-full max-w-7xl gap-5 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-12">
+        <section className="mx-auto grid w-full max-w-7xl gap-5 px-4 py-12 sm:px-6 lg:grid-cols-3 lg:px-12">
           {featuredKpis.map((kpi) => (
             <div key={kpi.id} className="rounded-2xl border border-black/10 bg-white p-5">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-slate-500">{kpi.label}</p>
