@@ -12,8 +12,25 @@ if (!template.includes('<div id="root"></div>')) {
 const serverEntry = pathToFileURL(join(root, "build/ssr/entry-server.js")).href;
 const { render, publicPaths } = await import(serverEntry);
 
-if (!Array.isArray(publicPaths) || publicPaths.length !== 14) {
-  throw new Error(`Expected 14 public paths, received ${publicPaths?.length ?? 0}`);
+const requiredPublicPaths = [
+  "/",
+  "/about-us",
+  "/services",
+  "/pricing",
+  "/personas/companies",
+  "/personas/nonprofits",
+  "/personas/universities-schools",
+  "/personas/municipalities",
+  "/personas/investors-stakeholders",
+  "/for-nonprofits",
+  "/for-volunteers",
+  "/help-center",
+  "/terms-conditions",
+  "/privacy-policy",
+];
+
+if (!Array.isArray(publicPaths) || requiredPublicPaths.some((path) => !publicPaths.includes(path))) {
+  throw new Error(`Expected the 14 core public paths, received ${publicPaths?.length ?? 0}`);
 }
 
 const assetReferences = [...template.matchAll(/\/assets\/[^"']+/g)].map((match) => match[0]);

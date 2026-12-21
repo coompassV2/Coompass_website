@@ -1,12 +1,16 @@
 export const SITE_ORIGIN = "https://coompass.org";
 export const OG_IMAGE_URL = "https://coompass.org/og/coompass-og.jpg";
 
+import { canReviewUnpublishedContent } from "@/content/publication";
+import { customerStories, isStoryPublic } from "@/content/customerStories";
+
 export type PublicRouteSeo = {
   path: string;
   title: string;
   description: string;
   canonical: string;
   jsonLd: Record<string, unknown>[];
+  robots?: string;
 };
 
 const organization = {
@@ -120,6 +124,35 @@ export const publicRoutes: PublicRouteSeo[] = [
     "Privacy Policy | Coompass",
     "How Coompass describes the handling of personal information on this website.",
   ),
+  ...customerStories.filter(isStoryPublic).flatMap((story) => [
+    route(story.path, story.seoTitle, story.seoDescription),
+  ]),
+  ...(customerStories.some(isStoryPublic)
+    ? [
+        route(
+          "/customer-stories",
+          "Customer Stories | Coompass",
+          "See how companies and institutions use Coompass to turn social commitments into action.",
+        ),
+      ]
+    : []),
+];
+
+const reviewCustomerStoryRoutes: PublicRouteSeo[] = [
+  {
+    ...route(
+      "/customer-stories",
+      "Customer Stories | Coompass",
+      "See how companies and institutions use Coompass to turn social commitments into action.",
+    ),
+    robots: "noindex, nofollow",
+  },
+  ...customerStories
+    .filter((story) => !isStoryPublic(story))
+    .map((story) => ({
+      ...route(story.path, story.seoTitle, story.seoDescription),
+      robots: "noindex, nofollow",
+    })),
 ];
 
 export function normalizePublicPath(pathname: string): string {
@@ -131,5 +164,23 @@ export function normalizePublicPath(pathname: string): string {
 
 export function getPublicRoute(pathname: string): PublicRouteSeo | undefined {
   const path = normalizePublicPath(pathname);
-  return publicRoutes.find((entry) => entry.path === path);
+  const published = publicRoutes.find((entry) => entry.path === path);
+  if (published) {
+    return published;
+  }
+
+  if (!canReviewUnpublishedContent()) {
+    return undefined;
+  }
+
+  return reviewCustomerStoryRoutes.find((entry) => entry.path === path);
+}
+
+export function getPrerenderPaths(): string[] {
+  const paths = publicRoutes.map((entry) => entry.path);
+  if (!canReviewUnpublishedContent()) {
+    return paths;
+  }
+
+  return [...paths, ...reviewCustomerStoryRoutes.map((entry) => entry.path)];
 }

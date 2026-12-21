@@ -23,6 +23,8 @@ import MunicipalitiesPersona from "@/pages/personas/MunicipalitiesPersona";
 import UniversitiesSchoolsPersona from "@/pages/personas/UniversitiesSchoolsPersona";
 import InvestorsStakeholdersPersona from "@/pages/personas/InvestorsStakeholdersPersona";
 import HelpCenter from "@/pages/HelpCenter";
+import CustomerStories from "@/pages/CustomerStories";
+import CustomerStoryDetail from "@/pages/CustomerStoryDetail";
 
 export function AppTree() {
   const location = useLocation();
@@ -50,6 +52,10 @@ export function AppTree() {
           <Route path="/for-nonprofits" element={<ForNonprofits />} />
           <Route path="/for-volunteers" element={<ForVolunteers />} />
           <Route path="/help-center" element={<HelpCenter />} />
+          <Route path="/customer-stories" element={<CustomerStories />} />
+          <Route path="/customer-stories/brisa" element={<CustomerStoryDetail slug="brisa" />} />
+          <Route path="/customer-stories/cruz-vermelha-sonae-sierra" element={<CustomerStoryDetail slug="cruz-vermelha-sonae-sierra" />} />
+          <Route path="/customer-stories/iseg" element={<CustomerStoryDetail slug="iseg" />} />
           <Route path="/terms-conditions" element={<TermsConditions />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />

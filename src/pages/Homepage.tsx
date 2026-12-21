@@ -6,6 +6,8 @@ import { ImpactStatsSection } from "@/components/home/ImpactStatsSection";
 import { WhyChooseCoompassSection } from "@/components/home/WhyChooseCoompassSection";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { HomepageFaqSection } from "@/components/home/HomepageFaqSection";
+import { TrustLogosSection } from "@/components/home/TrustLogosSection";
+import { CustomerStoriesSection } from "@/components/home/CustomerStoriesSection";
 
 export default function Homepage() {
   return (
@@ -13,6 +15,10 @@ export default function Homepage() {
       <Header />
 
       <Hero />
+
+      <TrustLogosSection />
+
+      <CustomerStoriesSection />
 
       <WhatWeDoSection />
 
