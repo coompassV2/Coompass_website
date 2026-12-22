@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { CustomerStoryCard } from "@/components/customer-stories/CustomerStoryCard";
 import { getFeaturedHomepageStories } from "@/content/customerStories";
 
@@ -22,6 +23,11 @@ export function CustomerStoriesSection() {
             <CustomerStoryCard key={story.slug} story={story} />
           ))}
         </div>
+        <p className="mt-8 text-center text-sm font-light text-slate-500">
+          <Link to="/customer-stories" className="text-[#0f5f4d] hover:text-[#174c43]">
+            View all customer stories
+          </Link>
+        </p>
       </div>
     </section>
   );

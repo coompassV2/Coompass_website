@@ -21,6 +21,13 @@ Its website also presents solutions for nonprofits, universities and schools, mu
 - [For Municipalities](https://coompass.org/personas/municipalities): Community engagement and local social impact initiatives.
 - [For Investors and Stakeholders](https://coompass.org/personas/investors-stakeholders): Social impact visibility and stakeholder engagement.
 
+## Customer Stories
+
+- [Customer Stories](https://coompass.org/customer-stories): Published customer and project stories.
+- [Grupo BRISA / Impact+](https://coompass.org/customer-stories/brisa): How Grupo BRISA uses Coompass to connect employees, partner nonprofits and social causes.
+- [Portuguese Red Cross / Sonae Sierra - Geração Futuro](https://coompass.org/customer-stories/cruz-vermelha-sonae-sierra): How the digital platform supports the Geração Futuro programme.
+- [GRACE / Plataforma +Impacto](https://coompass.org/customer-stories/grace): How GRACE member companies access Plataforma +Impacto to explore collaboration with social partners.
+
 ## Additional Resources
 
 - [Help Center](https://coompass.org/help-center): Support information and contact details.

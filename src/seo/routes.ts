@@ -139,14 +139,18 @@ export const publicRoutes: PublicRouteSeo[] = [
 ];
 
 const reviewCustomerStoryRoutes: PublicRouteSeo[] = [
-  {
-    ...route(
-      "/customer-stories",
-      "Customer Stories | Coompass",
-      "See how companies and institutions use Coompass to turn social commitments into action.",
-    ),
-    robots: "noindex, nofollow",
-  },
+  ...(customerStories.some(isStoryPublic)
+    ? []
+    : [
+        {
+          ...route(
+            "/customer-stories",
+            "Customer Stories | Coompass",
+            "See how companies and institutions use Coompass to turn social commitments into action.",
+          ),
+          robots: "noindex, nofollow",
+        },
+      ]),
   ...customerStories
     .filter((story) => !isStoryPublic(story))
     .map((story) => ({

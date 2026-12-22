@@ -27,10 +27,17 @@ const requiredPublicPaths = [
   "/help-center",
   "/terms-conditions",
   "/privacy-policy",
+  "/customer-stories",
+  "/customer-stories/brisa",
+  "/customer-stories/cruz-vermelha-sonae-sierra",
+  "/customer-stories/grace",
 ];
 
 if (!Array.isArray(publicPaths) || requiredPublicPaths.some((path) => !publicPaths.includes(path))) {
-  throw new Error(`Expected the 14 core public paths, received ${publicPaths?.length ?? 0}`);
+  throw new Error(`Expected the 18 public paths, received ${publicPaths?.length ?? 0}`);
+}
+if (publicPaths.includes("/customer-stories/iseg") && process.env.VERCEL_ENV === "production") {
+  throw new Error("ISEG must remain unpublished in production prerendering.");
 }
 
 const assetReferences = [...template.matchAll(/\/assets\/[^"']+/g)].map((match) => match[0]);

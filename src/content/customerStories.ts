@@ -91,8 +91,8 @@ export const customerStories: CustomerStory[] = [
   {
     slug: "brisa",
     path: "/customer-stories/brisa",
-    publicationStatus: "draft",
-    publicationAuthorized: false,
+    publicationStatus: "approved",
+    publicationAuthorized: true,
     customerName: "Grupo BRISA",
     projectName: "Impact+",
     displayName: "Grupo BRISA / Impact+",
@@ -152,8 +152,8 @@ export const customerStories: CustomerStory[] = [
   {
     slug: "cruz-vermelha-sonae-sierra",
     path: "/customer-stories/cruz-vermelha-sonae-sierra",
-    publicationStatus: "draft",
-    publicationAuthorized: false,
+    publicationStatus: "approved",
+    publicationAuthorized: true,
     customerName: "Portuguese Red Cross / Sonae Sierra",
     projectName: "Geração Futuro",
     displayName: "Portuguese Red Cross / Sonae Sierra - Geração Futuro",
@@ -222,8 +222,8 @@ export const customerStories: CustomerStory[] = [
   {
     slug: "grace",
     path: "/customer-stories/grace",
-    publicationStatus: "draft",
-    publicationAuthorized: false,
+    publicationStatus: "approved",
+    publicationAuthorized: true,
     customerName: "GRACE",
     projectName: "Plataforma +Impacto",
     displayName: "GRACE / Plataforma +Impacto",
