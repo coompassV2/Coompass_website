@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -26,6 +26,16 @@ import HelpCenter from "@/pages/HelpCenter";
 import CustomerStories from "@/pages/CustomerStories";
 import CustomerStoryDetail from "@/pages/CustomerStoryDetail";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 export function AppTree() {
   const location = useLocation();
   const normalizedPath = normalizePublicPath(location.pathname);
@@ -33,6 +43,7 @@ export function AppTree() {
 
   return (
     <LanguageHydration>
+      <ScrollToTop />
       <GoogleAnalytics />
       <RouteSeo />
       <Routes location={routeLocation}>
