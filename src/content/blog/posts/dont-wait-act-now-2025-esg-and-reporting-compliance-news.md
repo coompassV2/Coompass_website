@@ -73,9 +73,9 @@ Coompass is the all-in-one platform that helps businesses track, report, and opt
 
 To gain a clearer understanding of the importance of ESG and its impact on the corporate world, check out these related Coompass articles:
 
-- [**ESG in the Corporate World: Why It Matters More Than Ever** — Learn why ESG is no longer optional for businesses and why it matters more than ever.
-- [**Why ESG Adoption Is Here** — Discover the forces driving ESG adoption across all industries.
-- [**The ESG Reporting Countdown: A Detailed Overview** — Get a complete breakdown of the ESG reporting process and how businesses can prepare.
+- [**ESG in the Corporate World: Why It Matters More Than Ever**](https://coompass.medium.com/esg-in-the-corporate-world-why-it-matters-more-than-ever-5e7a042684ae) — Learn why ESG is no longer optional for businesses and why it matters more than ever.
+- [**Why ESG Adoption Is Here**](https://coompass.medium.com/why-esg-adoption-is-here-260c667eaa39) — Discover the forces driving ESG adoption across all industries.
+- [**The ESG Reporting Countdown: A Detailed Overview**](https://coompass.medium.com/the-esg-reporting-countdown-a-detailed-overview-20e6e86cce0e) — Get a complete breakdown of the ESG reporting process and how businesses can prepare.
 
 The time to act is now. Companies that are prepared will gain a competitive advantage, enhance their brand reputation, and attract investments from sustainability-focused investors. However, those that delay risk falling behind in the race for ESG (Environmental, Social, and Governance) excellence.
 

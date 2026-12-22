@@ -84,7 +84,7 @@ At Coompass, we are not just building a platform; we are creating an ecosystem, 
 
 Our roadmap is updated bi-weekly to keep the community in the loop with our latest progress, milestones, and exciting developments. Whether you’re an organization looking to engage your employees in volunteering or an individual seeking impactful opportunities, our roadmap will provide you with the most current information on how we’re evolving to meet your needs.
 
-[**Check out our roadmap** to see how Coompass is shaping the future of volunteering, ESG reporting, and sustainable development.
+[**Check out our roadmap**](https://www.notion.so/e08be489d94c45acbf0fa6eabc3067c7?pvs=21) to see how Coompass is shaping the future of volunteering, ESG reporting, and sustainable development.
 
 #### Looking Ahead: The Future of Coompass
 

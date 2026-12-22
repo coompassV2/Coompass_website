@@ -62,7 +62,7 @@ Coompass is a pioneering platform at the forefront of this ESG transformation, a
 
 ESG is no longer an optional consideration for companies or a buzzword; it’s becoming a well-established legal framework. It’s a fundamental part of corporate identity and purpose. Businesses that embrace ESG principles are not only contributing to a better world but also positioning themselves for long-term success and market accountability.
 
-[*Join Coompass today and embark on your ESG journey.*
+[*Join Coompass today and embark on your ESG journey.*](https://tally.so/r/3xYk7o)
 
 ### About Coompass
 

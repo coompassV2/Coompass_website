@@ -65,7 +65,7 @@ Through this collaboration, Espaço T will be able to scale its impact, attract 
 
 Want to make a difference like Espaço T? Whether you’re an individual looking to volunteer or a corporate partner eager to give back to the community, Coompass is here to help you find opportunities to get involved. The inspiring work of Espaço T demonstrates that, together, we can break down barriers, create inclusivity, and foster positive change.
 
-If you’re interested in learning more about **Espaço T** or how Coompass can support your volunteering initiatives, get in touch today! [**Contact us here** and join us in creating a more inclusive and impactful world through art and community action.
+If you’re interested in learning more about **Espaço T** or how Coompass can support your volunteering initiatives, get in touch today! [**Contact us here**](https://www.notion.so/Spotlight-On-Impact-Meet-Inspiring-Social-Organizations-Espa-o-T-17aaacd45dcb801daacff053940792a9?pvs=21) and join us in creating a more inclusive and impactful world through art and community action.
 
 ### About Espaço T
 
