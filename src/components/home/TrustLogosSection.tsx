@@ -24,12 +24,12 @@ export function TrustLogosSection() {
                 {credibilityLogos
                   .filter((logo) => logo.group === group.id)
                   .map((logo) => (
-                    <div key={logo.name} className="flex h-16 items-center justify-center px-2">
+                    <div key={logo.name} className="flex h-16 w-full items-center justify-center px-2">
                       <img
                         src={logo.src}
                         alt={logo.alt}
                         loading="lazy"
-                        className={`h-10 w-auto max-w-full object-contain opacity-90 ${logo.className ?? ""}`}
+                        className="h-11 w-auto max-h-11 max-w-[10.5rem] object-contain opacity-90"
                       />
                     </div>
                   ))}
