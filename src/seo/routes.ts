@@ -3,6 +3,8 @@ export const OG_IMAGE_URL = "https://coompass.org/og/coompass-og.jpg";
 
 import { canReviewUnpublishedContent } from "@/content/publication";
 import { customerStories, isStoryPublic } from "@/content/customerStories";
+import { blogCatalog, type BlogCatalogEntry } from "@/content/blog/catalog";
+import type { BlogPost } from "@/content/blog/types";
 
 export type PublicRouteSeo = {
   path: string;
@@ -11,6 +13,12 @@ export type PublicRouteSeo = {
   canonical: string;
   jsonLd: Record<string, unknown>[];
   robots?: string;
+  ogType?: "website" | "article";
+  image?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  language?: string;
 };
 
 const organization = {
@@ -136,7 +144,71 @@ export const publicRoutes: PublicRouteSeo[] = [
         ),
       ]
     : []),
+  route(
+    "/blog",
+    "Blog | Social Impact Management Insights | Coompass",
+    "Articles on corporate volunteering, social impact, ESG, nonprofit partnerships and Coompass news.",
+  ),
+  ...blogCatalog.filter((post) => post.publicationStatus === "published").map(blogRoute),
 ];
+
+function getBlogPostPath(post: Pick<BlogPost, "slug">): string {
+  return `/blog/${post.slug}`;
+}
+
+function blogRoute(post: BlogCatalogEntry): PublicRouteSeo {
+  const path = getBlogPostPath(post);
+  const canonical = `${SITE_ORIGIN}${path}`;
+  const image = post.coverImage ? `${SITE_ORIGIN}${post.coverImage}` : OG_IMAGE_URL;
+  return {
+    path,
+    title: `${post.title} | Coompass`,
+    description: post.description,
+    canonical,
+    ogType: "article",
+    image,
+    publishedTime: post.publishedAt,
+    modifiedTime: post.modifiedAt,
+    author: post.author,
+    language: post.language,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        datePublished: post.publishedAt,
+        dateModified: post.modifiedAt,
+        inLanguage: post.language,
+        mainEntityOfPage: canonical,
+        image,
+        author: {
+          "@type": "Organization",
+          name: post.author,
+          url: post.authorProfile || `${SITE_ORIGIN}/about-us`,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Coompass",
+          url: `${SITE_ORIGIN}/`,
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE_ORIGIN}/favicon.png`,
+          },
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_ORIGIN}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: canonical },
+        ],
+      },
+    ],
+  };
+}
 
 const reviewCustomerStoryRoutes: PublicRouteSeo[] = [
   ...(customerStories.some(isStoryPublic)
@@ -177,6 +249,16 @@ export function getPublicRoute(pathname: string): PublicRouteSeo | undefined {
     return undefined;
   }
 
+  const reviewPost = blogCatalog.find(
+    (post) => getBlogPostPath(post) === path && post.publicationStatus !== "published" && canReviewUnpublishedContent(),
+  );
+  if (reviewPost) {
+    return {
+      ...blogRoute(reviewPost),
+      robots: "noindex, nofollow",
+    };
+  }
+
   return reviewCustomerStoryRoutes.find((entry) => entry.path === path);
 }
 
@@ -186,5 +268,9 @@ export function getPrerenderPaths(): string[] {
     return paths;
   }
 
-  return [...paths, ...reviewCustomerStoryRoutes.map((entry) => entry.path)];
+  const reviewPosts = blogCatalog
+    .filter((post) => post.publicationStatus !== "published")
+    .map((post) => getBlogPostPath(post));
+
+  return [...paths, ...reviewCustomerStoryRoutes.map((entry) => entry.path), ...reviewPosts];
 }

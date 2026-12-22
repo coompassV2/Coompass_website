@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from "react";
+import { ComponentType, ReactNode, Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -25,6 +25,28 @@ import InvestorsStakeholdersPersona from "@/pages/personas/InvestorsStakeholders
 import HelpCenter from "@/pages/HelpCenter";
 import CustomerStories from "@/pages/CustomerStories";
 import CustomerStoryDetail from "@/pages/CustomerStoryDetail";
+import { getRegisteredBlogArticlePage, getRegisteredBlogPage } from "@/content/blog/pageRegistry";
+
+const LazyBlog = lazy(() => import("@/pages/Blog"));
+const LazyBlogArticle = lazy(() => import("@/pages/BlogArticle"));
+
+function BlogRoute() {
+  const Blog = getRegisteredBlogPage() ?? LazyBlog;
+  return (
+    <Suspense fallback={null}>
+      <Blog />
+    </Suspense>
+  );
+}
+
+function BlogArticleRoute() {
+  const BlogArticle = (getRegisteredBlogArticlePage() ?? LazyBlogArticle) as ComponentType<{ slug?: string }>;
+  return (
+    <Suspense fallback={null}>
+      <BlogArticle />
+    </Suspense>
+  );
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -68,6 +90,8 @@ export function AppTree() {
           <Route path="/customer-stories/cruz-vermelha-sonae-sierra" element={<CustomerStoryDetail slug="cruz-vermelha-sonae-sierra" />} />
           <Route path="/customer-stories/iseg" element={<CustomerStoryDetail slug="iseg" />} />
           <Route path="/customer-stories/grace" element={<CustomerStoryDetail slug="grace" />} />
+          <Route path="/blog" element={<BlogRoute />} />
+          <Route path="/blog/:slug" element={<BlogArticleRoute />} />
           <Route path="/terms-conditions" element={<TermsConditions />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />

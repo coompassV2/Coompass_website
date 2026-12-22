@@ -28,6 +28,12 @@ Its website also presents solutions for nonprofits, universities and schools, mu
 - [Portuguese Red Cross / Sonae Sierra - Geração Futuro](https://coompass.org/customer-stories/cruz-vermelha-sonae-sierra): How the digital platform supports the Geração Futuro programme.
 - [GRACE / Plataforma +Impacto](https://coompass.org/customer-stories/grace): How GRACE member companies access Plataforma +Impacto to explore collaboration with social partners.
 
+## Blog
+
+- [Coompass Blog](https://coompass.org/blog): Articles on social impact management, corporate volunteering, ESG, nonprofit partnerships and company news.
+- [RSS feed](https://coompass.org/rss.xml): Machine-readable feed of published articles.
+- Historical Medium articles are republished in the Coompass archive with their original publication dates.
+
 ## Additional Resources
 
 - [Help Center](https://coompass.org/help-center): Support information and contact details.

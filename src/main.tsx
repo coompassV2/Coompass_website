@@ -10,20 +10,34 @@ if (!rootElement) {
   throw new Error("Root element missing");
 }
 
-const tree = (
-  <React.StrictMode>
-    <HelmetProvider>
-      <App />
-    </HelmetProvider>
-  </React.StrictMode>
-);
+async function start() {
+  const path = window.location.pathname.replace(/\.html$/, "");
+  if (path === "/blog" || path.startsWith("/blog/")) {
+    const [{ default: Blog }, { default: BlogArticle }, registry] = await Promise.all([
+      import("@/pages/Blog"),
+      import("@/pages/BlogArticle"),
+      import("@/content/blog/pageRegistry"),
+    ]);
+    registry.registerBlogPages({ Blog, BlogArticle });
+  }
 
-if (rootElement.hasChildNodes()) {
-  hydrateRoot(rootElement, tree, {
-    onRecoverableError(error, errorInfo) {
-      console.error("Recoverable hydration error", error, errorInfo);
-    },
-  });
-} else {
-  createRoot(rootElement).render(tree);
+  const tree = (
+    <React.StrictMode>
+      <HelmetProvider>
+        <App />
+      </HelmetProvider>
+    </React.StrictMode>
+  );
+
+  if (rootElement.hasChildNodes()) {
+    hydrateRoot(rootElement, tree, {
+      onRecoverableError(error, errorInfo) {
+        console.error("Recoverable hydration error", error, errorInfo);
+      },
+    });
+  } else {
+    createRoot(rootElement).render(tree);
+  }
 }
+
+void start();

@@ -68,7 +68,12 @@ export function Footer() {
                 </span>
               </li>
               <li>
-                <a href="https://coompass.medium.com/" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gray-900 transition duration-300">Blog</a>
+                <span
+                  onClick={() => handleNavigation("/blog")}
+                  className="text-gray-600 hover:text-gray-900 transition duration-300 cursor-pointer"
+                >
+                  Blog
+                </span>
               </li>
               <li>
                 <span
