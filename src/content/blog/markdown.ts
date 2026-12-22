@@ -29,8 +29,13 @@ function renderInline(text: string): string {
     const external = safe.startsWith("http");
     return `<a href="${escapeHtml(safe)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${label}</a>`;
   });
+  html = html.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+  html = html.replace(/\*\*\*([^*]+)\*\*/g, "<strong><em>$1</em></strong>");
+  html = html.replace(/\*\*\*([^*]+)\*/g, "<strong><em>$1</em></strong>");
+  html = html.replace(/\*\*([^*]+)\*\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  html = html.replace(/\*+/g, "");
   html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
   return html;
 }
