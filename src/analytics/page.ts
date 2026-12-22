@@ -2,6 +2,13 @@ import type { PageType } from "@/analytics/types";
 
 const SENSITIVE_PARAM = /^(email|e-mail|token|password|passwd|code|session|auth|key|secret|phone|name)$/i;
 const CAMPAIGN_PARAM = /^(utm_[a-z0-9_]+|utm_id)$/i;
+const EMAIL_LIKE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
+
+function getSafeCampaignValue(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed || EMAIL_LIKE.test(trimmed) || SENSITIVE_PARAM.test(trimmed)) return null;
+  return trimmed.slice(0, 100);
+}
 
 export function sanitizePathname(pathname: string): string {
   if (!pathname) return "/";
@@ -15,7 +22,8 @@ export function getSafeSearchParams(search: string): URLSearchParams {
   input.forEach((value, key) => {
     if (SENSITIVE_PARAM.test(key)) return;
     if (CAMPAIGN_PARAM.test(key)) {
-      safe.set(key, value);
+      const safeValue = getSafeCampaignValue(value);
+      if (safeValue) safe.set(key, safeValue);
     }
   });
 

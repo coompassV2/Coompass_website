@@ -116,6 +116,7 @@ export async function enableGoogleAnalytics(): Promise<boolean> {
         ),
         page_path: getSafePagePath(window.location.pathname),
         page_title: document.title,
+        page_referrer: getSafeReferrer(),
       });
       initializedId = measurementId;
       (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] = false;
@@ -150,5 +151,6 @@ export function sendGtagEvent(name: AnalyticsEventName, params: AnalyticsParams)
   }
 
   if (typeof window.gtag !== "function") return;
+  applySanitizedPageContext();
   window.gtag("event", name, params);
 }

@@ -86,10 +86,10 @@ export default function PrivacyPolicy() {
                 </li>
               </ul>
               <p>
-                Google Analytics 4 user-level and event-level retention is configured in the Google Analytics account. Standard properties can retain that data for 2 months or 14 months. The retention period selected for this website is pending controller confirmation and will be updated here once confirmed.
+                The intended Google Analytics 4 retention period for this website is 2 months for user-level and event-level data. Reset of that retention period on new user activity is intended to remain off. These account settings are pending controller confirmation.
               </p>
               <p>
-                We do not use advertising cookies, Google Signals or advertising personalization on this website.
+                The website is implemented so that advertising cookies, Google Signals and advertising personalization stay off. Confirmation of the matching Google Analytics account settings remains pending.
               </p>
 
               <h2 className="text-xl font-semibold mt-8">5. Google Analytics 4</h2>
@@ -97,13 +97,13 @@ export default function PrivacyPolicy() {
                 Google Analytics 4 stays off until you choose Accept analytics. Before that choice, and if you reject or withdraw consent, the website does not load Google Analytics scripts, does not set Google Analytics cookies and does not send analytics requests.
               </p>
               <p>
-                If you accept, we measure visits and commercial actions such as demo-request clicks, contact clicks, pricing views, customer story views and blog article views. The website sends page path, page type, campaign parameters such as UTM values, and non-personal event details such as CTA location. Form contents, names, email addresses and other contact details are not included in the events created by the website.
+                If you accept, the website sends its own measurement events for visits and commercial actions such as demo-request clicks, contact clicks, pricing views, customer story views and blog article views. These events do not depend on Google Analytics Enhanced Measurement. The website sends page path, page type, campaign parameters such as UTM values, and non-personal event details such as CTA location. Page URLs, referrers and outbound destinations are reduced before sending: query values other than campaign parameters are removed, and campaign values that look like email addresses are omitted. Form contents, names, email addresses and other contact details are not included in the events created by the website.
               </p>
               <p>
-                After consent, Google Analytics may also collect automatically technical information such as device and browser data, approximate location derived from IP address, and, if Enhanced Measurement is enabled in the Google Analytics account, interactions such as scrolls and outbound clicks. The website sets a sanitized page location for those automatic events so that only campaign parameters are kept. Google states that it does not log or store IP addresses from EU users in Google Analytics.
+                After consent, Google Analytics may still receive technical information needed to process an event, such as browser type and approximate country or region derived from IP address. Google states that it does not log or store IP addresses from EU users in Google Analytics. The intended Google Analytics account configuration for this website, pending controller confirmation, is: Enhanced Measurement off; Google Signals off; advertising personalization off; user-provided data collection off; granular location and device data collection off; data sharing off; and email and sensitive URL-parameter redaction on.
               </p>
               <p>
-                You can reject analytics in the cookie banner, or change your choice later through Cookie settings in the footer. Withdrawal stops further analytics collection from this browser and removes the Google Analytics cookies that the website can delete. The consent record currently stored by the website is the preference in your browser. It is not copied to a Coompass server.
+                You can reject analytics in the cookie banner, or change your choice later through Cookie settings in the footer. Withdrawal stops further analytics collection from this browser and removes the Google Analytics cookies that the website can delete. The consent record currently stored by the website is the preference and timestamp in your browser. It is not copied to a Coompass server.
               </p>
 
               <h2 className="text-xl font-semibold mt-8">6. Recipients and external services</h2>
