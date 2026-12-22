@@ -24,7 +24,7 @@ export default function BlogArticle({ slug: slugProp }: { slug?: string }) {
     return <NotFound />;
   }
 
-  const rendered = renderMarkdown(post.body);
+  const rendered = renderMarkdown(post.body, { coverImage: post.coverImage });
   const related = getRelatedPosts(post);
   const shareUrl = `https://coompass.org/blog/${post.slug}`;
   const showToc = rendered.toc.length >= 3;
