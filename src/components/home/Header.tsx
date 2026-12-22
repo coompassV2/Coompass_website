@@ -96,6 +96,9 @@ export function Header({ variant = "dark" }: HeaderProps) {
         <a href="/pricing" className={navLink} onClick={(e) => { e.preventDefault(); handleNavigation("/pricing"); }}>
           Pricing
         </a>
+        <a href="/blog" className={navLink} onClick={(e) => { e.preventDefault(); handleNavigation("/blog"); }}>
+          Blog
+        </a>
         <div className="group relative">
           <button className={`${navLink} inline-flex items-center gap-1`} type="button" aria-haspopup="menu">
             Solutions
@@ -156,6 +159,9 @@ export function Header({ variant = "dark" }: HeaderProps) {
               </button>
               <button type="button" onClick={() => handleNavigation("/pricing")} className={mobileNavLink}>
                 Pricing
+              </button>
+              <button type="button" onClick={() => handleNavigation("/blog")} className={mobileNavLink}>
+                Blog
               </button>
               <p className="px-3 pt-4 pb-1 text-xs font-semibold uppercase tracking-wider text-emerald-300">
                 Solutions

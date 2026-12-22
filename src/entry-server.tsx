@@ -3,9 +3,23 @@ import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 import { AppShell, AppTree } from "@/App";
 import { getPrerenderPaths } from "@/seo/routes";
+import { getPublishedBlogPosts } from "@/content/blog/posts";
+import { registerBlogPages } from "@/content/blog/pageRegistry";
+import Blog from "@/pages/Blog";
+import BlogArticle from "@/pages/BlogArticle";
 import "@/i18n";
 
+registerBlogPages({ Blog, BlogArticle });
+
 export const publicPaths = getPrerenderPaths();
+export const publishedBlogPosts = getPublishedBlogPosts().map((post) => ({
+  title: post.title,
+  description: post.description,
+  slug: post.slug,
+  publishedAt: post.publishedAt,
+  modifiedAt: post.modifiedAt,
+  author: post.author,
+}));
 
 export function render(url: string) {
   const helmetContext: { helmet?: HelmetServerState } = {};
