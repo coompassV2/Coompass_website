@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Check } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/analytics/track";
 type CtaLabel = "Get Started" | "Subscribe" | "Request";
 type SegmentToggle = "Volunteers" | "Nonprofits" | "Companies";
 
@@ -154,7 +155,10 @@ export default function Pricing() {
                       ? "bg-white text-slate-900"
                       : "text-slate-300 hover:text-white"
                   )}
-                  onClick={() => setSelectedSegment("Companies")}
+                  onClick={() => {
+                    setSelectedSegment("Companies");
+                    trackEvent("pricing_segment_select", { pricing_segment: "companies" });
+                  }}
                 >
                   Companies
                 </button>
@@ -166,7 +170,10 @@ export default function Pricing() {
                       ? "bg-white text-slate-900"
                       : "text-slate-300 hover:text-white"
                   )}
-                  onClick={() => setSelectedSegment("Nonprofits")}
+                  onClick={() => {
+                    setSelectedSegment("Nonprofits");
+                    trackEvent("pricing_segment_select", { pricing_segment: "nonprofits" });
+                  }}
                 >
                   Nonprofits
                 </button>
@@ -178,7 +185,10 @@ export default function Pricing() {
                       ? "bg-white text-slate-900"
                       : "text-slate-300 hover:text-white"
                   )}
-                  onClick={() => setSelectedSegment("Volunteers")}
+                  onClick={() => {
+                    setSelectedSegment("Volunteers");
+                    trackEvent("pricing_segment_select", { pricing_segment: "volunteers" });
+                  }}
                 >
                   Individuals
                 </button>

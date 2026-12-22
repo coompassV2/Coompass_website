@@ -1,66 +1,77 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-
-declare global {
-  interface Window {
-    dataLayer: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
-const MEASUREMENT_ID = (
-  import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined
-)?.trim();
-const ENABLE_IN_DEV =
-  (import.meta.env.VITE_GA_ENABLE_IN_DEV as string | undefined) === "true";
-const TRACKING_ENABLED =
-  Boolean(MEASUREMENT_ID) && (import.meta.env.PROD || ENABLE_IN_DEV);
-
-function initGoogleAnalytics(measurementId: string) {
-  const scriptId = `gtag-js-${measurementId}`;
-  if (!document.getElementById(scriptId)) {
-    const script = document.createElement("script");
-    script.id = scriptId;
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-    document.head.appendChild(script);
-  }
-
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag(...args: unknown[]) {
-    window.dataLayer.push(args);
-  };
-
-  const initKey = `__ga_initialized_${measurementId}`;
-  const globalState = window as unknown as Window & Record<string, unknown>;
-  if (!globalState[initKey]) {
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId, {
-      send_page_view: false,
-      anonymize_ip: true,
-    });
-    globalState[initKey] = true;
-  }
-}
+import { canUseAnalytics, isBrowser } from "@/analytics/config";
+import { startClickTracking } from "@/analytics/clicks";
+import { denyAnalyticsConsent, readConsentPreference, subscribeConsent } from "@/analytics/consent";
+import { disableGoogleAnalytics, enableGoogleAnalytics } from "@/analytics/gtag";
+import { resetAnalyticsTrackingState, trackPageView } from "@/analytics/track";
+import { ConsentBanner } from "@/components/analytics/ConsentBanner";
 
 export function GoogleAnalytics() {
   const location = useLocation();
+  const [ready, setReady] = useState(false);
+  const [consent, setConsent] = useState<"granted" | "denied" | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
-    if (!TRACKING_ENABLED || !MEASUREMENT_ID) return;
-    initGoogleAnalytics(MEASUREMENT_ID);
+    if (!isBrowser()) return;
+    setConsent(readConsentPreference());
+    setReady(true);
+    return subscribeConsent((preference) => {
+      setConsent(preference);
+      setSettingsOpen(false);
+    });
   }, []);
 
   useEffect(() => {
-    if (!TRACKING_ENABLED || typeof window.gtag !== "function") return;
+    const openSettings = () => setSettingsOpen(true);
+    window.addEventListener("coompass:open-consent", openSettings);
+    return () => window.removeEventListener("coompass:open-consent", openSettings);
+  }, []);
 
-    const pagePath = `${location.pathname}${location.search}${location.hash}`;
-    window.gtag("event", "page_view", {
-      page_path: pagePath,
-      page_location: window.location.href,
-      page_title: document.title,
+  useEffect(() => {
+    if (!ready || !canUseAnalytics()) return;
+    return startClickTracking();
+  }, [ready]);
+
+  useEffect(() => {
+    if (!ready || !canUseAnalytics()) return;
+
+    if (consent !== "granted") {
+      disableGoogleAnalytics();
+      resetAnalyticsTrackingState();
+      return;
+    }
+
+    let cancelled = false;
+    void enableGoogleAnalytics().then((enabled) => {
+      if (!cancelled && enabled) {
+        trackPageView();
+      }
     });
-  }, [location.pathname, location.search, location.hash]);
 
-  return null;
+    return () => {
+      cancelled = true;
+    };
+  }, [consent, location.pathname, location.search, ready]);
+
+  if (!ready || !canUseAnalytics()) return null;
+
+  const showBanner = settingsOpen || consent === null;
+  if (!showBanner) return null;
+
+  return (
+    <ConsentBanner
+      onDecision={() => {
+        setSettingsOpen(false);
+        if (readConsentPreference() !== "granted") {
+          denyAnalyticsConsent();
+        }
+      }}
+    />
+  );
+}
+
+export function openConsentSettings(): void {
+  window.dispatchEvent(new Event("coompass:open-consent"));
 }

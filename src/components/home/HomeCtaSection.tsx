@@ -39,6 +39,8 @@ export function HomeCtaSection({
               <RevealItem>
                 <a
                   href={buttonHref}
+                  data-cta-location="home_cta"
+                  data-cta-id="home_cta:book_demo"
                   className="mt-7 inline-flex items-center justify-center rounded-full border border-[#2f3542] bg-[#2f3542] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#3b4252]"
                 >
                   {buttonText}

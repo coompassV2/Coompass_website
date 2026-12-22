@@ -69,6 +69,9 @@ export function CompaniesPersonaHowItWorks() {
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-event="custom_solution_click"
+              data-cta-location="companies_custom_solution"
+              data-cta-id="companies_custom_solution:book_demo"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600",
