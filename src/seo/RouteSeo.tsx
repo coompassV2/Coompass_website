@@ -22,7 +22,7 @@ export function RouteSeo() {
     <Helmet htmlAttributes={{ lang }}>
       <title>{route.title}</title>
       <meta name="description" content={route.description} />
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={route.robots ?? "index, follow"} />
       <link rel="canonical" href={route.canonical} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Coompass" />

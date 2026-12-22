@@ -1,7 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Ear, Handshake, TrendingUp, type LucideIcon } from "lucide-react";
-import { TrustLogosSection } from "@/components/home/TrustLogosSection";
 
 type WhyChooseCard = {
   title: string;
@@ -93,9 +92,6 @@ export function WhyChooseCoompassSection() {
             );
           })}
         </div>
-
-        <TrustLogosSection variant="embedded" />
-
       </div>
     </section>
   );

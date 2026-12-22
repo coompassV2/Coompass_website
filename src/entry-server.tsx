@@ -2,10 +2,10 @@ import { renderToString } from "react-dom/server";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 import { AppShell, AppTree } from "@/App";
-import { publicRoutes } from "@/seo/routes";
+import { getPrerenderPaths } from "@/seo/routes";
 import "@/i18n";
 
-export const publicPaths = publicRoutes.map((route) => route.path);
+export const publicPaths = getPrerenderPaths();
 
 export function render(url: string) {
   const helmetContext: { helmet?: HelmetServerState } = {};
