@@ -18,8 +18,8 @@ export function ConsentBanner({ onDecision }: ConsentBannerProps) {
           Analytics cookies
         </h2>
         <p id="consent-banner-copy" className="mt-2 text-sm leading-relaxed text-slate-600">
-          We use optional analytics cookies to understand how coompass.org is used and to improve the site.
-          Advertising and personalization stay off. You can change this later in the footer.{" "}
+          Optional Google Analytics cookies help us understand how coompass.org is used. They stay off until you accept.
+          Advertising and personalization stay off. Your choice is stored in this browser. You can change it later in Cookie settings.{" "}
           <a href="/privacy-policy" className="text-[#0f5f4d] underline">
             Privacy Policy
           </a>

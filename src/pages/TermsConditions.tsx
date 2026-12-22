@@ -136,6 +136,9 @@ export default function TermsConditions() {
                 <li>Product improvement</li>
               </ul>
               <p>For more information, please refer to the Coompass Privacy Policy.</p>
+              <p>
+                Cookies, local storage and optional Google Analytics on the public website coompass.org are described in the Privacy Policy. The authenticated Coompass platform is a separate service.
+              </p>
 
               <h2 className="text-xl font-semibold mt-8">10. Intellectual Property</h2>
               <p>All intellectual property rights related to Coompass remain the exclusive property of Coompass or its licensors.</p>

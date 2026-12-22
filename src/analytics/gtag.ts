@@ -1,5 +1,6 @@
 import { getMeasurementId, isBrowser, isDebugAnalytics } from "@/analytics/config";
 import { clearAnalyticsCookies } from "@/analytics/consent";
+import { getSafePageLocation, getSafePagePath } from "@/analytics/page";
 import type { AnalyticsEventName, AnalyticsParams } from "@/analytics/types";
 
 declare global {
@@ -31,6 +32,36 @@ function ensureGtagStub() {
     };
 }
 
+function getSafeReferrer(): string | undefined {
+  if (!document.referrer) return undefined;
+  try {
+    const referrer = new URL(document.referrer);
+    if (referrer.origin === window.location.origin) {
+      return getSafePageLocation(referrer.origin, referrer.pathname, referrer.search);
+    }
+    return `${referrer.origin}${referrer.pathname}`;
+  } catch {
+    return undefined;
+  }
+}
+
+export function applySanitizedPageContext(): void {
+  if (!isBrowser() || typeof window.gtag !== "function") return;
+
+  const pageLocation = getSafePageLocation(
+    window.location.origin,
+    window.location.pathname,
+    window.location.search,
+  );
+
+  window.gtag("set", {
+    page_location: pageLocation,
+    page_path: getSafePagePath(window.location.pathname),
+    page_title: document.title,
+    page_referrer: getSafeReferrer(),
+  });
+}
+
 function loadGtagScript(measurementId: string): Promise<void> {
   const scriptId = `gtag-js-${measurementId}`;
   const existing = document.getElementById(scriptId) as HTMLScriptElement | null;
@@ -57,6 +88,7 @@ export async function enableGoogleAnalytics(): Promise<boolean> {
       ...DENIED_CONSENT,
       analytics_storage: "granted",
     });
+    applySanitizedPageContext();
     return true;
   }
 
@@ -70,12 +102,21 @@ export async function enableGoogleAnalytics(): Promise<boolean> {
         analytics_storage: "granted",
       });
       window.gtag?.("js", new Date());
+      applySanitizedPageContext();
       window.gtag?.("config", measurementId, {
         send_page_view: false,
         anonymize_ip: true,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
         debug_mode: isDebugAnalytics(),
+        page_location: getSafePageLocation(
+          window.location.origin,
+          window.location.pathname,
+          window.location.search,
+        ),
+        page_path: getSafePagePath(window.location.pathname),
+        page_title: document.title,
+        page_referrer: getSafeReferrer(),
       });
       initializedId = measurementId;
       (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] = false;
@@ -110,5 +151,6 @@ export function sendGtagEvent(name: AnalyticsEventName, params: AnalyticsParams)
   }
 
   if (typeof window.gtag !== "function") return;
+  applySanitizedPageContext();
   window.gtag("event", name, params);
 }
