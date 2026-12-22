@@ -126,6 +126,8 @@ export function Header({ variant = "dark" }: HeaderProps) {
           href={CALENDLY_URL}
           target="_blank"
           rel="noopener noreferrer"
+          data-cta-location="header"
+          data-cta-id="header:book_demo"
           className={`${ctaBtn} inline-flex px-3 text-sm sm:px-6`}
         >
           Book a demo
@@ -181,6 +183,8 @@ export function Header({ variant = "dark" }: HeaderProps) {
                 href={CALENDLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cta-location="header_mobile"
+                data-cta-id="header_mobile:book_demo"
                 className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-white/70 bg-white/15 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/25"
                 onClick={() => setMobileOpen(false)}
               >

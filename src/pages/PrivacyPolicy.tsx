@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
           <div className="mb-6 mt-16">
             <h1 className="text-2xl font-bold mb-3">Privacy Policy</h1>
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-3 inline-block">
-              <p className="text-sm text-gray-600">Last Updated: May 16, 2026</p>
+              <p className="text-sm text-gray-600">Last Updated: December 22, 2026</p>
             </div>
           </div>
           
@@ -34,8 +34,22 @@ export default function PrivacyPolicy() {
                 <li>Profile information (professional background, skills, interests)</li>
                 <li>Transaction information when you make donations or utilize services</li>
                 <li>Communications with us and other users through our platform</li>
-                <li>Usage data and analytics information</li>
+                <li>Usage data and analytics information, if you accept optional analytics cookies</li>
               </ul>
+
+              <h2 className="text-xl font-semibold mt-8">Cookies and analytics on coompass.org</h2>
+              <p>
+                The public website can use Google Analytics 4 to measure visits and commercial actions such as demo requests, contact clicks, pricing views, customer story views and blog article views. This measurement stays off until you choose Accept analytics. If analytics is not configured, or if you reject or withdraw consent, the site does not load Google Analytics scripts or send analytics requests.
+              </p>
+              <p>
+                When analytics is accepted, we collect page path, page type, campaign parameters such as UTM values, and non-personal event details such as CTA location. We do not send form contents, names, email addresses or other personal contact details in analytics events. Advertising cookies, advertising personalization and Google advertising signals are disabled.
+              </p>
+              <p>
+                You can reject analytics in the cookie banner, or change your choice later through Cookie settings in the footer. This description reflects the current website implementation and is not a substitute for legal review.
+              </p>
+              <p>
+                Demo bookings on Cal.com and contact forms on Tally are completed on those external services. A click from coompass.org is not the same as a confirmed booking or a completed form.
+              </p>
               
               <h2 className="text-xl font-semibold mt-8">How We Use Your Information</h2>
               <p>
@@ -93,7 +107,7 @@ export default function PrivacyPolicy() {
                 Email: hello@coompass.org
               </p>
               
-              <p className="mt-8 text-sm text-gray-500">Last Updated: May 16, 2026</p>
+              <p className="mt-8 text-sm text-gray-500">Last Updated: December 22, 2026</p>
             </CardContent>
           </Card>
         </div>

@@ -1,0 +1,47 @@
+export const ANALYTICS_EVENTS = [
+  "page_view",
+  "book_demo_click",
+  "contact_click",
+  "pricing_view",
+  "pricing_segment_select",
+  "customer_story_view",
+  "blog_article_view",
+  "custom_solution_click",
+] as const;
+
+export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];
+
+export type PageType =
+  | "home"
+  | "about"
+  | "services"
+  | "pricing"
+  | "persona"
+  | "customer_stories"
+  | "customer_story"
+  | "blog_index"
+  | "blog_article"
+  | "help"
+  | "legal"
+  | "other";
+
+export type AnalyticsParams = {
+  page_path?: string;
+  page_type?: PageType;
+  cta_location?: string;
+  cta_id?: string;
+  destination?: string;
+  persona?: string;
+  article_slug?: string;
+  customer_story_slug?: string;
+  pricing_segment?: string;
+  page_location?: string;
+  page_title?: string;
+};
+
+export type ConsentPreference = "granted" | "denied";
+
+export type StoredConsent = {
+  analytics: ConsentPreference;
+  updatedAt: string;
+};

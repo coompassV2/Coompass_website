@@ -170,6 +170,8 @@ export function Hero() {
               href="https://cal.com/coompass/30min"
               target="_blank"
               rel="noopener noreferrer"
+              data-cta-location="hero"
+              data-cta-id="hero:book_demo"
               className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-white/90"
             >
               Book a demo

@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { IconBrandLinkedin, IconBrandX } from "@tabler/icons-react";
+import { openConsentSettings } from "@/components/analytics/GoogleAnalytics";
 
 export function Footer() {
   const navigate = useNavigate();
@@ -155,6 +156,15 @@ export function Footer() {
               </li>
               <li>
                 <a href="mailto:hello@coompass.org" className="text-gray-600 hover:text-gray-900 transition duration-300">Contact Us</a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => openConsentSettings()}
+                  className="text-gray-600 hover:text-gray-900 transition duration-300"
+                >
+                  Cookie settings
+                </button>
               </li>
             </ul>
           </div>

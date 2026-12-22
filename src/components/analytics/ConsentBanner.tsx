@@ -1,0 +1,52 @@
+import { grantAnalyticsConsent, denyAnalyticsConsent } from "@/analytics/consent";
+
+type ConsentBannerProps = {
+  onDecision: () => void;
+};
+
+export function ConsentBanner({ onDecision }: ConsentBannerProps) {
+  return (
+    <div
+      className="fixed inset-x-0 bottom-0 z-[80] p-4"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="consent-banner-title"
+      aria-describedby="consent-banner-copy"
+    >
+      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-lg sm:p-5">
+        <h2 id="consent-banner-title" className="text-base font-semibold text-slate-900">
+          Analytics cookies
+        </h2>
+        <p id="consent-banner-copy" className="mt-2 text-sm leading-relaxed text-slate-600">
+          We use optional analytics cookies to understand how coompass.org is used and to improve the site.
+          Advertising and personalization stay off. You can change this later in the footer.{" "}
+          <a href="/privacy-policy" className="text-[#0f5f4d] underline">
+            Privacy Policy
+          </a>
+        </p>
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <button
+            type="button"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
+            onClick={() => {
+              denyAnalyticsConsent();
+              onDecision();
+            }}
+          >
+            Reject analytics
+          </button>
+          <button
+            type="button"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
+            onClick={() => {
+              grantAnalyticsConsent();
+              onDecision();
+            }}
+          >
+            Accept analytics
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
