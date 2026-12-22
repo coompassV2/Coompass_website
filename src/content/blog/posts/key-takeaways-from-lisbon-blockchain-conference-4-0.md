@@ -7,7 +7,7 @@ author: "Coompass"
 authorProfile: "https://coompass.org/about-us"
 publishedAt: "2024-04-30"
 modifiedAt: "2024-04-30"
-category: "nonprofits-partnerships"
+category: "technology-impact"
 tags:
   - "Coompass"
   - "Esg"

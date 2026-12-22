@@ -7,7 +7,7 @@ author: "Coompass"
 authorProfile: "https://coompass.org/about-us"
 publishedAt: "2025-01-27"
 modifiedAt: "2025-01-27"
-category: "corporate-volunteering"
+category: "social-impact-esg"
 tags:
   - "Esg"
   - "Coompass"

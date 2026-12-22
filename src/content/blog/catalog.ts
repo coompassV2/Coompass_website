@@ -300,7 +300,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2025-01-27",
     "modifiedAt": "2025-01-27",
-    "category": "corporate-volunteering",
+    "category": "social-impact-esg",
     "tags": [
       "Esg",
       "Coompass",
@@ -614,7 +614,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2024-10-03",
     "modifiedAt": "2024-10-03",
-    "category": "technology-impact",
+    "category": "social-impact-esg",
     "tags": [
       "Coompass",
       "Csr",
@@ -642,7 +642,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2024-09-24",
     "modifiedAt": "2024-09-24",
-    "category": "technology-impact",
+    "category": "social-impact-esg",
     "tags": [
       "Coompass",
       "Esg",
@@ -670,7 +670,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2024-09-17",
     "modifiedAt": "2024-09-17",
-    "category": "technology-impact",
+    "category": "social-impact-esg",
     "tags": [
       "Coompass",
       "Esg",
@@ -754,7 +754,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2024-07-04",
     "modifiedAt": "2024-07-04",
-    "category": "technology-impact",
+    "category": "social-impact-esg",
     "tags": [
       "Esg",
       "Coompass",
@@ -782,7 +782,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2024-06-27",
     "modifiedAt": "2024-07-04",
-    "category": "technology-impact",
+    "category": "corporate-volunteering",
     "tags": [
       "Esg",
       "Coompass",
@@ -922,7 +922,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2024-05-14",
     "modifiedAt": "2024-05-14",
-    "category": "technology-impact",
+    "category": "corporate-volunteering",
     "tags": [
       "Coompass",
       "Esg",
@@ -978,7 +978,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2024-04-30",
     "modifiedAt": "2024-04-30",
-    "category": "nonprofits-partnerships",
+    "category": "technology-impact",
     "tags": [
       "Coompass",
       "Esg",
@@ -1007,7 +1007,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2024-04-26",
     "modifiedAt": "2024-04-26",
-    "category": "technology-impact",
+    "category": "social-impact-esg",
     "tags": [
       "Coompass",
       "Esg",
@@ -1147,7 +1147,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "authorProfile": "https://coompass.org/about-us",
     "publishedAt": "2024-02-27",
     "modifiedAt": "2024-02-27",
-    "category": "technology-impact",
+    "category": "social-impact-esg",
     "tags": [
       "Coompass",
       "Esg",

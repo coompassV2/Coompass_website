@@ -7,7 +7,7 @@ author: "Coompass"
 authorProfile: "https://coompass.org/about-us"
 publishedAt: "2024-09-24"
 modifiedAt: "2024-09-24"
-category: "technology-impact"
+category: "social-impact-esg"
 tags:
   - "Coompass"
   - "Esg"

@@ -7,7 +7,7 @@ author: "Coompass"
 authorProfile: "https://coompass.org/about-us"
 publishedAt: "2024-06-27"
 modifiedAt: "2024-07-04"
-category: "technology-impact"
+category: "corporate-volunteering"
 tags:
   - "Esg"
   - "Coompass"
