@@ -42,6 +42,26 @@ function renderInline(text: string): string {
 
 export type TocItem = { id: string; text: string; level: number };
 
+const LEADING_IMAGE = /^!\[([^\]]*)\]\(([^)]+)\)$/;
+
+export function suppressDuplicateLeadingCover(markdown: string, coverImage?: string): string {
+  if (!coverImage) return markdown;
+
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  let index = 0;
+  while (index < lines.length && !lines[index].trim()) {
+    index += 1;
+  }
+
+  const match = lines[index]?.trim().match(LEADING_IMAGE);
+  if (!match || match[2].trim() !== coverImage) {
+    return markdown;
+  }
+
+  lines.splice(index, 1);
+  return lines.join("\n");
+}
+
 function headingId(text: string, used: Set<string>): string {
   const base =
     text
@@ -58,8 +78,8 @@ function headingId(text: string, used: Set<string>): string {
   return id;
 }
 
-export function renderMarkdown(markdown: string): { html: string; toc: TocItem[] } {
-  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+export function renderMarkdown(markdown: string, options?: { coverImage?: string }): { html: string; toc: TocItem[] } {
+  const lines = suppressDuplicateLeadingCover(markdown, options?.coverImage).replace(/\r\n/g, "\n").split("\n");
   const html: string[] = [];
   const toc: TocItem[] = [];
   const usedIds = new Set<string>();
