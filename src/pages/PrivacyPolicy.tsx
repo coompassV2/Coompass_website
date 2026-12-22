@@ -42,8 +42,8 @@ export default function PrivacyPolicy() {
               <p>When you browse coompass.org, the following may be processed:</p>
               <ul>
                 <li>Technical data needed to deliver the website, such as IP address, browser type, requested URL and timestamps, processed by the hosting provider.</li>
-                <li>Your analytics consent choice, stored in this browser.</li>
-                <li>If you accept analytics, usage data collected through Google Analytics 4, as described below.</li>
+                <li>If analytics is enabled, your analytics consent choice, stored in this browser.</li>
+                <li>If analytics is enabled and you accept it, usage data collected through Google Analytics 4, as described below.</li>
                 <li>If you contact us by email, the information you choose to send.</li>
               </ul>
               <p>
@@ -56,10 +56,10 @@ export default function PrivacyPolicy() {
                   Delivering and securing the public website, including technical request data processed by the hosting provider. Legal basis: legitimate interests in operating a secure public website, and providing the website you request.
                 </li>
                 <li>
-                  Remembering your analytics choice, language preference and display preference in this browser. Legal basis: providing the website functions you use, and keeping a record of the analytics choice you made.
+                  Remembering language preference and display preference in this browser, and, if analytics is enabled, your analytics choice. Legal basis: providing the website functions you use, and keeping a record of the analytics choice you made.
                 </li>
                 <li>
-                  Optional website analytics with Google Analytics 4. Legal basis: your prior consent. Storage of analytics cookies and the related measurement take place only after you accept. You may refuse or withdraw consent without losing access to the website.
+                  Optional website analytics with Google Analytics 4, when that measurement is enabled. Legal basis: your prior consent. Storage of analytics cookies and the related measurement take place only after you accept. You may refuse or withdraw consent without losing access to the website.
                 </li>
                 <li>
                   Responding to messages you send to hello@coompass.org. Legal basis: taking steps at your request before any contract, and our legitimate interest in answering enquiries.
@@ -82,28 +82,31 @@ export default function PrivacyPolicy() {
                   <strong>coompass-guide-bookmarks</strong> and <strong>currentGuide</strong> in local storage, if you use Help Center bookmarks or open a guide. They remain until you change them or clear browser storage.
                 </li>
                 <li>
-                  <strong>_ga</strong> and <strong>_ga_&lt;container-id&gt;</strong> cookies, set only after you accept analytics. Google documents a default lifetime of up to 2 years, subject to browser limits. These cookies distinguish browsers and sessions for Google Analytics 4.
+                  <strong>_ga</strong> and <strong>_ga_&lt;container-id&gt;</strong> cookies, set only if analytics is enabled and you accept it. Google documents a default lifetime of up to 2 years, subject to browser limits. These cookies distinguish browsers and sessions for Google Analytics 4.
                 </li>
               </ul>
               <p>
-                The intended Google Analytics 4 retention period for this website is 2 months for user-level and event-level data. Reset of that retention period on new user activity is intended to remain off. These account settings are pending controller confirmation.
+                The controller has confirmed that Google Analytics 4 user-level and event-level data for this website is retained for 2 months, and that reset of that retention period on new user activity is off.
               </p>
               <p>
-                The website is implemented so that advertising cookies, Google Signals and advertising personalization stay off. Confirmation of the matching Google Analytics account settings remains pending.
+                The controller has also confirmed that Google Signals is off, advertising personalization is disabled, user-provided data collection is off, granular location and device data collection is off, optional data sharing is off, Enhanced Measurement is off, email redaction is on, and URL-parameter redaction is on.
               </p>
 
               <h2 className="text-xl font-semibold mt-8">5. Google Analytics 4</h2>
               <p>
-                Google Analytics 4 stays off until you choose Accept analytics. Before that choice, and if you reject or withdraw consent, the website does not load Google Analytics scripts, does not set Google Analytics cookies and does not send analytics requests.
+                Google Analytics 4 measurement on the public website is currently disabled. While it remains disabled, the website does not load Google Analytics scripts, does not set Google Analytics cookies and does not send analytics requests.
+              </p>
+              <p>
+                If measurement is enabled later, it will stay off until you choose Accept analytics. Before that choice, and if you reject or withdraw consent, the website will not load Google Analytics scripts, will not set Google Analytics cookies and will not send analytics requests.
               </p>
               <p>
                 If you accept, the website sends its own measurement events for visits and commercial actions such as demo-request clicks, contact clicks, pricing views, customer story views and blog article views. These events do not depend on Google Analytics Enhanced Measurement. The website sends page path, page type, campaign parameters such as UTM values, and non-personal event details such as CTA location. Page URLs, referrers and outbound destinations are reduced before sending: query values other than campaign parameters are removed, and campaign values that look like email addresses are omitted. Form contents, names, email addresses and other contact details are not included in the events created by the website.
               </p>
               <p>
-                After consent, Google Analytics may still receive technical information needed to process an event, such as browser type and approximate country or region derived from IP address. Google states that it does not log or store IP addresses from EU users in Google Analytics. The intended Google Analytics account configuration for this website, pending controller confirmation, is: Enhanced Measurement off; Google Signals off; advertising personalization off; user-provided data collection off; granular location and device data collection off; data sharing off; and email and sensitive URL-parameter redaction on.
+                After consent, Google Analytics may still receive technical information needed to process an event, such as browser type and approximate country or region derived from IP address. Google states that it does not log or store IP addresses from EU users in Google Analytics.
               </p>
               <p>
-                You can reject analytics in the cookie banner, or change your choice later through Cookie settings in the footer. Withdrawal stops further analytics collection from this browser and removes the Google Analytics cookies that the website can delete. The consent record currently stored by the website is the preference and timestamp in your browser. It is not copied to a Coompass server.
+                You can reject analytics in the cookie banner, or change your choice later through Cookie settings in the footer, when the consent banner is shown. Withdrawal stops further analytics collection from this browser and removes the Google Analytics cookies that the website can delete. The consent record currently stored by the website is the preference and timestamp in your browser. It is not copied to a Coompass server.
               </p>
 
               <h2 className="text-xl font-semibold mt-8">6. Recipients and external services</h2>
@@ -112,7 +115,7 @@ export default function PrivacyPolicy() {
                   <strong>Vercel</strong> hosts the public website and approved first-party media files used on the site.
                 </li>
                 <li>
-                  <strong>Google</strong> provides Google Analytics 4 if you accept analytics. Google states that it acts as a processor for Google Analytics under its Ads Data Processing Terms.
+                  <strong>Google</strong> provides Google Analytics 4 if measurement is enabled and you accept analytics. Google states that it acts as a processor for Google Analytics under its Ads Data Processing Terms. The controller has confirmed that those Google Data Processing Terms were accepted on 14 February 2024.
                 </li>
                 <li>
                   <strong>Cal.com</strong> is used for demo bookings. A click on coompass.org opens Cal.com. Completing a booking happens on Cal.com, under that service’s own terms.
@@ -127,7 +130,7 @@ export default function PrivacyPolicy() {
 
               <h2 className="text-xl font-semibold mt-8">7. International transfers</h2>
               <p>
-                Some providers named above may process data outside Portugal or the European Economic Area. Google publishes transfer information for Analytics, including the EU-U.S. Data Privacy Framework and Standard Contractual Clauses where applicable. The transfer arrangements that apply to Google, Vercel, Cal.com and Tally for this website depend on the contracts accepted by the controller.
+                Some providers named above may process data outside Portugal or the European Economic Area. Google publishes transfer information for Analytics, including the EU-U.S. Data Privacy Framework and Standard Contractual Clauses where applicable. The controller has confirmed acceptance of Google’s Data Processing Terms. The transfer arrangements that apply to Vercel, Cal.com and Tally for this website still depend on the contracts accepted by the controller.
               </p>
 
               <h2 className="text-xl font-semibold mt-8">8. Authenticated Coompass platform</h2>
