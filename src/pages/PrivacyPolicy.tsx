@@ -1,4 +1,3 @@
-
 import { Header } from "@/components/home/Header";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -8,7 +7,7 @@ export default function PrivacyPolicy() {
       <div className="bg-gray-900">
         <Header variant="light" />
       </div>
-      
+
       <main className="flex-1 bg-gray-50">
         <div className="max-w-4xl mx-auto px-6 py-24">
           <div className="mb-6 mt-16">
@@ -17,96 +16,183 @@ export default function PrivacyPolicy() {
               <p className="text-sm text-gray-600">Last Updated: December 22, 2026</p>
             </div>
           </div>
-          
+
           <Card>
             <CardContent className="p-8 prose prose-gray max-w-none">
-              <h2 className="text-xl font-semibold">Introduction</h2>
+              <h2 className="text-xl font-semibold">1. Who we are</h2>
               <p>
-                At Coompass, we value your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform.
+                This Privacy Policy explains how personal data is handled when you visit the public website{" "}
+                <a href="https://coompass.org" className="text-blue-600 hover:underline">
+                  https://coompass.org
+                </a>
+                . Coompass is operated by Broadpath Lda., NIF 518268225, registered office at Rua Guilhermina Suggia, Cascais, Portugal.
               </p>
-              
-              <h2 className="text-xl font-semibold mt-8">Information We Collect</h2>
               <p>
-                We collect information that you provide directly to us when you register for an account, create or modify your profile, set preferences, sign-up for or make purchases through the Services. This includes:
+                Contact:{" "}
+                <a href="mailto:hello@coompass.org" className="text-blue-600 hover:underline">
+                  hello@coompass.org
+                </a>
+                .
               </p>
+              <p>
+                The public marketing website is separate from the authenticated Coompass platform. This page describes the public website. Platform account processing, where applicable, is summarised separately below.
+              </p>
+
+              <h2 className="text-xl font-semibold mt-8">2. Public website: what we process</h2>
+              <p>When you browse coompass.org, the following may be processed:</p>
+              <ul>
+                <li>Technical data needed to deliver the website, such as IP address, browser type, requested URL and timestamps, processed by the hosting provider.</li>
+                <li>Your analytics consent choice, stored in this browser.</li>
+                <li>If you accept analytics, usage data collected through Google Analytics 4, as described below.</li>
+                <li>If you contact us by email, the information you choose to send.</li>
+              </ul>
+              <p>
+                The public website does not ask you to create an account and does not collect platform profile, volunteer or donation data.
+              </p>
+
+              <h2 className="text-xl font-semibold mt-8">3. Purposes and legal bases</h2>
+              <ul>
+                <li>
+                  Delivering and securing the public website, including technical request data processed by the hosting provider. Legal basis: legitimate interests in operating a secure public website, and providing the website you request.
+                </li>
+                <li>
+                  Remembering your analytics choice, language preference and display preference in this browser. Legal basis: providing the website functions you use, and keeping a record of the analytics choice you made.
+                </li>
+                <li>
+                  Optional website analytics with Google Analytics 4. Legal basis: your prior consent. Storage of analytics cookies and the related measurement take place only after you accept. You may refuse or withdraw consent without losing access to the website.
+                </li>
+                <li>
+                  Responding to messages you send to hello@coompass.org. Legal basis: taking steps at your request before any contract, and our legitimate interest in answering enquiries.
+                </li>
+              </ul>
+
+              <h2 className="text-xl font-semibold mt-8">4. Cookies, local storage and retention</h2>
+              <p>The public website uses the following storage:</p>
+              <ul>
+                <li>
+                  <strong>coompass_consent_v1</strong> in local storage. Stores whether analytics was accepted or rejected, and the time of that choice. It remains until you change the choice or clear browser storage.
+                </li>
+                <li>
+                  <strong>theme</strong> in local storage. Stores the light or dark display preference. It remains until you change it or clear browser storage.
+                </li>
+                <li>
+                  <strong>i18nextLng</strong> in local storage. Stores the language preference if a language choice is saved. It remains until you change it or clear browser storage.
+                </li>
+                <li>
+                  <strong>coompass-guide-bookmarks</strong> and <strong>currentGuide</strong> in local storage, if you use Help Center bookmarks or open a guide. They remain until you change them or clear browser storage.
+                </li>
+                <li>
+                  <strong>_ga</strong> and <strong>_ga_&lt;container-id&gt;</strong> cookies, set only after you accept analytics. Google documents a default lifetime of up to 2 years, subject to browser limits. These cookies distinguish browsers and sessions for Google Analytics 4.
+                </li>
+              </ul>
+              <p>
+                Google Analytics 4 user-level and event-level retention is configured in the Google Analytics account. Standard properties can retain that data for 2 months or 14 months. The retention period selected for this website is pending controller confirmation and will be updated here once confirmed.
+              </p>
+              <p>
+                We do not use advertising cookies, Google Signals or advertising personalization on this website.
+              </p>
+
+              <h2 className="text-xl font-semibold mt-8">5. Google Analytics 4</h2>
+              <p>
+                Google Analytics 4 stays off until you choose Accept analytics. Before that choice, and if you reject or withdraw consent, the website does not load Google Analytics scripts, does not set Google Analytics cookies and does not send analytics requests.
+              </p>
+              <p>
+                If you accept, we measure visits and commercial actions such as demo-request clicks, contact clicks, pricing views, customer story views and blog article views. The website sends page path, page type, campaign parameters such as UTM values, and non-personal event details such as CTA location. Form contents, names, email addresses and other contact details are not included in the events created by the website.
+              </p>
+              <p>
+                After consent, Google Analytics may also collect automatically technical information such as device and browser data, approximate location derived from IP address, and, if Enhanced Measurement is enabled in the Google Analytics account, interactions such as scrolls and outbound clicks. The website sets a sanitized page location for those automatic events so that only campaign parameters are kept. Google states that it does not log or store IP addresses from EU users in Google Analytics.
+              </p>
+              <p>
+                You can reject analytics in the cookie banner, or change your choice later through Cookie settings in the footer. Withdrawal stops further analytics collection from this browser and removes the Google Analytics cookies that the website can delete. The consent record currently stored by the website is the preference in your browser. It is not copied to a Coompass server.
+              </p>
+
+              <h2 className="text-xl font-semibold mt-8">6. Recipients and external services</h2>
+              <ul>
+                <li>
+                  <strong>Vercel</strong> hosts the public website and approved first-party media files used on the site.
+                </li>
+                <li>
+                  <strong>Google</strong> provides Google Analytics 4 if you accept analytics. Google states that it acts as a processor for Google Analytics under its Ads Data Processing Terms.
+                </li>
+                <li>
+                  <strong>Cal.com</strong> is used for demo bookings. A click on coompass.org opens Cal.com. Completing a booking happens on Cal.com, under that service’s own terms.
+                </li>
+                <li>
+                  <strong>Tally</strong> is used for some contact forms. A click on coompass.org opens Tally. Completing a form happens on Tally, under that service’s own terms.
+                </li>
+              </ul>
+              <p>
+                A click from coompass.org is not the same as a confirmed booking or a completed form. The public website does not embed Cal.com, Tally, YouTube or similar third-party widgets.
+              </p>
+
+              <h2 className="text-xl font-semibold mt-8">7. International transfers</h2>
+              <p>
+                Some providers named above may process data outside Portugal or the European Economic Area. Google publishes transfer information for Analytics, including the EU-U.S. Data Privacy Framework and Standard Contractual Clauses where applicable. The transfer arrangements that apply to Google, Vercel, Cal.com and Tally for this website depend on the contracts accepted by the controller.
+              </p>
+
+              <h2 className="text-xl font-semibold mt-8">8. Authenticated Coompass platform</h2>
+              <p>
+                If you register for or use the authenticated Coompass platform, additional data may be processed, including account identifiers, profile information, participation data and communications inside the platform. That processing is not carried out by the public marketing pages described above.
+              </p>
+              <p>Platform data may include:</p>
               <ul>
                 <li>Personal identifiers (name, email address, phone number)</li>
                 <li>Profile information (professional background, skills, interests)</li>
                 <li>Transaction information when you make donations or utilize services</li>
-                <li>Communications with us and other users through our platform</li>
-                <li>Usage data and analytics information, if you accept optional analytics cookies</li>
+                <li>Communications with us and other users through the platform</li>
               </ul>
-
-              <h2 className="text-xl font-semibold mt-8">Cookies and analytics on coompass.org</h2>
-              <p>
-                The public website can use Google Analytics 4 to measure visits and commercial actions such as demo requests, contact clicks, pricing views, customer story views and blog article views. This measurement stays off until you choose Accept analytics. If analytics is not configured, or if you reject or withdraw consent, the site does not load Google Analytics scripts or send analytics requests.
-              </p>
-              <p>
-                When analytics is accepted, we collect page path, page type, campaign parameters such as UTM values, and non-personal event details such as CTA location. We do not send form contents, names, email addresses or other personal contact details in analytics events. Advertising cookies, advertising personalization and Google advertising signals are disabled.
-              </p>
-              <p>
-                You can reject analytics in the cookie banner, or change your choice later through Cookie settings in the footer. This description reflects the current website implementation and is not a substitute for legal review.
-              </p>
-              <p>
-                Demo bookings on Cal.com and contact forms on Tally are completed on those external services. A click from coompass.org is not the same as a confirmed booking or a completed form.
-              </p>
-              
-              <h2 className="text-xl font-semibold mt-8">How We Use Your Information</h2>
-              <p>
-                We use the information we collect to:
-              </p>
+              <p>Platform data may be used to:</p>
               <ul>
-                <li>Provide, maintain, and improve our services</li>
+                <li>Provide, maintain, and improve the platform</li>
                 <li>Match volunteers with appropriate opportunities</li>
                 <li>Process transactions and send related information</li>
                 <li>Send administrative messages, updates, and security alerts</li>
-                <li>Respond to your comments, questions, and requests</li>
-                <li>Develop new products and services</li>
+                <li>Respond to comments, questions, and requests</li>
                 <li>Detect, investigate, and prevent fraudulent transactions and other illegal activities</li>
               </ul>
-              
-              <h2 className="text-xl font-semibold mt-8">Information Sharing</h2>
               <p>
-                We may share your information with:
+                Platform information may be shared with nonprofits and companies when you express interest in volunteering or partnerships, with service providers, professional advisors, and authorities when required by law. Detailed platform retention periods and transfer safeguards require separate confirmation.
               </p>
-              <ul>
-                <li>Nonprofits and companies when you express interest in volunteering or partnerships</li>
-                <li>Service providers who perform services on our behalf</li>
-                <li>Professional advisors, such as lawyers and accountants</li>
-                <li>Regulatory authorities, when required by law</li>
-              </ul>
-              
-              <h2 className="text-xl font-semibold mt-8">Data Security</h2>
-              <p>
-                We implement appropriate security measures to protect your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure.
-              </p>
-              
-              <h2 className="text-xl font-semibold mt-8">Your Rights</h2>
-              <p>
-                Depending on your location, you may have rights regarding your personal information, such as:
-              </p>
+
+              <h2 className="text-xl font-semibold mt-8">9. Your rights</h2>
+              <p>Under the GDPR, where applicable, you may request:</p>
               <ul>
                 <li>Access to your personal data</li>
                 <li>Correction of inaccurate data</li>
                 <li>Deletion of your data</li>
-                <li>Restriction or objection to processing</li>
+                <li>Restriction of processing</li>
+                <li>Objection to processing</li>
                 <li>Data portability</li>
-                <li>Withdrawal of consent</li>
+                <li>Withdrawal of consent at any time, without affecting the lawfulness of processing based on consent before withdrawal</li>
               </ul>
-              
-              <h2 className="text-xl font-semibold mt-8">Changes to This Privacy Policy</h2>
               <p>
-                We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.
+                To exercise these rights, contact{" "}
+                <a href="mailto:hello@coompass.org" className="text-blue-600 hover:underline">
+                  hello@coompass.org
+                </a>
+                . You also have the right to lodge a complaint with the Portuguese supervisory authority, Comissão Nacional de Proteção de Dados (CNPD),{" "}
+                <a href="https://www.cnpd.pt" className="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">
+                  www.cnpd.pt
+                </a>
+                .
               </p>
-              
-              <h2 className="text-xl font-semibold mt-8">Contact Us</h2>
+
+              <h2 className="text-xl font-semibold mt-8">10. Security and changes</h2>
               <p>
-                If you have any questions about this Privacy Policy, please contact us at:
+                We implement security measures appropriate to the public website. No method of transmission over the Internet is 100% secure. We may update this Privacy Policy by posting a new version on this page and updating the “Last Updated” date.
               </p>
+
+              <h2 className="text-xl font-semibold mt-8">11. Contact</h2>
+              <p>Broadpath Lda.</p>
+              <p>NIF: 518268225</p>
+              <p>Registered office: Rua Guilhermina Suggia, Cascais</p>
               <p>
-                Email: hello@coompass.org
+                Email:{" "}
+                <a href="mailto:hello@coompass.org" className="text-blue-600 hover:underline">
+                  hello@coompass.org
+                </a>
               </p>
-              
+
               <p className="mt-8 text-sm text-gray-500">Last Updated: December 22, 2026</p>
             </CardContent>
           </Card>

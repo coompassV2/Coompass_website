@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { canUseAnalytics, isBrowser } from "@/analytics/config";
 import { startClickTracking } from "@/analytics/clicks";
 import { denyAnalyticsConsent, readConsentPreference, subscribeConsent } from "@/analytics/consent";
-import { disableGoogleAnalytics, enableGoogleAnalytics } from "@/analytics/gtag";
+import { applySanitizedPageContext, disableGoogleAnalytics, enableGoogleAnalytics } from "@/analytics/gtag";
 import { resetAnalyticsTrackingState, trackPageView } from "@/analytics/track";
 import { ConsentBanner } from "@/components/analytics/ConsentBanner";
 
@@ -46,6 +46,7 @@ export function GoogleAnalytics() {
     let cancelled = false;
     void enableGoogleAnalytics().then((enabled) => {
       if (!cancelled && enabled) {
+        applySanitizedPageContext();
         trackPageView();
       }
     });

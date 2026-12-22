@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { trackABTestEvent } from "@/utils/abTesting";
 import { HeroPlaybackControl } from "@/components/home/HeroPlaybackControl";
 import {
   HERO_POSTERS,
@@ -24,6 +23,16 @@ export function Hero() {
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
   useEffect(() => {
+    try {
+      window.localStorage.removeItem("ab_session_id");
+      window.localStorage.removeItem("ab_test_events_generic");
+      window.localStorage.removeItem("ab_variant_heroVideo");
+    } catch {
+      // Ignore storage access failures.
+    }
+  }, []);
+
+  useEffect(() => {
     const syncEligibility = () => {
       if (!isDesktopVideoEligible()) {
         setActiveVariant(null);
@@ -37,7 +46,6 @@ export function Hero() {
       setActiveVariant(variant);
       setPausedByUser(getHeroPlaybackPausedByUser());
       if (!hasTrackedHeroVideoView()) {
-        trackABTestEvent("heroVideo", variant, "view");
         markHeroVideoViewTracked();
       }
     };
