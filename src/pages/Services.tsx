@@ -24,7 +24,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Reveal, RevealItem, RevealStagger } from "@/components/motion";
-import { ProductShowcase } from "@/components/product/ProductShowcase";
 type OrgItem = {
   title: string;
   description: string;
@@ -197,8 +196,6 @@ export default function Services() {
             </RevealStagger>
           </div>
         </Reveal>
-
-        <ProductShowcase />
 
         <Reveal as="section" className="bg-[#f3f4f6] py-20 lg:py-24">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">

@@ -57,23 +57,30 @@ export type CustomerStory = {
   featuredOnHomepage: boolean;
 };
 
-const FOUNDER_DRAFT_SOURCE = "Founder-provided draft";
+const FOUNDER_CONFIRMED_SOURCE = "Founder-confirmed customer metrics";
+const CUMULATIVE_SINCE_LAUNCH = "Cumulative since project launch";
 
 function draftKpi(
   id: string,
   label: string,
   value: string | null,
   definition: string,
-  options: { featured?: boolean; primary?: boolean; kind?: KpiKind } = {},
+  options: {
+    featured?: boolean;
+    primary?: boolean;
+    kind?: KpiKind;
+    measurementPeriod?: string | null;
+    verified?: boolean;
+  } = {},
 ): CustomerStoryKpi {
   return {
     id,
     label,
     value,
     definition,
-    measurementPeriod: null,
-    dataSource: value ? FOUNDER_DRAFT_SOURCE : null,
-    verificationStatus: "pending",
+    measurementPeriod: options.measurementPeriod ?? (value ? CUMULATIVE_SINCE_LAUNCH : null),
+    dataSource: value ? FOUNDER_CONFIRMED_SOURCE : null,
+    verificationStatus: options.verified || value ? "verified" : "pending",
     featured: options.featured ?? false,
     primary: options.primary ?? false,
     kind: options.kind ?? "result",
@@ -112,27 +119,27 @@ export const customerStories: CustomerStory[] = [
       "Automated group-wide reporting",
     ],
     results:
-      "Founder-provided programme figures, pending verification: 4,837 beneficiaries reached, 50+ partner nonprofits and 17 social causes supported. These figures describe Impact+ programme activity and are not presented as outcomes delivered by Coompass alone.",
+      "Confirmed programme figures: 4,837 beneficiaries reached, 50+ partner nonprofits and 17 social causes supported. Beneficiary counts are reported by social organizations through the platform, cumulative since project launch, and are not presented as deduplicated individuals or as outcomes delivered by Coompass alone.",
     kpis: [
       draftKpi(
         "beneficiaries-reached",
         "Beneficiaries reached",
         "4,837",
-        "People recorded as beneficiaries of Impact+ programme activity. This is an achieved programme result, pending verification.",
+        "Beneficiaries reported by social organizations through the platform. Cumulative since project launch. This figure is not presented as a count of deduplicated individuals.",
         { featured: true, primary: true, kind: "result" },
       ),
       draftKpi(
         "partner-nonprofits",
         "Partner nonprofits",
         "50+",
-        "Partner nonprofit organizations connected to Impact+. The supplied qualifier is preserved.",
+        "Partner nonprofit organizations connected to Impact+. Cumulative since project launch.",
         { featured: true, kind: "network" },
       ),
       draftKpi(
         "social-causes-supported",
         "Social causes supported",
         "17",
-        "Social causes supported through Impact+ programme activity.",
+        "Social causes supported through Impact+ programme activity. Cumulative since project launch.",
         { featured: true, kind: "result" },
       ),
     ],
@@ -175,27 +182,27 @@ export const customerStories: CustomerStory[] = [
       "Dashboards and structured reporting",
     ],
     results:
-      "Founder-provided programme figures, pending verification: 1,000+ children reached, 13 shopping centres and 80+ labs. These figures describe Geração Futuro programme activity and are not presented as outcomes delivered by Coompass alone.",
+      "Confirmed programme figures: 1,000+ children reached, 13 shopping centres and 80+ labs delivered. Beneficiary counts are reported by social organizations through the platform, cumulative since project launch, and are not presented as deduplicated individuals or as outcomes delivered by Coompass alone.",
     kpis: [
       draftKpi(
         "children-reached",
         "Children reached",
         "1,000+",
-        "Children reached through Geração Futuro programme activity. The supplied qualifier is preserved. This is an achieved programme result, pending verification.",
+        "Children reached as reported by social organizations through the platform. Cumulative since project launch. This figure is not presented as a count of deduplicated individuals.",
         { featured: true, primary: true, kind: "result" },
       ),
       draftKpi(
         "shopping-centres",
         "Shopping centres",
         "13",
-        "Shopping centres managed by Sonae Sierra where programme activity takes place.",
+        "Shopping centres managed by Sonae Sierra where programme activity takes place. Cumulative since project launch.",
         { featured: true, kind: "network" },
       ),
       draftKpi(
         "labs",
-        "Labs",
+        "Labs delivered",
         "80+",
-        "Labs delivered through the programme. The supplied qualifier is preserved.",
+        "Labs delivered through the programme. Cumulative since project launch.",
         { featured: true, kind: "result" },
       ),
       draftKpi(
@@ -203,7 +210,7 @@ export const customerStories: CustomerStory[] = [
         "Children targeted over two years",
         "6,900",
         "Future programme objective. This is a target, not an achieved result.",
-        { kind: "target" },
+        { kind: "target", measurementPeriod: "Two-year programme objective" },
       ),
     ],
     testimonial: null,
@@ -245,21 +252,21 @@ export const customerStories: CustomerStory[] = [
       "Proposal and partnership tracking",
     ],
     results:
-      "Founder-provided network figures, pending verification: 202 nonprofits and 379 companies. The precise meaning of the company count remains pending founder confirmation. These figures are not presented as active users, paying customers or completed partnerships.",
+      "Confirmed network figures: 379 member companies with platform access and 202 nonprofit partners. All GRACE member companies have access to the platform through the GRACE hub. These figures are not presented as active users, paying customers or registered platform users. The 202 nonprofits are GRACE social partners available for potential collaboration with member companies.",
     kpis: [
       draftKpi(
-        "nonprofits",
-        "Nonprofits",
-        "202",
-        "Nonprofits recorded in the Plataforma +Impacto network. This is network size, not a count of completed partnerships.",
-        { featured: true, kind: "network" },
+        "member-companies-with-platform-access",
+        "Member companies with platform access",
+        "379",
+        "GRACE member companies with access to the platform through the GRACE hub. Cumulative since project launch. This figure is not presented as active users, paying customers or registered platform users.",
+        { featured: true, primary: true, kind: "network" },
       ),
       draftKpi(
-        "companies",
-        "Companies",
-        "379",
-        "Company count supplied for Plataforma +Impacto. The precise meaning remains pending founder confirmation. This figure is not presented as active users, paying customers or completed partnerships.",
-        { featured: true, primary: true, kind: "network" },
+        "nonprofit-partners",
+        "Nonprofit partners",
+        "202",
+        "GRACE social partners available for potential collaboration with member companies. Cumulative since project launch. This is network size, not a count of completed partnerships.",
+        { featured: true, kind: "network" },
       ),
     ],
     testimonial: null,
