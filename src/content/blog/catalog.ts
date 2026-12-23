@@ -19,8 +19,8 @@ export const blogCatalog: BlogCatalogEntry[] = [
       "Parcerias sociais",
       "Impacto social"
     ],
-    "coverImage": "/images/blog/v2/article-001-cover.webp",
-    "coverImageAlt": "Pessoas a organizar roupa e bens doados em conjunto num espaço comunitário",
+    "coverImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp",
+    "coverImageAlt": "Colegas ilustrados a planear em conjunto numa mesa, ligados por uma linha pontilhada a uma cena de horta comunitária",
     "mediumUrl": "",
     "mediumId": "",
     "historical": false,
@@ -30,8 +30,8 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "series": "editorial",
     "translationOf": "how-to-build-a-corporate-volunteering-programme",
     "translationId": "article-001",
-    "ogImage": "/images/blog/v2/article-001-og.jpg",
-    "coverImageCaption": "Fotografia ilustrativa. Não representa um cliente ou projeto identificado da Coompass.",
+    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v4.jpg",
+    "coverImageCaption": "Ilustração editorial conceptual criada para a Coompass.",
     "categoryLabel": "Voluntariado empresarial",
     "readingTimeMinutes": 8
   },
@@ -51,8 +51,8 @@ export const blogCatalog: BlogCatalogEntry[] = [
       "Nonprofit Partnerships",
       "Social Impact"
     ],
-    "coverImage": "/images/blog/v2/article-001-cover.webp",
-    "coverImageAlt": "People sorting donated clothes and supplies together in a community workspace",
+    "coverImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp",
+    "coverImageAlt": "Illustrated colleagues planning together at a table, connected by a dotted line to a community garden scene",
     "mediumUrl": "",
     "mediumId": "",
     "historical": false,
@@ -62,8 +62,8 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "series": "editorial",
     "translationOf": "",
     "translationId": "article-001",
-    "ogImage": "/images/blog/v2/article-001-og.jpg",
-    "coverImageCaption": "Illustrative photography. It does not depict a named Coompass customer or project.",
+    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v4.jpg",
+    "coverImageCaption": "Conceptual editorial illustration created for Coompass.",
     "categoryLabel": "Corporate Volunteering",
     "readingTimeMinutes": 7
   },

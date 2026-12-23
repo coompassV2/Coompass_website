@@ -45,6 +45,8 @@ export function RouteSeo() {
       <meta property="og:title" content={route.title} />
       <meta property="og:description" content={route.description} />
       <meta property="og:image" content={route.image ?? OG_IMAGE_URL} />
+      {route.imageWidth ? <meta property="og:image:width" content={String(route.imageWidth)} /> : null}
+      {route.imageHeight ? <meta property="og:image:height" content={String(route.imageHeight)} /> : null}
       {route.publishedTime ? <meta property="article:published_time" content={route.publishedTime} /> : null}
       {route.modifiedTime ? <meta property="article:modified_time" content={route.modifiedTime} /> : null}
       {route.author ? <meta property="article:author" content={route.author} /> : null}

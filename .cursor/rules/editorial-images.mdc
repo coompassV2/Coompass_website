@@ -1,0 +1,74 @@
+---
+description: Technical processing rules for founder-approved Coompass editorial artwork
+globs: src/content/blog/**,public/images/blog/editorial/**,scripts/compose-editorial-images.py,.cursor/editorial-sources/**
+alwaysApply: false
+---
+
+# Editorial image processing
+
+Creative artwork is supplied and approved by the founder through ChatGPT. Cursor processes, formats, optimizes and publishes it without changing its artistic direction.
+
+## Responsibilities
+- Do not generate, reinterpret, recolour or replace approved artwork.
+- Treat the master file as immutable. Allowed operations: crop, resize, compress, and official Open Graph branding.
+- Do not upscale a source that already meets the required aspect ratio and visual quality.
+- Keep the shared blog hero unbranded and unchanged unless the founder supplies new artwork.
+
+## Required assets
+Store publication files in `public/images/blog/editorial/{translationId}/`.
+- Shared hero: 3:2 WebP, no logo, headline or URL. Keep native resolution unless the source exceeds 1800×1200.
+- English OG: 1200×630 with official adaptive logo, exact English title, per-line headline highlights and highlighted `coompass.org`.
+- Portuguese OG: 1200×630 with the same composition, logo variant and highlight preset, plus the exact Portuguese title.
+
+## Official logos
+Use the original SVG files in `scripts/brand/logos/`. Filenames do not describe lettering colour:
+- `coompass-logo-black-nobg.svg`: transparent background, white lettering.
+- `coompass-logo-white-nobg.svg`: transparent background, dark lettering.
+- `coompass-logo-black-bg.svg`: solid dark background, white lettering.
+- `coompass-logo-white-bg.svg`: solid light background, dark lettering.
+
+Select the logo from the local photographic background in the intended upper-left position:
+- Dark background: transparent white lettering.
+- Light background: transparent dark lettering.
+- Mixed background: the transparent variant with the stronger overall contrast.
+- Solid-background logos only when transparent variants cannot provide adequate contrast.
+
+Never redraw, recolour or distort the logo. Keep official proportions, colours, clear space and a consistent visual size. Use `--logo` to override automatic selection.
+
+## Open Graph typography
+- Use the licensed Roboto files in `scripts/brand/fonts/`. Default headline and website address to Medium 500. Regular 400 is the approved alternative. Do not use Bold, Heavy, ExtraBold or Black, and do not simulate weights.
+- Keep Roboto inside the offline Open Graph workflow. Do not add runtime font requests or change the website font system.
+- Headline size defaults to 54–58 px, line-height about 1.12, left aligned, with neutral letter spacing.
+- Headline width defaults to about 66% of the 1200 px canvas, adjusted for artwork and negative space. Keep 60–72 px safe margins.
+- Aim for 2–4 natural lines. Use the exact article titles, including capitalization and accents.
+- Draw a separate solid highlight behind each headline line, fitted to the rendered text bounds. Default padding is about 12 px horizontal and 4 px vertical, with about 6 px between lines. Do not use a full-width banner, one large panel, shadows, gradients or weak transparency.
+- Keep Portuguese diacritics, ascenders and descenders fully visible inside the highlight padding.
+- Highlight `coompass.org` in the lower-right corner with Roboto Medium at about 22 px, compact padding and the same preset.
+
+## Highlight presets
+Use one preset for both language versions of an article:
+- Mint, preferred starting preset: background `#93EAC1`, headline `#10241F`.
+- Forest: background `#10241F`, headline `#F7F8F6`. Use Forest when Mint competes with the artwork or when Forest creates the stronger composition.
+
+Override with `--highlight mint` or `--highlight forest`.
+
+## Command
+```bash
+python3 scripts/compose-editorial-images.py \
+  --source .cursor/editorial-sources/{article-id}.png \
+  --hero-output public/images/blog/editorial/{article-id}/{slug}-hero.webp \
+  --og-en-output public/images/blog/editorial/{article-id}/{slug}-og-en.jpg \
+  --og-pt-output public/images/blog/editorial/{article-id}/{slug}-og-pt.jpg \
+  --headline-en "Exact English title" \
+  --headline-pt "Exact Portuguese title"
+```
+
+Useful overrides: `--og-only`, `--logo`, `--highlight`, `--headline-max-width`, `--font-family`, `--font-weight`, `--font-size`, `--font-size-min`, `--font-size-max`, `--line-height`, `--letter-spacing`, `--lines-en`, `--lines-pt`, `--highlight-pad-x`, `--highlight-pad-y`, `--highlight-gap`, `--margin`, `--url-size`, `--url-weight`.
+
+## Metadata
+- Both languages share the hero.
+- Each language uses its own OG image.
+- Captions: `Conceptual editorial illustration created for Coompass.` / `Ilustração editorial conceptual criada para a Coompass.`
+- Alternative text describes the visible scene.
+- Use a new filename when replacing an already published asset.
+- Record source, approval, dimensions, alt text and captions in `.cursor/editorial-image-registry.json`.

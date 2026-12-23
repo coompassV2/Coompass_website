@@ -1,0 +1,74 @@
+{
+  "system": {
+    "responsibility": "Founder and ChatGPT supply approved artwork. Cursor processes, brands, optimizes and publishes it.",
+    "hero": {
+      "aspectRatio": "3:2",
+      "maxWidth": 1800,
+      "maxHeight": 1200,
+      "format": "webp",
+      "branded": false
+    },
+    "openGraph": {
+      "width": 1200,
+      "height": 630,
+      "format": "jpeg",
+      "logos": {
+        "whiteLettering": "scripts/brand/logos/coompass-logo-black-nobg.svg",
+        "darkLettering": "scripts/brand/logos/coompass-logo-white-nobg.svg",
+        "whiteLetteringSolid": "scripts/brand/logos/coompass-logo-black-bg.svg",
+        "darkLetteringSolid": "scripts/brand/logos/coompass-logo-white-bg.svg"
+      },
+      "logoSelection": "Inspect actual lettering colour. Prefer transparent variants from the local background behind the logo. Solid backgrounds only when transparent contrast is inadequate.",
+      "fontFamily": "Roboto",
+      "fontWeight": "Medium",
+      "fontLicense": "SIL Open Font License 1.1",
+      "fontFiles": [
+        "scripts/brand/fonts/Roboto-Regular.ttf",
+        "scripts/brand/fonts/Roboto-Medium.ttf"
+      ],
+      "highlightPresets": {
+        "mint": { "background": "#93EAC1", "text": "#10241F" },
+        "forest": { "background": "#10241F", "text": "#F7F8F6" }
+      },
+      "website": "coompass.org"
+    },
+    "composeScript": "scripts/compose-editorial-images.py"
+  },
+  "articles": [
+    {
+      "translationId": "article-001",
+      "englishSlug": "how-to-build-a-corporate-volunteering-programme",
+      "portugueseSlug": "como-criar-programa-voluntariado-empresarial",
+      "sourceArtwork": ".cursor/editorial-sources/article-001.png",
+      "sourceFilename": "Collaborative Planning in Lime Light.png",
+      "generationSource": "ChatGPT",
+      "approvalStatus": "founder-approved",
+      "sourceDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "ogTreatment": {
+        "logo": "white-lettering",
+        "highlight": "forest",
+        "fontFamily": "Roboto",
+        "fontWeight": "Medium",
+        "fontSize": 58,
+        "headlineMaxWidth": 840
+      },
+      "assets": {
+        "hero": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp",
+        "ogEn": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v4.jpg",
+        "ogPt": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v4.jpg"
+      },
+      "outputDimensions": {
+        "hero": "1536x1024",
+        "ogEn": "1200x630",
+        "ogPt": "1200x630"
+      },
+      "altEn": "Illustrated colleagues planning together at a table, connected by a dotted line to a community garden scene",
+      "altPt": "Colegas ilustrados a planear em conjunto numa mesa, ligados por uma linha pontilhada a uma cena de horta comunitária",
+      "captionEn": "Conceptual editorial illustration created for Coompass.",
+      "captionPt": "Ilustração editorial conceptual criada para a Coompass."
+    }
+  ]
+}
