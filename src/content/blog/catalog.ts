@@ -30,7 +30,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "series": "editorial",
     "translationOf": "how-to-build-a-corporate-volunteering-programme",
     "translationId": "article-001",
-    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v2.jpg",
+    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v3.jpg",
     "coverImageCaption": "Ilustração editorial conceptual criada para a Coompass.",
     "categoryLabel": "Voluntariado empresarial",
     "readingTimeMinutes": 8
@@ -62,7 +62,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "series": "editorial",
     "translationOf": "",
     "translationId": "article-001",
-    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v2.jpg",
+    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v3.jpg",
     "coverImageCaption": "Conceptual editorial illustration created for Coompass.",
     "categoryLabel": "Corporate Volunteering",
     "readingTimeMinutes": 7

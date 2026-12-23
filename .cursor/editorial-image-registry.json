@@ -12,8 +12,19 @@
       "width": 1200,
       "height": 630,
       "format": "jpeg",
-      "logoDark": "/lovable-uploads/ed0df35e-439d-4191-8e03-881490d2a245.png",
-      "logoLight": "/lovable-uploads/4be2e00f-693c-4dd3-be7d-8a3ddce5c065.png",
+      "logos": {
+        "whiteLettering": "scripts/brand/logos/coompass-logo-black-nobg.svg",
+        "darkLettering": "scripts/brand/logos/coompass-logo-white-nobg.svg",
+        "whiteLetteringSolid": "scripts/brand/logos/coompass-logo-black-bg.svg",
+        "darkLetteringSolid": "scripts/brand/logos/coompass-logo-white-bg.svg"
+      },
+      "logoSelection": "Inspect actual lettering colour. Prefer transparent variants from the local background behind the logo. Solid backgrounds only when transparent contrast is inadequate.",
+      "fontFamily": "Avenir Next",
+      "fontWeight": "Heavy",
+      "highlightPresets": {
+        "mint": { "background": "#93EAC1", "text": "#10241F" },
+        "forest": { "background": "#10241F", "text": "#F7F8F6" }
+      },
       "website": "coompass.org"
     },
     "composeScript": "scripts/compose-editorial-images.py"
@@ -31,10 +42,18 @@
         "width": 1536,
         "height": 1024
       },
+      "ogTreatment": {
+        "logo": "white-lettering",
+        "highlight": "forest",
+        "fontFamily": "Avenir Next",
+        "fontWeight": "Heavy",
+        "fontSize": 54,
+        "headlineMaxWidth": 840
+      },
       "assets": {
         "hero": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp",
-        "ogEn": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v2.jpg",
-        "ogPt": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v2.jpg"
+        "ogEn": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v3.jpg",
+        "ogPt": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v3.jpg"
       },
       "outputDimensions": {
         "hero": "1536x1024",

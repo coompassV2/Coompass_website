@@ -10,8 +10,15 @@
 ## Processing
 - Hero focus:
 - OG focus:
-- Brand treatment:
-- Contrast adjustment:
+- Logo variant: auto | white-lettering | dark-lettering | white-lettering-solid | dark-lettering-solid
+- Highlight preset: auto | mint | forest
+- Headline max width:
+- Font weight: heavy | bold
+- Font size range:
+- Line wrapping:
+- Highlight padding:
+- Safe margins:
+- Website address styling:
 
 ## Publication assets
 - Hero:
@@ -27,4 +34,5 @@
 - File sizes:
 - Headline spelling:
 - Logo:
+- Highlight preset:
 - Metadata:
