@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { BarChart3, FileText, Settings2, Target, type LucideIcon } from "lucide-react";
 
@@ -101,6 +102,21 @@ export function WhatWeDoSection() {
             <FeatureCard key={feature.title} feature={feature} />
           ))}
         </div>
+        <p className="mt-8 text-center text-sm font-light text-black/70">
+          Explore{" "}
+          <Link to="/solutions/social-impact-management" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+            social impact management
+          </Link>
+          ,{" "}
+          <Link to="/solutions/corporate-volunteering" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+            corporate volunteering
+          </Link>{" "}
+          and{" "}
+          <Link to="/solutions/social-impact-reporting" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+            social impact measurement and reporting
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

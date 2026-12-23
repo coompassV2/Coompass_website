@@ -38,6 +38,18 @@ export default function CustomerStories() {
             <Link to="/personas/companies" className="text-[#0f5f4d] hover:text-[#174c43]">
               See company solutions
             </Link>
+            {" · "}
+            <Link to="/solutions/corporate-volunteering" className="text-[#0f5f4d] hover:text-[#174c43]">
+              Corporate volunteering
+            </Link>
+            {" · "}
+            <Link to="/solutions/volunteer-management" className="text-[#0f5f4d] hover:text-[#174c43]">
+              Volunteer management
+            </Link>
+            {" · "}
+            <Link to="/solutions/nonprofit-partnerships" className="text-[#0f5f4d] hover:text-[#174c43]">
+              Nonprofit partnerships
+            </Link>
           </p>
         </section>
 

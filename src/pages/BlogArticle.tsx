@@ -123,6 +123,14 @@ export default function BlogArticle({ slug: slugProp }: { slug?: string }) {
                     <Link to="/pricing" className="text-[#0f5f4d] underline">
                       Pricing
                     </Link>
+                    {", "}
+                    <Link to="/solutions/corporate-volunteering" className="text-[#0f5f4d] underline">
+                      Corporate volunteering
+                    </Link>
+                    {", "}
+                    <Link to="/solutions/nonprofit-partnerships" className="text-[#0f5f4d] underline">
+                      Nonprofit partnerships
+                    </Link>
                     .
                   </p>
                 </div>
@@ -144,6 +152,41 @@ export default function BlogArticle({ slug: slugProp }: { slug?: string }) {
                   </ul>
                 </nav>
               ) : null}
+
+              <div>
+                <p className="text-sm font-medium">Related solutions</p>
+                <ul className="mt-3 space-y-3">
+                  {(post.category === "corporate-volunteering"
+                    ? [
+                        { href: "/solutions/corporate-volunteering", label: "Corporate volunteering software" },
+                        { href: "/solutions/volunteer-management", label: "Volunteer management software" },
+                      ]
+                    : post.category === "nonprofits-partnerships"
+                      ? [
+                          { href: "/solutions/nonprofit-partnerships", label: "Nonprofit partnership software" },
+                          { href: "/solutions/volunteer-management", label: "Volunteer management software" },
+                        ]
+                      : post.category === "social-impact-esg"
+                        ? [
+                            {
+                              href: "/solutions/social-impact-reporting",
+                              label: "Social impact measurement and reporting",
+                            },
+                            { href: "/solutions/social-impact-management", label: "Social impact management software" },
+                          ]
+                        : [
+                            { href: "/solutions/social-impact-management", label: "Social impact management software" },
+                            { href: "/solutions/corporate-volunteering", label: "Corporate volunteering software" },
+                          ]
+                  ).map((link) => (
+                    <li key={link.href}>
+                      <Link to={link.href} className="text-sm text-[#0f5f4d] hover:underline">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               {related.length ? (
                 <div>

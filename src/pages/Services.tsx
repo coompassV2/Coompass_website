@@ -399,6 +399,42 @@ export default function Services() {
           </div>
         </Reveal>
 
+        <Reveal as="section" className="bg-white py-16">
+          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
+            <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-4xl">Commercial solutions</h2>
+            <p className="mt-4 max-w-3xl text-sm font-light leading-relaxed text-gray-600 md:text-base">
+              These pages explain distinct buyer needs. Audience pages remain available for companies, nonprofits and institutions.
+            </p>
+            <ul className="mt-6 grid gap-3 md:grid-cols-2">
+              <li>
+                <Link to="/solutions/corporate-volunteering" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                  Corporate volunteering software
+                </Link>
+              </li>
+              <li>
+                <Link to="/solutions/social-impact-management" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                  Social impact management software
+                </Link>
+              </li>
+              <li>
+                <Link to="/solutions/social-impact-reporting" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                  Social impact measurement and reporting
+                </Link>
+              </li>
+              <li>
+                <Link to="/solutions/nonprofit-partnerships" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                  Nonprofit partnership software
+                </Link>
+              </li>
+              <li>
+                <Link to="/solutions/volunteer-management" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                  Volunteer management software
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </Reveal>
+
         <Reveal as="section" className="bg-[linear-gradient(180deg,#f5fbf7_0%,#ffffff_100%)] py-20 lg:py-24">
           <div className="mx-auto grid w-full max-w-7xl gap-10 px-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:px-12">
             <div>

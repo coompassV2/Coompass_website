@@ -13,6 +13,14 @@ Its website also presents solutions for nonprofits, universities and schools, mu
 - [Pricing](https://coompass.org/pricing): Public pricing and commercial information.
 - [About Coompass](https://coompass.org/about-us): Company mission and approach to social impact.
 
+## Commercial solutions
+
+- [Corporate Volunteering](https://coompass.org/solutions/corporate-volunteering): Corporate volunteering software for employee programmes, missions and participation records.
+- [Social Impact Management](https://coompass.org/solutions/social-impact-management): Social impact management software for programmes, people and partners.
+- [Social Impact Measurement and Reporting](https://coompass.org/solutions/social-impact-reporting): Measurement and reporting of social impact activity. Coompass is not ESG compliance software.
+- [Nonprofit Partnerships](https://coompass.org/solutions/nonprofit-partnerships): Partnership software for companies and networks collaborating with social organizations.
+- [Volunteer Management](https://coompass.org/solutions/volunteer-management): Volunteer management software for missions, participation and hours.
+
 ## Solutions
 
 - [For Companies](https://coompass.org/personas/companies): Corporate social responsibility, volunteering and employee engagement.

@@ -20,6 +20,14 @@ import {
 
 const CALENDLY_URL = "https://cal.com/coompass/30min";
 
+const COMMERCIAL_SOLUTION_LINKS = [
+  { label: "Corporate Volunteering", path: "/solutions/corporate-volunteering" },
+  { label: "Social Impact Management", path: "/solutions/social-impact-management" },
+  { label: "Social Impact Reporting", path: "/solutions/social-impact-reporting" },
+  { label: "Nonprofit Partnerships", path: "/solutions/nonprofit-partnerships" },
+  { label: "Volunteer Management", path: "/solutions/volunteer-management" },
+] as const;
+
 const SOLUTION_LINKS = [
   { label: "Companies", path: "/personas/companies", icon: Building2 },
   { label: "Nonprofit Organizations", path: "/personas/nonprofits", icon: HandHeart },
@@ -104,8 +112,19 @@ export function Header({ variant = "dark" }: HeaderProps) {
             Solutions
             <ChevronDown className="h-4 w-4" />
           </button>
-          <div className="pointer-events-none absolute left-0 top-full z-40 w-72 pt-2 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group:focus-within:pointer-events-auto group:focus-within:opacity-100">
+          <div className="pointer-events-none absolute left-0 top-full z-40 w-80 pt-2 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group:focus-within:pointer-events-auto group:focus-within:opacity-100">
             <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+              <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-emerald-700">Use cases</p>
+              {COMMERCIAL_SOLUTION_LINKS.map(({ label, path }) => (
+                <button
+                  key={path}
+                  onClick={() => handleNavigation(path)}
+                  className="inline-flex w-full items-center rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100"
+                >
+                  {label}
+                </button>
+              ))}
+              <p className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-emerald-700">Who we serve</p>
               {SOLUTION_LINKS.map(({ label, path, icon: Icon }) => (
                 <button
                   key={path}
@@ -166,7 +185,20 @@ export function Header({ variant = "dark" }: HeaderProps) {
                 Blog
               </button>
               <p className="px-3 pt-4 pb-1 text-xs font-semibold uppercase tracking-wider text-emerald-300">
-                Solutions
+                Use cases
+              </p>
+              {COMMERCIAL_SOLUTION_LINKS.map(({ label, path }) => (
+                <button
+                  key={path}
+                  type="button"
+                  onClick={() => handleNavigation(path)}
+                  className={mobileNavLink}
+                >
+                  {label}
+                </button>
+              ))}
+              <p className="px-3 pt-4 pb-1 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                Who we serve
               </p>
               {SOLUTION_LINKS.map(({ label, path, icon: Icon }) => (
                 <button
