@@ -25,6 +25,7 @@ import InvestorsStakeholdersPersona from "@/pages/personas/InvestorsStakeholders
 import HelpCenter from "@/pages/HelpCenter";
 import CustomerStories from "@/pages/CustomerStories";
 import CustomerStoryDetail from "@/pages/CustomerStoryDetail";
+import { ThankYouContact, ThankYouDemo } from "@/pages/ThankYou";
 import { getRegisteredBlogArticlePage, getRegisteredBlogPage } from "@/content/blog/pageRegistry";
 
 const LazyBlog = lazy(() => import("@/pages/Blog"));
@@ -94,6 +95,8 @@ export function AppTree() {
           <Route path="/blog/:slug" element={<BlogArticleRoute />} />
           <Route path="/terms-conditions" element={<TermsConditions />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/thank-you/demo" element={<ThankYouDemo />} />
+          <Route path="/thank-you/contact" element={<ThankYouContact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />

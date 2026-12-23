@@ -7,6 +7,8 @@ export const ANALYTICS_EVENTS = [
   "customer_story_view",
   "blog_article_view",
   "custom_solution_click",
+  "demo_booking_complete",
+  "contact_form_complete",
 ] as const;
 
 export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];
@@ -23,6 +25,7 @@ export type PageType =
   | "blog_article"
   | "help"
   | "legal"
+  | "thank_you"
   | "other";
 
 export type AnalyticsParams = {

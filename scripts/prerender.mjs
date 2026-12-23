@@ -98,7 +98,9 @@ function xmlEscape(value) {
     .replace(/"/g, "&quot;");
 }
 
-const sitemapPaths = publicPaths.filter((path) => path !== "/customer-stories/iseg");
+const sitemapPaths = publicPaths.filter(
+  (path) => path !== "/customer-stories/iseg" && path !== "/thank-you/demo" && path !== "/thank-you/contact",
+);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapPaths
