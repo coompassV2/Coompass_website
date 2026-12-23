@@ -36,12 +36,14 @@ Select the logo from the local photographic background in the intended upper-lef
 Never redraw, recolour or distort the logo. Keep official proportions, colours, clear space and a consistent visual size. Use `--logo` to override automatic selection.
 
 ## Open Graph typography
-- Use Avenir Next. Prefer Heavy; Bold is the fallback approved weight. Do not simulate ExtraBold or Black, and do not download external fonts.
+- Use the licensed Roboto files in `scripts/brand/fonts/`. Default headline and website address to Medium 500. Regular 400 is the approved alternative. Do not use Bold, Heavy, ExtraBold or Black, and do not simulate weights.
+- Keep Roboto inside the offline Open Graph workflow. Do not add runtime font requests or change the website font system.
+- Headline size defaults to 54–58 px, line-height about 1.12, left aligned, with neutral letter spacing.
 - Headline width defaults to about 66% of the 1200 px canvas, adjusted for artwork and negative space. Keep 60–72 px safe margins.
 - Aim for 2–4 natural lines. Use the exact article titles, including capitalization and accents.
-- Draw a separate solid highlight behind each headline line, fitted to the rendered text bounds. Do not use a full-width banner, one large panel, shadows, gradients or weak transparency.
+- Draw a separate solid highlight behind each headline line, fitted to the rendered text bounds. Default padding is about 12 px horizontal and 4 px vertical, with about 6 px between lines. Do not use a full-width banner, one large panel, shadows, gradients or weak transparency.
 - Keep Portuguese diacritics, ascenders and descenders fully visible inside the highlight padding.
-- Highlight `coompass.org` in the lower-right corner with the same preset, fitted to the text.
+- Highlight `coompass.org` in the lower-right corner with Roboto Medium at about 22 px, compact padding and the same preset.
 
 ## Highlight presets
 Use one preset for both language versions of an article:
@@ -61,7 +63,7 @@ python3 scripts/compose-editorial-images.py \
   --headline-pt "Exact Portuguese title"
 ```
 
-Useful overrides: `--og-only`, `--logo`, `--highlight`, `--headline-max-width`, `--font-weight`, `--font-size-min`, `--font-size-max`, `--lines-en`, `--lines-pt`, `--highlight-pad-x`, `--highlight-pad-y`, `--highlight-gap`, `--margin`, `--url-size`.
+Useful overrides: `--og-only`, `--logo`, `--highlight`, `--headline-max-width`, `--font-family`, `--font-weight`, `--font-size`, `--font-size-min`, `--font-size-max`, `--line-height`, `--letter-spacing`, `--lines-en`, `--lines-pt`, `--highlight-pad-x`, `--highlight-pad-y`, `--highlight-gap`, `--margin`, `--url-size`, `--url-weight`.
 
 ## Metadata
 - Both languages share the hero.

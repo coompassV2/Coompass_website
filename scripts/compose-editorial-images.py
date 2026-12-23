@@ -26,11 +26,13 @@ LOGO_FILES = {
     "white-lettering-solid": LOGO_DIR / "coompass-logo-black-bg.svg",
     "dark-lettering-solid": LOGO_DIR / "coompass-logo-white-bg.svg",
 }
-FONT_CANDIDATES = (
-    Path("/System/Library/Fonts/Avenir Next.ttc"),
-    Path("/System/Library/Fonts/Supplemental/Avenir Next.ttc"),
-)
-FONT_INDEX = {"bold": 0, "heavy": 8}
+FONT_DIR = ROOT / "scripts/brand/fonts"
+FONT_FILES = {
+    "roboto": {
+        "regular": FONT_DIR / "Roboto-Regular.ttf",
+        "medium": FONT_DIR / "Roboto-Medium.ttf",
+    }
+}
 FOREST = (16, 36, 31, 255)
 MINT = (147, 234, 193, 255)
 OFFWHITE = (247, 248, 246, 255)
@@ -51,30 +53,58 @@ class OgConfig:
     logo: str = "auto"
     highlight: str = "auto"
     headline_max_width: int = 792
-    font_weight: str = "heavy"
-    font_size_max: int = 60
-    font_size_min: int = 48
-    line_height: float = 1.08
-    highlight_pad_x: int = 14
-    highlight_pad_y: int = 6
-    highlight_gap: int = 5
-    highlight_radius: int = 2
+    font_family: str = "roboto"
+    font_weight: str = "medium"
+    font_size_max: int = 58
+    font_size_min: int = 54
+    line_height: float = 1.12
+    letter_spacing: float = 0.0
+    highlight_pad_x: int = 12
+    highlight_pad_y: int = 4
+    highlight_gap: int = 6
+    highlight_radius: int = 1
     margin: int = 64
     logo_width: int = 210
-    url_size: int = 24
-    url_pad_x: int = 12
-    url_pad_y: int = 6
+    url_size: int = 22
+    url_weight: str = "medium"
+    url_pad_x: int = 10
+    url_pad_y: int = 4
 
 
-def font_path() -> Path:
-    for candidate in FONT_CANDIDATES:
-        if candidate.exists():
-            return candidate
-    raise FileNotFoundError("Avenir Next is required for editorial Open Graph typography.")
+def load_font(size: int, weight: str = "medium", family: str = "roboto") -> ImageFont.FreeTypeFont:
+    try:
+        path = FONT_FILES[family][weight]
+    except KeyError as error:
+        raise ValueError(f"Unsupported Open Graph font {family} {weight}.") from error
+    if not path.exists():
+        raise FileNotFoundError(f"Missing licensed Open Graph font: {path}")
+    return ImageFont.truetype(str(path), size=size)
 
 
-def load_font(size: int, weight: str = "heavy") -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(font_path()), size=size, index=FONT_INDEX[weight])
+def text_width(text: str, font: ImageFont.FreeTypeFont, tracking: float = 0.0) -> float:
+    if not text:
+        return 0.0
+    width = sum(font.getlength(char) for char in text)
+    if len(text) > 1:
+        width += tracking * (len(text) - 1)
+    return width
+
+
+def draw_text(
+    draw: ImageDraw.ImageDraw,
+    position: tuple[float, float],
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    fill: tuple[int, int, int, int],
+    tracking: float = 0.0,
+) -> None:
+    if tracking == 0:
+        draw.text(position, text, font=font, fill=fill)
+        return
+    x, y = position
+    for char in text:
+        draw.text((x, y), char, font=font, fill=fill)
+        x += font.getlength(char) + tracking
 
 
 def crop_to_ratio(image: Image.Image, ratio: float, focus_x: float = 0.5, focus_y: float = 0.5) -> Image.Image:
@@ -136,13 +166,13 @@ def luminance_spread(pixels: list[tuple[int, int, int]]) -> float:
     return high - low
 
 
-def wrap_headline(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_width: int) -> list[str]:
+def wrap_headline(text: str, font: ImageFont.FreeTypeFont, max_width: int, tracking: float = 0.0) -> list[str]:
     words = text.split()
     lines: list[str] = []
     current = ""
     for word in words:
         candidate = word if not current else f"{current} {word}"
-        if draw.textlength(candidate, font=font) <= max_width:
+        if text_width(candidate, font, tracking) <= max_width:
             current = candidate
         else:
             if current:
@@ -256,13 +286,13 @@ def fit_headline(
     max_text_width = config.headline_max_width - (config.highlight_pad_x * 2)
     sizes = [forced_size] if forced_size else range(config.font_size_max, config.font_size_min - 1, -1)
     for size in sizes:
-        font = load_font(size, config.font_weight)
-        lines = explicit_lines or wrap_headline(draw, headline, font, max_text_width)
-        widest = max(draw.textlength(line, font=font) for line in lines)
+        font = load_font(size, config.font_weight, config.font_family)
+        lines = explicit_lines or wrap_headline(headline, font, max_text_width, config.letter_spacing)
+        widest = max(text_width(line, font, config.letter_spacing) for line in lines)
         if widest <= max_text_width and 1 <= len(lines) <= 5:
             return font, lines, size
-    font = load_font(forced_size or config.font_size_min, config.font_weight)
-    lines = explicit_lines or wrap_headline(draw, headline, font, max_text_width)
+    font = load_font(forced_size or config.font_size_min, config.font_weight, config.font_family)
+    lines = explicit_lines or wrap_headline(headline, font, max_text_width, config.letter_spacing)
     return font, lines, forced_size or config.font_size_min
 
 
@@ -324,10 +354,10 @@ def compose_og(
             bbox[3] + config.highlight_pad_y,
         )
         draw_highlight_strip(draw, strip, highlight["background"], config.highlight_radius)
-        draw.text((config.margin, cursor_y), line, font=font, fill=highlight["text"])
-        cursor_y = strip[3] + config.highlight_gap
+        draw_text(draw, (config.margin, cursor_y), line, font, highlight["text"], config.letter_spacing)
+        cursor_y = max(strip[3] + config.highlight_gap, cursor_y + round(font_size * config.line_height))
 
-    url_font = load_font(config.url_size, "bold")
+    url_font = load_font(config.url_size, config.url_weight, config.font_family)
     url = "coompass.org"
     url_bbox = draw.textbbox((0, 0), url, font=url_font)
     url_width = url_bbox[2] - url_bbox[0]
@@ -342,7 +372,7 @@ def compose_og(
         url_text_bbox[3] + config.url_pad_y,
     )
     draw_highlight_strip(draw, url_strip, highlight["background"], config.highlight_radius)
-    draw.text((url_x, url_y), url, font=url_font, fill=highlight["text"])
+    draw_text(draw, (url_x, url_y), url, url_font, highlight["text"])
 
     save_jpeg(canvas.convert("RGB"), output)
     print(
@@ -371,9 +401,12 @@ def build_config(args: argparse.Namespace) -> OgConfig:
         logo=args.logo,
         highlight=args.highlight,
         headline_max_width=max_width,
+        font_family=args.font_family,
         font_weight=args.font_weight,
-        font_size_max=args.font_size_max,
-        font_size_min=args.font_size_min,
+        font_size_max=args.font_size if args.font_size else args.font_size_max,
+        font_size_min=args.font_size if args.font_size else args.font_size_min,
+        line_height=args.line_height,
+        letter_spacing=args.letter_spacing,
         highlight_pad_x=args.highlight_pad_x,
         highlight_pad_y=args.highlight_pad_y,
         highlight_gap=args.highlight_gap,
@@ -381,6 +414,7 @@ def build_config(args: argparse.Namespace) -> OgConfig:
         margin=args.margin,
         logo_width=args.logo_width,
         url_size=args.url_size,
+        url_weight=args.url_weight,
     )
 
 
@@ -405,16 +439,21 @@ def main() -> None:
     )
     parser.add_argument("--highlight", choices=("auto", "mint", "forest"), default="auto")
     parser.add_argument("--headline-max-width", type=int)
-    parser.add_argument("--font-weight", choices=("bold", "heavy"), default="heavy")
-    parser.add_argument("--font-size-max", type=int, default=60)
-    parser.add_argument("--font-size-min", type=int, default=48)
-    parser.add_argument("--highlight-pad-x", type=int, default=14)
-    parser.add_argument("--highlight-pad-y", type=int, default=6)
-    parser.add_argument("--highlight-gap", type=int, default=5)
-    parser.add_argument("--highlight-radius", type=int, default=2)
+    parser.add_argument("--font-family", choices=("roboto",), default="roboto")
+    parser.add_argument("--font-weight", choices=("regular", "medium"), default="medium")
+    parser.add_argument("--font-size", type=int)
+    parser.add_argument("--font-size-max", type=int, default=58)
+    parser.add_argument("--font-size-min", type=int, default=54)
+    parser.add_argument("--line-height", type=float, default=1.12)
+    parser.add_argument("--letter-spacing", type=float, default=0.0)
+    parser.add_argument("--highlight-pad-x", type=int, default=12)
+    parser.add_argument("--highlight-pad-y", type=int, default=4)
+    parser.add_argument("--highlight-gap", type=int, default=6)
+    parser.add_argument("--highlight-radius", type=int, default=1)
     parser.add_argument("--margin", type=int, default=64)
     parser.add_argument("--logo-width", type=int, default=210)
-    parser.add_argument("--url-size", type=int, default=24)
+    parser.add_argument("--url-size", type=int, default=22)
+    parser.add_argument("--url-weight", choices=("regular", "medium"), default="medium")
     parser.add_argument("--og-only", action="store_true", help="Skip hero generation so the shared hero stays unchanged.")
     parser.add_argument("--brand", choices=("auto", "dark", "light"), help=argparse.SUPPRESS)
     args = parser.parse_args()

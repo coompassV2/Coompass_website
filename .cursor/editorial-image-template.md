@@ -13,8 +13,12 @@
 - Logo variant: auto | white-lettering | dark-lettering | white-lettering-solid | dark-lettering-solid
 - Highlight preset: auto | mint | forest
 - Headline max width:
-- Font weight: heavy | bold
+- Font family: roboto
+- Font weight: medium | regular
+- Font size:
 - Font size range:
+- Line height:
+- Letter spacing:
 - Line wrapping:
 - Highlight padding:
 - Safe margins:
