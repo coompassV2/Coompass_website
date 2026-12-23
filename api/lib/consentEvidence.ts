@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { get, put } from "@vercel/blob";
 
-export const CONSENT_POLICY_VERSION = "2026-12-23-3";
+export const CONSENT_POLICY_VERSION = "2026-12-23-4";
 export const CONSENT_HISTORY_LIMIT = 12;
 export const CONSENT_RETENTION_DAYS = 730;
 

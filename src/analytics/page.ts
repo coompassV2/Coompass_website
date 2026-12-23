@@ -52,6 +52,7 @@ export function getPageType(pathname: string): PageType {
   if (path.startsWith("/blog/")) return "blog_article";
   if (path === "/help-center") return "help";
   if (path === "/privacy-policy" || path === "/terms-conditions") return "legal";
+  if (path === "/thank-you/demo" || path === "/thank-you/contact") return "thank_you";
   return "other";
 }
 

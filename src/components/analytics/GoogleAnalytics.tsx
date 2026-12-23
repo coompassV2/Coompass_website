@@ -8,6 +8,7 @@ import {
   readConsentPreference,
   subscribeConsent,
 } from "@/analytics/consent";
+import { clearConversionMarker, stripThankYouQuery, trackPendingConversion } from "@/analytics/conversion";
 import { applySanitizedPageContext, disableGoogleAnalytics, enableGoogleAnalytics } from "@/analytics/gtag";
 import { resetAnalyticsTrackingState, trackPageView } from "@/analytics/track";
 import { ConsentBanner } from "@/components/analytics/ConsentBanner";
@@ -61,14 +62,17 @@ export function GoogleAnalytics() {
     if (consent !== "granted" || !recordedGrant) {
       disableGoogleAnalytics();
       resetAnalyticsTrackingState();
+      clearConversionMarker();
       return;
     }
 
     let cancelled = false;
+    stripThankYouQuery(location.pathname);
     void enableGoogleAnalytics().then((enabled) => {
       if (!cancelled && enabled) {
         applySanitizedPageContext();
         trackPageView();
+        trackPendingConversion(location.pathname);
       }
     });
 

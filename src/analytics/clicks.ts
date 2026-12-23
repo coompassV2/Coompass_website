@@ -1,3 +1,4 @@
+import { rememberConversionIntent } from "@/analytics/conversion";
 import { getSafeDestination } from "@/analytics/page";
 import { trackEvent } from "@/analytics/track";
 import type { AnalyticsEventName } from "@/analytics/types";
@@ -54,6 +55,13 @@ export function handleAnalyticsClick(event: MouseEvent): void {
 
   const eventName = classifyClick(anchor);
   if (!eventName) return;
+
+  const href = anchor.getAttribute("href") || "";
+  if (eventName === "book_demo_click" || eventName === "custom_solution_click") {
+    rememberConversionIntent("demo");
+  } else if (eventName === "contact_click" && href.includes(CONTACT_HOST)) {
+    rememberConversionIntent("contact");
+  }
 
   const ctaLocation = getCtaLocation(anchor);
   trackEvent(eventName, {

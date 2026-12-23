@@ -132,6 +132,22 @@ export const publicRoutes: PublicRouteSeo[] = [
     "Privacy Policy | Coompass",
     "How Coompass describes the handling of personal information on this website.",
   ),
+  {
+    ...route(
+      "/thank-you/demo",
+      "Your demo is booked. | Coompass",
+      "Thank you for booking a Coompass demo.",
+    ),
+    robots: "noindex, follow",
+  },
+  {
+    ...route(
+      "/thank-you/contact",
+      "Thank you for getting in touch. | Coompass",
+      "Thank you for contacting Coompass.",
+    ),
+    robots: "noindex, follow",
+  },
   ...customerStories.filter(isStoryPublic).flatMap((story) => [
     route(story.path, story.seoTitle, story.seoDescription),
   ]),

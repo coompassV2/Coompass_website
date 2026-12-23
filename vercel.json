@@ -37,7 +37,9 @@
     { "source": "/customer-stories/cruz-vermelha-sonae-sierra.html", "destination": "/customer-stories/cruz-vermelha-sonae-sierra", "permanent": true },
     { "source": "/customer-stories/iseg.html", "destination": "/customer-stories/iseg", "permanent": true },
     { "source": "/customer-stories/grace.html", "destination": "/customer-stories/grace", "permanent": true },
-    { "source": "/blog.html", "destination": "/blog", "permanent": true }
+    { "source": "/blog.html", "destination": "/blog", "permanent": true },
+    { "source": "/thank-you/demo.html", "destination": "/thank-you/demo", "permanent": true },
+    { "source": "/thank-you/contact.html", "destination": "/thank-you/contact", "permanent": true }
   ],
   "rewrites": [
     { "source": "/about-us", "destination": "/about-us.html" },
@@ -59,7 +61,9 @@
     { "source": "/customer-stories/iseg", "destination": "/customer-stories/iseg.html" },
     { "source": "/customer-stories/grace", "destination": "/customer-stories/grace.html" },
     { "source": "/blog", "destination": "/blog.html" },
-    { "source": "/blog/:slug", "destination": "/blog/:slug.html" }
+    { "source": "/blog/:slug", "destination": "/blog/:slug.html" },
+    { "source": "/thank-you/demo", "destination": "/thank-you/demo.html" },
+    { "source": "/thank-you/contact", "destination": "/thank-you/contact.html" }
   ],
   "headers": [
     {

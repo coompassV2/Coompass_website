@@ -44,6 +44,7 @@ export default function PrivacyPolicy() {
                 <li>Technical data needed to deliver the website, such as IP address, browser type, requested URL and timestamps, processed by the hosting provider.</li>
                 <li>A random consent identifier, your analytics consent choice, the time of that choice and the consent policy version, stored in this browser and on a private Coompass record.</li>
                 <li>If you accept analytics, usage data collected through Google Analytics 4, as described below.</li>
+                <li>If you accept analytics and click a demo or Tally contact link, a short-lived first-party marker used only to recognise a later return to a thank-you page.</li>
                 <li>If you contact us by email, the information you choose to send.</li>
               </ul>
               <p>
@@ -59,7 +60,7 @@ export default function PrivacyPolicy() {
                   Remembering language preference and display preference in this browser, and a random consent identifier, your analytics choice, timestamp and consent policy version. Legal basis: providing the website functions you use, and keeping a record of the analytics choice you made.
                 </li>
                 <li>
-                  Optional website analytics with Google Analytics 4. Legal basis: your prior consent. Storage of analytics cookies and the related measurement take place only after you accept. You may refuse or withdraw consent without losing access to the website.
+                  Optional website analytics with Google Analytics 4, including a short-lived first-party marker after a demo or Tally contact click. Legal basis: your prior consent. Storage of analytics cookies, the conversion marker and the related measurement take place only after you accept. You may refuse or withdraw consent without losing access to the website.
                 </li>
                 <li>
                   Responding to messages you send to hello@coompass.org. Legal basis: taking steps at your request before any contract, and our legitimate interest in answering enquiries.
@@ -84,6 +85,9 @@ export default function PrivacyPolicy() {
                 <li>
                   <strong>_ga</strong> and <strong>_ga_&lt;container-id&gt;</strong> cookies, set only if you accept analytics. Google documents a default lifetime of up to 2 years, subject to browser limits. These cookies distinguish browsers and sessions for Google Analytics 4.
                 </li>
+                <li>
+                  <strong>coompass_conversion_marker_v1</strong> in local storage, set only if you accept analytics and then click a demo booking or Tally contact link. It stores whether the click was for a demo or a contact form, and the time of that click. It does not store names, email addresses, booking identifiers or form answers. It expires after 30 minutes, is removed after a matching thank-you page is measured, and is removed if you reject or withdraw analytics.
+                </li>
               </ul>
               <p>
                 The controller has confirmed that Google Analytics 4 user-level and event-level data for this website is retained for 2 months, and that reset of that retention period on new user activity is off.
@@ -97,7 +101,7 @@ export default function PrivacyPolicy() {
                 Google Analytics 4 measurement on the public website stays off until you choose Accept analytics and that acceptance has been successfully recorded. Before that recording, and if you reject or withdraw consent, the website does not load Google Analytics scripts, does not set Google Analytics cookies and does not send analytics requests.
               </p>
               <p>
-                If you accept, the website sends its own measurement events for visits and commercial actions such as demo-request clicks, contact clicks, pricing views, customer story views and blog article views. These events do not depend on Google Analytics Enhanced Measurement. The website sends page path, page type, campaign parameters such as UTM values, and non-personal event details such as CTA location. Page URLs, referrers and outbound destinations are reduced before sending: query values other than campaign parameters are removed, and campaign values that look like email addresses are omitted. Form contents, names, email addresses and other contact details are not included in the events created by the website.
+                If you accept, the website sends its own measurement events for visits and commercial actions such as demo-request clicks, contact clicks, pricing views, customer story views and blog article views. After a matching thank-you page visit, it may also send demo_booking_complete or contact_form_complete. These completion events are redirect-based signals, not independently verified bookings or form submissions. They are sent only if analytics consent is recorded and the short-lived marker from the corresponding outbound click is still present. Direct visits to a thank-you page without that marker are not counted as completions, and a refresh does not send the completion event again. These events do not depend on Google Analytics Enhanced Measurement. The website sends page path, page type, campaign parameters such as UTM values, and non-personal event details such as CTA location. Page URLs, referrers and outbound destinations are reduced before sending: query values other than campaign parameters are removed, and campaign values that look like email addresses are omitted. Form contents, names, email addresses, booking identifiers and other contact details are not included in the events created by the website.
               </p>
               <p>
                 After consent, Google Analytics may still receive technical information needed to process an event, such as browser type and approximate country or region derived from IP address. Google states that it does not log or store IP addresses from EU users in Google Analytics.
@@ -115,10 +119,10 @@ export default function PrivacyPolicy() {
                   <strong>Google</strong> provides Google Analytics 4 if you accept analytics. Google states that it acts as a processor for Google Analytics under its Ads Data Processing Terms. The controller has confirmed that those Google Data Processing Terms were accepted on 14 February 2024.
                 </li>
                 <li>
-                  <strong>Cal.com</strong> is used for demo bookings. A click on coompass.org opens Cal.com. Completing a booking happens on Cal.com, under that service’s own terms.
+                  <strong>Cal.com</strong> is used for demo bookings. A click on coompass.org opens Cal.com. Completing a booking happens on Cal.com, under that service’s own terms. After a successful booking, Cal.com may redirect the browser to a Coompass thank-you page.
                 </li>
                 <li>
-                  <strong>Tally</strong> is used for some contact forms. A click on coompass.org opens Tally. Completing a form happens on Tally, under that service’s own terms.
+                  <strong>Tally</strong> is used for some contact forms. A click on coompass.org opens Tally. Completing a form happens on Tally, under that service’s own terms. After a successful submission, Tally may redirect the browser to a Coompass thank-you page.
                 </li>
               </ul>
               <p>
