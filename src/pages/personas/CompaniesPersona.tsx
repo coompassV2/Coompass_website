@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { CompaniesPersonaHowItWorks } from "@/components/for-pages/companies/CompaniesPersonaHowItWorks";
 import { CompaniesCsrResourcesSection } from "@/components/personas/CompaniesCsrResourcesSection";
 import PersonaLandingTemplate from "@/pages/personas/PersonaLandingTemplate";
@@ -111,6 +112,31 @@ export default function CompaniesPersona() {
         <>
           <CompaniesPersonaHowItWorks />
           <CompaniesCsrResourcesSection />
+          <section className="bg-white py-12">
+            <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
+              <h2 className="text-2xl font-light text-[#111827]">Related commercial solutions</h2>
+              <p className="mt-3 max-w-3xl text-sm font-light leading-relaxed text-slate-600">
+                Company teams often start with a specific operating need.
+              </p>
+              <ul className="mt-4 space-y-2 text-sm">
+                <li>
+                  <Link to="/solutions/corporate-volunteering" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                    Corporate volunteering software
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/solutions/nonprofit-partnerships" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                    Nonprofit partnership software
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/solutions/social-impact-reporting" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                    Social impact measurement and reporting
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </section>
         </>
       }
       ctaTitle="See Coompass in action for your company"

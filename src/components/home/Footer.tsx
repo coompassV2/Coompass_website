@@ -86,6 +86,46 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <span
+                  onClick={() => handleNavigation("/solutions/corporate-volunteering")}
+                  className="text-gray-600 hover:text-gray-900 transition duration-300 cursor-pointer"
+                >
+                  Corporate Volunteering
+                </span>
+              </li>
+              <li>
+                <span
+                  onClick={() => handleNavigation("/solutions/social-impact-management")}
+                  className="text-gray-600 hover:text-gray-900 transition duration-300 cursor-pointer"
+                >
+                  Social Impact Management
+                </span>
+              </li>
+              <li>
+                <span
+                  onClick={() => handleNavigation("/solutions/social-impact-reporting")}
+                  className="text-gray-600 hover:text-gray-900 transition duration-300 cursor-pointer"
+                >
+                  Social Impact Reporting
+                </span>
+              </li>
+              <li>
+                <span
+                  onClick={() => handleNavigation("/solutions/nonprofit-partnerships")}
+                  className="text-gray-600 hover:text-gray-900 transition duration-300 cursor-pointer"
+                >
+                  Nonprofit Partnerships
+                </span>
+              </li>
+              <li>
+                <span
+                  onClick={() => handleNavigation("/solutions/volunteer-management")}
+                  className="text-gray-600 hover:text-gray-900 transition duration-300 cursor-pointer"
+                >
+                  Volunteer Management
+                </span>
+              </li>
+              <li>
+                <span
                   onClick={() => handleNavigation("/personas/companies")}
                   className="text-gray-600 hover:text-gray-900 transition duration-300 cursor-pointer"
                 >

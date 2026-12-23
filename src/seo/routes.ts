@@ -4,6 +4,7 @@ export const OG_IMAGE_URL = "https://coompass.org/og/coompass-og.jpg";
 import { canReviewUnpublishedContent } from "@/content/publication";
 import { customerStories, isStoryPublic } from "@/content/customerStories";
 import { blogCatalog, type BlogCatalogEntry } from "@/content/blog/catalog";
+import { SOLUTION_PAGES } from "@/content/solutionPages";
 import type { BlogPost } from "@/content/blog/types";
 
 export type PublicRouteSeo = {
@@ -131,6 +132,44 @@ export const publicRoutes: PublicRouteSeo[] = [
     "/privacy-policy",
     "Privacy Policy | Coompass",
     "How Coompass describes the handling of personal information on this website.",
+  ),
+  ...SOLUTION_PAGES.map((page) =>
+    route(page.path, page.seoTitle, page.seoDescription, [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: page.navLabel, item: `${SITE_ORIGIN}${page.path}` },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: page.h1,
+        description: page.seoDescription,
+        url: `${SITE_ORIGIN}${page.path}`,
+        provider: {
+          "@type": "Organization",
+          name: "Coompass",
+          url: `${SITE_ORIGIN}/`,
+        },
+        areaServed: "PT",
+        serviceType: page.navLabel,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: page.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ]),
   ),
   {
     ...route(

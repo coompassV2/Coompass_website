@@ -26,6 +26,7 @@ import HelpCenter from "@/pages/HelpCenter";
 import CustomerStories from "@/pages/CustomerStories";
 import CustomerStoryDetail from "@/pages/CustomerStoryDetail";
 import { ThankYouContact, ThankYouDemo } from "@/pages/ThankYou";
+import SolutionLandingPage from "@/pages/solutions/SolutionLandingPage";
 import { getRegisteredBlogArticlePage, getRegisteredBlogPage } from "@/content/blog/pageRegistry";
 
 const LazyBlog = lazy(() => import("@/pages/Blog"));
@@ -95,6 +96,11 @@ export function AppTree() {
           <Route path="/blog/:slug" element={<BlogArticleRoute />} />
           <Route path="/terms-conditions" element={<TermsConditions />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/solutions/corporate-volunteering" element={<SolutionLandingPage slug="corporate-volunteering" />} />
+          <Route path="/solutions/social-impact-management" element={<SolutionLandingPage slug="social-impact-management" />} />
+          <Route path="/solutions/social-impact-reporting" element={<SolutionLandingPage slug="social-impact-reporting" />} />
+          <Route path="/solutions/nonprofit-partnerships" element={<SolutionLandingPage slug="nonprofit-partnerships" />} />
+          <Route path="/solutions/volunteer-management" element={<SolutionLandingPage slug="volunteer-management" />} />
           <Route path="/thank-you/demo" element={<ThankYouDemo />} />
           <Route path="/thank-you/contact" element={<ThankYouContact />} />
           <Route path="*" element={<NotFound />} />

@@ -39,7 +39,12 @@
     { "source": "/customer-stories/grace.html", "destination": "/customer-stories/grace", "permanent": true },
     { "source": "/blog.html", "destination": "/blog", "permanent": true },
     { "source": "/thank-you/demo.html", "destination": "/thank-you/demo", "permanent": true },
-    { "source": "/thank-you/contact.html", "destination": "/thank-you/contact", "permanent": true }
+    { "source": "/thank-you/contact.html", "destination": "/thank-you/contact", "permanent": true },
+    { "source": "/solutions/corporate-volunteering.html", "destination": "/solutions/corporate-volunteering", "permanent": true },
+    { "source": "/solutions/social-impact-management.html", "destination": "/solutions/social-impact-management", "permanent": true },
+    { "source": "/solutions/social-impact-reporting.html", "destination": "/solutions/social-impact-reporting", "permanent": true },
+    { "source": "/solutions/nonprofit-partnerships.html", "destination": "/solutions/nonprofit-partnerships", "permanent": true },
+    { "source": "/solutions/volunteer-management.html", "destination": "/solutions/volunteer-management", "permanent": true }
   ],
   "rewrites": [
     { "source": "/about-us", "destination": "/about-us.html" },
@@ -63,7 +68,12 @@
     { "source": "/blog", "destination": "/blog.html" },
     { "source": "/blog/:slug", "destination": "/blog/:slug.html" },
     { "source": "/thank-you/demo", "destination": "/thank-you/demo.html" },
-    { "source": "/thank-you/contact", "destination": "/thank-you/contact.html" }
+    { "source": "/thank-you/contact", "destination": "/thank-you/contact.html" },
+    { "source": "/solutions/corporate-volunteering", "destination": "/solutions/corporate-volunteering.html" },
+    { "source": "/solutions/social-impact-management", "destination": "/solutions/social-impact-management.html" },
+    { "source": "/solutions/social-impact-reporting", "destination": "/solutions/social-impact-reporting.html" },
+    { "source": "/solutions/nonprofit-partnerships", "destination": "/solutions/nonprofit-partnerships.html" },
+    { "source": "/solutions/volunteer-management", "destination": "/solutions/volunteer-management.html" }
   ],
   "headers": [
     {

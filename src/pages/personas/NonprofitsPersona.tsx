@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Users } from "lucide-react";
 import PersonaLandingTemplate from "@/pages/personas/PersonaLandingTemplate";
 
@@ -54,6 +55,25 @@ export default function NonprofitsPersona() {
       ctaTitle="See how Coompass supports your nonprofit"
       ctaDescription="Book a walkthrough of the nonprofit workflow and reporting model aligned to your mission delivery."
       icon={Users}
+      afterPlatformSection={
+        <section className="bg-white py-12">
+          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
+            <h2 className="text-2xl font-light text-[#111827]">Related commercial solutions</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li>
+                <Link to="/solutions/volunteer-management" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                  Volunteer management software
+                </Link>
+              </li>
+              <li>
+                <Link to="/solutions/social-impact-management" className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                  Social impact management software
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </section>
+      }
       hideWhyCard
       heroBackgroundImageSrc="/covers/nonprofit-hero-handshake.png"
       heroBackgroundSize="100% auto"
