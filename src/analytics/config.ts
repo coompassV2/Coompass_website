@@ -3,7 +3,7 @@ const LEGACY_CONSENT_STORAGE_KEY = "coompass_consent_v1";
 const TEST_STORAGE_KEY = "coompass_analytics_test";
 const TEST_QUERY_PARAM = "analytics_test";
 
-export const CONSENT_POLICY_VERSION = "2026-12-23";
+export const CONSENT_POLICY_VERSION = "2026-12-23-2";
 export const CONSENT_RENEWAL_MONTHS = 6;
 export const CONSENT_HISTORY_LIMIT = 12;
 

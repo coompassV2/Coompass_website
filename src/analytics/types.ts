@@ -48,8 +48,10 @@ export type ConsentHistoryEntry = {
 };
 
 export type StoredConsent = {
+  consentId: string;
   analytics: ConsentPreference;
   updatedAt: string;
   policyVersion: string;
+  serverRecordedAt?: string;
   history: ConsentHistoryEntry[];
 };

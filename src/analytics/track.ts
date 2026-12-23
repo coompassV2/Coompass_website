@@ -1,5 +1,5 @@
 import { canUseAnalytics, isBrowser } from "@/analytics/config";
-import { readConsentPreference } from "@/analytics/consent";
+import { hasRecordedAnalyticsConsent } from "@/analytics/consent";
 import { sendGtagEvent } from "@/analytics/gtag";
 import {
   getArticleSlug,
@@ -42,7 +42,7 @@ function isDuplicate(key: string, windowMs = 800): boolean {
 }
 
 export function canSendAnalytics(): boolean {
-  return isBrowser() && canUseAnalytics() && readConsentPreference() === "granted";
+  return isBrowser() && canUseAnalytics() && hasRecordedAnalyticsConsent();
 }
 
 export function trackEvent(name: AnalyticsEventName, params: AnalyticsParams = {}): void {
