@@ -2,7 +2,7 @@ import {
   isConsentStoreConfigured,
   parseConsentWrite,
   recordConsentEvidence,
-} from "./consentEvidence";
+} from "./consentEvidence.js";
 
 const MAX_BODY_BYTES = 1024;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
