@@ -6,6 +6,7 @@ export const ANALYTICS_EVENTS = [
   "pricing_segment_select",
   "customer_story_view",
   "blog_article_view",
+  "watch_demo_click",
   "custom_solution_click",
   "demo_booking_complete",
   "contact_form_complete",

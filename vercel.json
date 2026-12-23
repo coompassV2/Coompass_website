@@ -120,6 +120,7 @@
     { "source": "/pt/casos-de-sucesso/iseg", "destination": "/pt/casos-de-sucesso/iseg.html" },
     { "source": "/pt/casos-de-sucesso/grace", "destination": "/pt/casos-de-sucesso/grace.html" },
     { "source": "/pt/blog", "destination": "/pt/blog.html" },
+    { "source": "/pt/blog/:slug", "destination": "/pt/blog/:slug.html" },
     { "source": "/pt/termos-e-condicoes", "destination": "/pt/termos-e-condicoes.html" },
     { "source": "/pt/politica-de-privacidade", "destination": "/pt/politica-de-privacidade.html" },
     { "source": "/pt/solucoes/voluntariado-empresarial", "destination": "/pt/solucoes/voluntariado-empresarial.html" },

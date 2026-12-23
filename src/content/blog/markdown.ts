@@ -26,8 +26,9 @@ function renderInline(text: string): string {
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label: string, href: string) => {
     const safe = sanitizeUrl(href);
     if (!safe) return label;
-    const external = safe.startsWith("http");
-    return `<a href="${escapeHtml(safe)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${label}</a>`;
+    const internal = safe.startsWith("/") || safe.startsWith("https://coompass.org");
+    const hrefValue = safe.startsWith("https://coompass.org") ? safe.replace("https://coompass.org", "") || "/" : safe;
+    return `<a href="${escapeHtml(hrefValue)}"${internal ? "" : ' target="_blank" rel="noopener noreferrer"'}>${label}</a>`;
   });
   html = html.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
   html = html.replace(/\*\*\*([^*]+)\*\*/g, "<strong><em>$1</em></strong>");
@@ -65,8 +66,10 @@ export function suppressDuplicateLeadingCover(markdown: string, coverImage?: str
 function headingId(text: string, used: Set<string>): string {
   const base =
     text
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/[^\p{L}\p{N}]+/gu, "-")
       .replace(/^-|-$/g, "") || "section";
   let id = base;
   let i = 2;
@@ -78,7 +81,23 @@ function headingId(text: string, used: Set<string>): string {
   return id;
 }
 
-export function renderMarkdown(markdown: string, options?: { coverImage?: string }): { html: string; toc: TocItem[] } {
+function isTableSeparator(line: string): boolean {
+  return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim());
+}
+
+function splitTableRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((cell) => cell.trim());
+}
+
+export function renderMarkdown(
+  markdown: string,
+  options?: { coverImage?: string; renderFigure?: (id: string) => string | null },
+): { html: string; toc: TocItem[] } {
   const lines = suppressDuplicateLeadingCover(markdown, options?.coverImage).replace(/\r\n/g, "\n").split("\n");
   const html: string[] = [];
   const toc: TocItem[] = [];
@@ -88,6 +107,7 @@ export function renderMarkdown(markdown: string, options?: { coverImage?: string
   let quote: string[] = [];
   let inCode = false;
   let code: string[] = [];
+  let index = 0;
 
   const flushParagraph = () => {
     if (paragraph.length) {
@@ -108,8 +128,10 @@ export function renderMarkdown(markdown: string, options?: { coverImage?: string
     }
   };
 
-  for (const rawLine of lines) {
+  while (index < lines.length) {
+    const rawLine = lines[index];
     const line = rawLine.trimEnd();
+    index += 1;
     if (line.startsWith("```")) {
       flushParagraph();
       flushList();
@@ -171,6 +193,35 @@ export function renderMarkdown(markdown: string, options?: { coverImage?: string
       flushList();
       flushQuote();
       html.push(`<figure>${renderInline(line)}</figure>`);
+      continue;
+    }
+    const figure = line.trim().match(/^:::figure\s+([a-z0-9-]+)$/);
+    if (figure) {
+      flushParagraph();
+      flushList();
+      flushQuote();
+      const renderedFigure = options?.renderFigure?.(figure[1]);
+      if (renderedFigure) html.push(renderedFigure);
+      continue;
+    }
+    if (line.trim().startsWith("|") && index < lines.length && isTableSeparator(lines[index])) {
+      flushParagraph();
+      flushList();
+      flushQuote();
+      const headers = splitTableRow(line);
+      index += 1;
+      const rows: string[][] = [];
+      while (index < lines.length && lines[index].trim().startsWith("|")) {
+        rows.push(splitTableRow(lines[index]));
+        index += 1;
+      }
+      html.push(
+        `<div class="blog-table-wrap"><table><thead><tr>${headers
+          .map((cell) => `<th>${renderInline(cell)}</th>`)
+          .join("")}</tr></thead><tbody>${rows
+          .map((row) => `<tr>${row.map((cell) => `<td>${renderInline(cell)}</td>`).join("")}</tr>`)
+          .join("")}</tbody></table></div>`,
+      );
       continue;
     }
     flushList();

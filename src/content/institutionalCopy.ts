@@ -473,6 +473,9 @@ const BLOG_EN = {
   empty: "No articles match this filter.",
   minRead: "min read",
   languageLabel: "English",
+  originalHeading: "Latest articles",
+  archiveHeading: "Archive",
+  archiveBody: "",
   categories: {
     "corporate-volunteering": "Corporate Volunteering & Employee Engagement",
     "social-impact-esg": "Social Impact & ESG",
@@ -485,12 +488,15 @@ const BLOG_EN = {
 const BLOG_PT = {
   eyebrow: "Blog",
   title: "Perspetivas sobre gestão de impacto social",
-  body: "Listagem em português do arquivo Coompass. Os artigos históricos permanecem no idioma original de publicação.",
+  body: "Artigos originais em português sobre voluntariado empresarial e gestão de impacto social. O arquivo histórico permanece em inglês e está identificado em separado.",
   all: "Todos",
   search: "Pesquisar artigos",
   empty: "Nenhum artigo corresponde a este filtro.",
   minRead: "min de leitura",
   languageLabel: "Inglês",
+  originalHeading: "Artigos em português",
+  archiveHeading: "Arquivo em inglês",
+  archiveBody: "Os artigos históricos da Coompass permanecem no idioma original de publicação.",
   categories: {
     "corporate-volunteering": "Voluntariado empresarial e envolvimento dos colaboradores",
     "social-impact-esg": "Impacto social e ESG",

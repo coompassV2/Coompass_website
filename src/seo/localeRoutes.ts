@@ -1,3 +1,4 @@
+import { blogCatalog } from "@/content/blog/catalog";
 import { getLocaleFromPath, normalizePathname, type SiteLocale } from "@/i18n/locale";
 
 export type LocaleRoutePair = {
@@ -32,7 +33,7 @@ export const LOCALE_ROUTE_PAIRS: LocaleRoutePair[] = [
   { en: "/help-center", pt: "/pt/centro-de-ajuda", indexable: true, translated: true },
   { en: "/terms-conditions", pt: "/pt/termos-e-condicoes", indexable: true, translated: true },
   { en: "/privacy-policy", pt: "/pt/politica-de-privacidade", indexable: true, translated: true },
-  { en: "/blog", pt: "/pt/blog", indexable: false, translated: false },
+  { en: "/blog", pt: "/pt/blog", indexable: true, translated: true },
   { en: "/thank-you/demo", pt: "/pt/obrigado/demonstracao", indexable: false, translated: true },
   { en: "/thank-you/contact", pt: "/pt/obrigado/contacto", indexable: false, translated: true },
 ];
@@ -40,9 +41,38 @@ export const LOCALE_ROUTE_PAIRS: LocaleRoutePair[] = [
 const EN_TO_PT = new Map(LOCALE_ROUTE_PAIRS.map((pair) => [pair.en, pair]));
 const PT_TO_EN = new Map(LOCALE_ROUTE_PAIRS.map((pair) => [pair.pt, pair]));
 
+function articleLocalePair(pathname: string): LocaleRoutePair | undefined {
+  const path = normalizePathname(pathname);
+  const englishSlug = path.startsWith("/blog/") ? path.slice("/blog/".length) : "";
+  const portugueseSlug = path.startsWith("/pt/blog/") ? path.slice("/pt/blog/".length) : "";
+  const slug = englishSlug || portugueseSlug;
+  if (!slug) return undefined;
+
+  const current = blogCatalog.find((post) => {
+    if (englishSlug) return post.slug === englishSlug && post.language !== "pt" && post.language !== "pt-PT";
+    return post.slug === portugueseSlug && (post.language === "pt" || post.language === "pt-PT");
+  });
+  if (!current?.translationId) return undefined;
+
+  const english = blogCatalog.find(
+    (post) => post.translationId === current.translationId && post.language !== "pt" && post.language !== "pt-PT",
+  );
+  const portuguese = blogCatalog.find(
+    (post) => post.translationId === current.translationId && (post.language === "pt" || post.language === "pt-PT"),
+  );
+  if (!english || !portuguese) return undefined;
+
+  return {
+    en: `/blog/${english.slug}`,
+    pt: `/pt/blog/${portuguese.slug}`,
+    indexable: english.publicationStatus === "published" && portuguese.publicationStatus === "published",
+    translated: true,
+  };
+}
+
 export function getLocaleRoutePair(pathname: string): LocaleRoutePair | undefined {
   const path = normalizePathname(pathname);
-  return EN_TO_PT.get(path) ?? PT_TO_EN.get(path);
+  return EN_TO_PT.get(path) ?? PT_TO_EN.get(path) ?? articleLocalePair(path);
 }
 
 export function localizePath(pathname: string, locale: SiteLocale): string {
@@ -52,8 +82,8 @@ export function localizePath(pathname: string, locale: SiteLocale): string {
     return locale === "pt-PT" ? pair.pt : pair.en;
   }
 
-  if (path.startsWith("/blog/")) {
-    return locale === "pt-PT" ? "/pt/blog" : path;
+  if (path.startsWith("/blog/") || path.startsWith("/pt/blog/")) {
+    return locale === "pt-PT" ? "/pt/blog" : path.startsWith("/pt/blog/") ? "/blog" : path;
   }
 
   if (locale === "pt-PT") {
@@ -79,9 +109,9 @@ export function languageSwitchTarget(pathname: string, targetLocale: SiteLocale)
     return { href: targetLocale === "pt-PT" ? pair.pt : pair.en, equivalent: pair.translated };
   }
 
-  if (path.startsWith("/blog/")) {
+  if (path.startsWith("/blog/") || path.startsWith("/pt/blog/")) {
     return {
-      href: targetLocale === "pt-PT" ? "/pt/blog" : path,
+      href: targetLocale === "pt-PT" ? "/pt/blog" : "/blog",
       equivalent: false,
     };
   }

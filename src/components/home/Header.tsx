@@ -28,6 +28,7 @@ import { DemoVideoModal, DEMO_VIDEO_DURATION } from "@/components/home/DemoVideo
 import { useLocale } from "@/hooks/useLocale";
 import { getUiCopy, NAV_BLURBS, NAV_LABELS } from "@/content/uiCopy";
 import { localizePath } from "@/seo/localeRoutes";
+import { trackEvent } from "@/analytics/track";
 
 const CALENDLY_URL = "https://cal.com/coompass/30min";
 const FOUNDER_PHOTO = "/images/marketing/v1/pedro-lisbon.jpg";
@@ -154,6 +155,11 @@ export function Header({ variant = "dark" }: HeaderProps) {
     setMobileOpen(false);
     setOpenMenu(null);
     setDemoOpen(true);
+    trackEvent("watch_demo_click", {
+      cta_location: "header",
+      cta_id: "header:watch_demo",
+      destination: "/videos/marketing/v1/coompass-demo.mp4",
+    });
   };
 
   const openDesktopMenu = (menu: Exclude<MenuId, null>) => {

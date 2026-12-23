@@ -45,6 +45,10 @@ export type BlogPost = {
   commercialCta: boolean;
   series?: string;
   translationOf?: string;
+  translationId?: string;
+  ogImage?: string;
+  coverImageCaption?: string;
+  categoryLabel?: string;
 };
 
 export const HISTORICAL_NOTICE =

@@ -14,7 +14,7 @@ if (!rootElement) {
 async function start() {
   applyUrlLanguage(window.location.pathname);
   const path = window.location.pathname.replace(/\.html$/, "");
-  if (path === "/blog" || path.startsWith("/blog/") || path === "/pt/blog") {
+  if (path === "/blog" || path.startsWith("/blog/") || path === "/pt/blog" || path.startsWith("/pt/blog/")) {
     const [{ default: Blog }, { default: BlogArticle }, registry] = await Promise.all([
       import("@/pages/Blog"),
       import("@/pages/BlogArticle"),

@@ -58,6 +58,11 @@ function parsePost(raw) {
     language: fields.language ?? "en",
     commercialCta: Boolean(fields.commercialCta),
     series: fields.series ?? "",
+    translationOf: fields.translationOf ?? "",
+    translationId: fields.translationId ?? "",
+    ogImage: fields.ogImage ?? "",
+    coverImageCaption: fields.coverImageCaption ?? "",
+    categoryLabel: fields.categoryLabel ?? "",
     readingTimeMinutes: Math.max(1, Math.round(words / 200)),
   };
 }

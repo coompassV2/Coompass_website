@@ -13,14 +13,16 @@ import { applyUrlLanguage } from "@/i18n";
 registerBlogPages({ Blog, BlogArticle });
 
 export const publicPaths = getPrerenderPaths();
-export const publishedBlogPosts = getPublishedBlogPosts().map((post) => ({
-  title: post.title,
-  description: post.description,
-  slug: post.slug,
-  publishedAt: post.publishedAt,
-  modifiedAt: post.modifiedAt,
-  author: post.author,
-}));
+export const publishedBlogPosts = getPublishedBlogPosts()
+  .filter((post) => post.language !== "pt" && post.language !== "pt-PT")
+  .map((post) => ({
+    title: post.title,
+    description: post.description,
+    slug: post.slug,
+    publishedAt: post.publishedAt,
+    modifiedAt: post.modifiedAt,
+    author: post.author,
+  }));
 
 export function render(url: string) {
   applyUrlLanguage(url);
