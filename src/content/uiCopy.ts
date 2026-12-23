@@ -54,6 +54,13 @@ export type UiCopy = {
   solutionCtaBody: string;
   homeCtaTitle: string;
   homeCtaBody: string;
+  footerTagline: string;
+  footerBody: string;
+  watchDemo: string;
+  watchDemoBody: string;
+  watchDemoMeta: string;
+  watchDemoPhotoAlt: string;
+  watchDemoClose: string;
   consentTitle: string;
   consentBody: string;
   consentPrivacy: string;
@@ -122,6 +129,13 @@ const EN: UiCopy = {
   solutionCtaBody: "Book a conversation about the programme, participation and reporting needs of your organisation.",
   homeCtaTitle: "Here when you're ready to begin",
   homeCtaBody: "Reach out for a quick conversation with someone from our team.",
+  footerTagline: "Social impact, made actionable.",
+  footerBody: "Coompass is a social impact management platform.",
+  watchDemo: "Watch demo",
+  watchDemoBody: "See missions, partners and reporting in the product.",
+  watchDemoMeta: "3:23 with Pedro",
+  watchDemoPhotoAlt: "Pedro Lisbon",
+  watchDemoClose: "Close demo video",
   consentTitle: "Analytics cookies",
   consentBody:
     "Optional Google Analytics cookies help us understand how coompass.org is used. They stay off until you accept and that choice has been recorded. Advertising and personalization stay off. A random consent identifier, your choice, the time of the choice and the consent policy version are stored in this browser and on a private Coompass record. We ask again after six months, or if the consent policy changes. You can change it later in Cookie settings.",
@@ -191,6 +205,13 @@ const PT: UiCopy = {
   solutionCtaBody: "Marque uma conversa sobre o programa, a participação e as necessidades de reporting da sua organização.",
   homeCtaTitle: "Estamos aqui quando quiser começar",
   homeCtaBody: "Fale connosco para uma conversa breve com alguém da nossa equipa.",
+  footerTagline: "Impacto social, com capacidade de execução.",
+  footerBody: "A Coompass é uma plataforma de gestão de impacto social.",
+  watchDemo: "Ver demo",
+  watchDemoBody: "Veja missões, parceiros e reporting no produto.",
+  watchDemoMeta: "3:23 com o Pedro",
+  watchDemoPhotoAlt: "Pedro Lisbon",
+  watchDemoClose: "Fechar vídeo da demo",
   consentTitle: "Cookies de análise",
   consentBody:
     "Os cookies opcionais do Google Analytics ajudam-nos a compreender como o coompass.org é utilizado. Permanecem desativados até aceitar e essa escolha ter sido registada. A publicidade e a personalização permanecem desativadas. Um identificador aleatório de consentimento, a sua escolha, a hora da escolha e a versão da política de consentimento são guardados neste browser e num registo privado da Coompass. Voltamos a perguntar ao fim de seis meses, ou se a política de consentimento mudar. Pode alterar a escolha mais tarde em Definições de cookies.",
@@ -235,5 +256,40 @@ export const NAV_LABELS = {
     universities: "Universidades e escolas",
     municipalities: "Municípios e instituições",
     investors: "Investidores e parceiros",
+  },
+} as const;
+
+export const NAV_BLURBS = {
+  en: {
+    corporateVolunteering: "Missions, participation records and partner coordination.",
+    socialImpactManagement: "Initiatives, people, partners and programme records in one place.",
+    socialImpactReporting: "Participation, hours, beneficiaries, causes and structured reports.",
+    nonprofitPartnerships: "Find, request and coordinate collaboration with nonprofit partners.",
+    volunteerManagement: "Missions, applications, participation and volunteering hours.",
+    companies: "Engage employees, run volunteering and keep records for reporting.",
+    nonprofits: "Organize field activity, partners and volunteer operations.",
+    universities: "Coordinate volunteering, partnerships and social initiatives.",
+    municipalities: "Coordinate local stakeholders and track impact across the territory.",
+    investors: "A clear executive view of programmes, governance and impact.",
+    aboutUs: "The missing infrastructure for social impact management.",
+    services: "Structure and visibility for volunteering, engagement and reporting.",
+    blog: "Insights on corporate volunteering, partnerships and reporting.",
+    customerStories: "How companies and institutions turn commitments into action.",
+  },
+  "pt-PT": {
+    corporateVolunteering: "Missões, registos de participação e coordenação de parceiros.",
+    socialImpactManagement: "Iniciativas, pessoas, parceiros e registos de programa no mesmo sítio.",
+    socialImpactReporting: "Participação, horas, beneficiários, causas e relatórios estruturados.",
+    nonprofitPartnerships: "Encontrar, pedir e coordenar colaboração com organizações sociais.",
+    volunteerManagement: "Missões, candidaturas, participação e horas de voluntariado.",
+    companies: "Envolver colaboradores, gerir voluntariado e manter registos para reporting.",
+    nonprofits: "Organizar a atividade no terreno, parceiros e operações de voluntariado.",
+    universities: "Coordenar voluntariado, parcerias e iniciativas sociais.",
+    municipalities: "Coordenar stakeholders locais e acompanhar o impacto no território.",
+    investors: "Uma visão executiva clara de programas, governação e impacto.",
+    aboutUs: "A infraestrutura em falta para a gestão de impacto social.",
+    services: "Estrutura e visibilidade para voluntariado, envolvimento e reporting.",
+    blog: "Perspetivas sobre voluntariado empresarial, parcerias e reporting.",
+    customerStories: "Como empresas e instituições transformam compromissos em ação.",
   },
 } as const;

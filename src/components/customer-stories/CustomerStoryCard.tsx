@@ -8,7 +8,7 @@ export function CustomerStoryCard({ story }: { story: CustomerStory }) {
   const copy = getUiCopy(useLocale());
   const featuredKpis = getFeaturedKpis(story);
   const published = isStoryPublic(story);
-  const kpiGridClass = featuredKpis.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3";
+  const kpiGridClass = featuredKpis.length > 1 ? "sm:grid-cols-2" : "";
 
   return (
     <article className="flex h-full flex-col rounded-2xl border border-black/10 bg-white p-6 shadow-[0_18px_40px_-30px_rgba(15,23,42,0.35)]">
@@ -29,9 +29,11 @@ export function CustomerStoryCard({ story }: { story: CustomerStory }) {
         {featuredKpis.map((kpi) => (
           <div
             key={kpi.id}
-            className={`rounded-xl px-3 py-2 ${kpi.primary ? "bg-[#0f5f4d]/10 ring-1 ring-[#0f5f4d]/20" : "bg-slate-50"}`}
+            className={`min-w-0 rounded-xl px-3 py-2 ${kpi.primary ? "bg-[#0f5f4d]/10 ring-1 ring-[#0f5f4d]/20" : "bg-slate-50"} ${
+              kpi.primary && featuredKpis.length > 2 ? "sm:col-span-2" : ""
+            }`}
           >
-            <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">{kpi.label}</dt>
+            <dt className="break-words text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">{kpi.label}</dt>
             <dd className={`mt-1 font-medium text-slate-800 ${kpi.primary ? "text-lg" : "text-sm"}`}>{kpi.value ?? copy.pending}</dd>
           </div>
         ))}

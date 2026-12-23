@@ -1,89 +1,155 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { IconBrandLinkedin, IconBrandX } from "@tabler/icons-react";
 import { openConsentSettings } from "@/components/analytics/GoogleAnalytics";
+import { LanguageSelector } from "@/components/home/LanguageSelector";
 import { useLocale } from "@/hooks/useLocale";
 import { getUiCopy, NAV_LABELS } from "@/content/uiCopy";
 import { localizePath } from "@/seo/localeRoutes";
 
+const CALENDLY_URL = "https://cal.com/coompass/30min";
+
+function FooterLink({ to, children }: { to: string; children: string }) {
+  return (
+    <Link
+      to={to}
+      onClick={() => window.scrollTo(0, 0)}
+      className="text-sm font-light text-white/70 transition hover:text-white"
+    >
+      {children}
+    </Link>
+  );
+}
+
 export function Footer() {
-  const navigate = useNavigate();
   const locale = useLocale();
   const copy = getUiCopy(locale);
   const labels = NAV_LABELS[locale];
 
-  const handleNavigation = (path: string) => {
-    navigate(path);
-    window.scrollTo(0, 0);
-  };
-
-  const linkClass = "text-gray-600 hover:text-gray-900 transition duration-300 cursor-pointer";
+  const companyLinks = [
+    { label: copy.aboutUs, path: localizePath("/about-us", locale) },
+    { label: copy.customerStories, path: localizePath("/customer-stories", locale) },
+    { label: copy.blog, path: localizePath("/blog", locale) },
+    { label: copy.pricing, path: localizePath("/pricing", locale) },
+    { label: copy.services, path: localizePath("/services", locale) },
+  ];
+  const useCaseLinks = [
+    { label: labels.corporateVolunteering, path: localizePath("/solutions/corporate-volunteering", locale) },
+    { label: labels.socialImpactManagement, path: localizePath("/solutions/social-impact-management", locale) },
+    { label: labels.socialImpactReporting, path: localizePath("/solutions/social-impact-reporting", locale) },
+    { label: labels.nonprofitPartnerships, path: localizePath("/solutions/nonprofit-partnerships", locale) },
+    { label: labels.volunteerManagement, path: localizePath("/solutions/volunteer-management", locale) },
+  ];
+  const audienceLinks = [
+    { label: labels.companies, path: localizePath("/personas/companies", locale) },
+    { label: labels.nonprofits, path: localizePath("/personas/nonprofits", locale) },
+    { label: labels.universities, path: localizePath("/personas/universities-schools", locale) },
+    { label: labels.municipalities, path: localizePath("/personas/municipalities", locale) },
+    { label: labels.investors, path: localizePath("/personas/investors-stakeholders", locale) },
+  ];
 
   return (
-    <footer className="bg-white text-gray-700 pt-12 pb-6">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="mb-8">
-            <div
-              onClick={() => handleNavigation(localizePath("/", locale))}
-              className="flex items-center mb-4 cursor-pointer"
-            >
+    <footer className="bg-[#10241f] text-white">
+      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-12 lg:py-16">
+        <div className="flex flex-col gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <Link to={localizePath("/", locale)} onClick={() => window.scrollTo(0, 0)} className="inline-flex">
               <img
-                src="/lovable-uploads/ed0df35e-439d-4191-8e03-881490d2a245.png"
+                src="/lovable-uploads/4be2e00f-693c-4dd3-be7d-8a3ddce5c065.png"
                 alt="Coompass Logo"
-                className="h-8"
+                className="h-8 w-auto"
               />
-            </div>
-            <div className="flex space-x-4">
-              <a href="https://www.linkedin.com/company/coompass/" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-700" aria-label="LinkedIn">
-                <IconBrandLinkedin className="h-5 w-5" stroke={1.75} aria-hidden="true" />
-              </a>
-              <a href="https://x.com/coompassio" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-400" aria-label="X (Twitter)">
-                <IconBrandX className="h-5 w-5" stroke={1.75} aria-hidden="true" />
-              </a>
-            </div>
+            </Link>
+            <p className="mt-5 text-3xl font-light leading-tight text-white sm:text-4xl">{copy.footerTagline}</p>
+            <p className="mt-3 text-sm font-light leading-relaxed text-white/65">{copy.footerBody}</p>
           </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta-location="footer"
+              data-cta-id="footer:book_demo"
+              className="inline-flex items-center justify-center rounded-full bg-[#93eac1] px-5 py-2.5 text-sm font-medium text-[#10241f] transition hover:bg-[#b4f3d4]"
+            >
+              {copy.bookDemo}
+            </a>
+            <a
+              href="https://www.linkedin.com/company/coompass/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-white/15 p-2 text-white/70 transition hover:border-white/40 hover:text-white"
+              aria-label="LinkedIn"
+            >
+              <IconBrandLinkedin className="h-4 w-4" stroke={1.75} aria-hidden="true" />
+            </a>
+            <a
+              href="https://x.com/coompassio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-white/15 p-2 text-white/70 transition hover:border-white/40 hover:text-white"
+              aria-label="X (Twitter)"
+            >
+              <IconBrandX className="h-4 w-4" stroke={1.75} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
 
+        <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-gray-800">{copy.company}</h3>
-            <ul className="space-y-2">
-              <li><span onClick={() => handleNavigation(localizePath("/about-us", locale))} className={linkClass}>{copy.aboutUs}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/customer-stories", locale))} className={linkClass}>{copy.customerStories}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/blog", locale))} className={linkClass}>{copy.blog}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/pricing", locale))} className={linkClass}>{copy.pricing}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/services", locale))} className={linkClass}>{copy.services}</span></li>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#93eac1]">{copy.company}</h3>
+            <ul className="mt-4 space-y-2.5">
+              {companyLinks.map((item) => (
+                <li key={item.path}>
+                  <FooterLink to={item.path}>{item.label}</FooterLink>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-gray-800">{copy.solutions}</h3>
-            <ul className="space-y-2">
-              <li><span onClick={() => handleNavigation(localizePath("/solutions/corporate-volunteering", locale))} className={linkClass}>{labels.corporateVolunteering}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/solutions/social-impact-management", locale))} className={linkClass}>{labels.socialImpactManagement}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/solutions/social-impact-reporting", locale))} className={linkClass}>{labels.socialImpactReporting}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/solutions/nonprofit-partnerships", locale))} className={linkClass}>{labels.nonprofitPartnerships}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/solutions/volunteer-management", locale))} className={linkClass}>{labels.volunteerManagement}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/personas/companies", locale))} className={linkClass}>{labels.companies}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/personas/nonprofits", locale))} className={linkClass}>{labels.nonprofits}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/personas/universities-schools", locale))} className={linkClass}>{labels.universities}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/personas/municipalities", locale))} className={linkClass}>{labels.municipalities}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/personas/investors-stakeholders", locale))} className={linkClass}>{labels.investors}</span></li>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#93eac1]">{copy.useCases}</h3>
+            <ul className="mt-4 space-y-2.5">
+              {useCaseLinks.map((item) => (
+                <li key={item.path}>
+                  <FooterLink to={item.path}>{item.label}</FooterLink>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-gray-800">{copy.legal}</h3>
-            <ul className="space-y-2">
-              <li><span onClick={() => handleNavigation(localizePath("/help-center", locale))} className={linkClass}>{copy.helpCenter}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/terms-conditions", locale))} className={linkClass}>{copy.terms}</span></li>
-              <li><span onClick={() => handleNavigation(localizePath("/privacy-policy", locale))} className={linkClass}>{copy.privacy}</span></li>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#93eac1]">{copy.whoWeServe}</h3>
+            <ul className="mt-4 space-y-2.5">
+              {audienceLinks.map((item) => (
+                <li key={item.path}>
+                  <FooterLink to={item.path}>{item.label}</FooterLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#93eac1]">{copy.legal}</h3>
+            <ul className="mt-4 space-y-2.5">
               <li>
-                <a href="mailto:hello@coompass.org" className="text-gray-600 hover:text-gray-900 transition duration-300">{copy.contactUs}</a>
+                <FooterLink to={localizePath("/help-center", locale)}>{copy.helpCenter}</FooterLink>
+              </li>
+              <li>
+                <FooterLink to={localizePath("/terms-conditions", locale)}>{copy.terms}</FooterLink>
+              </li>
+              <li>
+                <FooterLink to={localizePath("/privacy-policy", locale)}>{copy.privacy}</FooterLink>
+              </li>
+              <li>
+                <a href="mailto:hello@coompass.org" className="text-sm font-light text-white/70 transition hover:text-white">
+                  {copy.contactUs}
+                </a>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => openConsentSettings()}
-                  className="text-gray-600 hover:text-gray-900 transition duration-300"
+                  className="text-sm font-light text-white/70 transition hover:text-white"
                 >
                   {copy.cookieSettings}
                 </button>
@@ -91,32 +157,38 @@ export function Footer() {
             </ul>
           </div>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-10 pt-10 mb-10">
-          <div className="flex items-center justify-center lg:justify-start">
-            <h3 className="text-sm mr-3 text-gray-500 font-normal">{copy.takingAction}</h3>
-            <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener noreferrer">
-              <img src="/lovable-uploads/58c6e50c-180f-41f3-b958-92a8386c8f35.png" alt="UN Sustainable Development Goals" className="h-6" />
-            </a>
-          </div>
-          <div className="flex items-center justify-center">
-            <h3 className="text-sm mr-3 font-normal text-gray-500">{copy.associatedWith}</h3>
-            <a href="https://grace.pt/pt" target="_blank" rel="noopener noreferrer">
-              <img src="/lovable-uploads/b67bd8ef-4464-49b8-a9ee-eacb70704a06.png" alt="GRACE" className="h-8" />
-            </a>
-          </div>
-          <div className="flex items-center justify-center lg:justify-end">
-            <h3 className="text-sm mr-3 text-gray-500 font-normal">{copy.legalAdvisedBy}</h3>
-            <a href="https://vpa.pt/" target="_blank" rel="noopener noreferrer">
-              <img src="/lovable-uploads/4e2fd2f8-821c-4c76-bd72-35c498d65bd6.png" alt="VPA Legal" className="h-8" />
-            </a>
+      <div className="border-t border-black/5 bg-[#f7f8f6] text-gray-700">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-8">
+            <div className="flex items-center gap-3">
+              <p className="text-sm font-light text-gray-500">{copy.takingAction}</p>
+              <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener noreferrer">
+                <img src="/lovable-uploads/58c6e50c-180f-41f3-b958-92a8386c8f35.png" alt="UN Sustainable Development Goals" className="h-6" />
+              </a>
+            </div>
+            <div className="flex items-center gap-3">
+              <p className="text-sm font-light text-gray-500">{copy.associatedWith}</p>
+              <a href="https://grace.pt/pt" target="_blank" rel="noopener noreferrer">
+                <img src="/lovable-uploads/b67bd8ef-4464-49b8-a9ee-eacb70704a06.png" alt="GRACE" className="h-8" />
+              </a>
+            </div>
+            <div className="flex items-center gap-3">
+              <p className="text-sm font-light text-gray-500">{copy.legalAdvisedBy}</p>
+              <a href="https://vpa.pt/" target="_blank" rel="noopener noreferrer">
+                <img src="/lovable-uploads/4e2fd2f8-821c-4c76-bd72-35c498d65bd6.png" alt="VPA Legal" className="h-8" />
+              </a>
+            </div>
           </div>
         </div>
-
-        <div className="border-t border-gray-200 mt-8 pt-6">
-          <p className="text-sm text-gray-500 text-center">
-            © {new Date().getFullYear()} Coompass. {copy.rightsReserved}
-          </p>
+        <div className="border-t border-gray-200">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-12">
+            <p className="text-sm font-light text-gray-500">
+              © {new Date().getFullYear()} Coompass. {copy.rightsReserved}
+            </p>
+            <LanguageSelector variant="light" />
+          </div>
         </div>
       </div>
     </footer>
