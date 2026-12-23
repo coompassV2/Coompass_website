@@ -42,8 +42,8 @@ export default function PrivacyPolicy() {
               <p>When you browse coompass.org, the following may be processed:</p>
               <ul>
                 <li>Technical data needed to deliver the website, such as IP address, browser type, requested URL and timestamps, processed by the hosting provider.</li>
-                <li>If analytics is enabled, a random consent identifier, your analytics consent choice, the time of that choice and the consent policy version, stored in this browser and on a private Coompass record.</li>
-                <li>If analytics is enabled and you accept it, usage data collected through Google Analytics 4, as described below.</li>
+                <li>A random consent identifier, your analytics consent choice, the time of that choice and the consent policy version, stored in this browser and on a private Coompass record.</li>
+                <li>If you accept analytics, usage data collected through Google Analytics 4, as described below.</li>
                 <li>If you contact us by email, the information you choose to send.</li>
               </ul>
               <p>
@@ -56,10 +56,10 @@ export default function PrivacyPolicy() {
                   Delivering and securing the public website, including technical request data processed by the hosting provider. Legal basis: legitimate interests in operating a secure public website, and providing the website you request.
                 </li>
                 <li>
-                  Remembering language preference and display preference in this browser, and, if analytics is enabled, a random consent identifier, your analytics choice, timestamp and consent policy version. Legal basis: providing the website functions you use, and keeping a record of the analytics choice you made.
+                  Remembering language preference and display preference in this browser, and a random consent identifier, your analytics choice, timestamp and consent policy version. Legal basis: providing the website functions you use, and keeping a record of the analytics choice you made.
                 </li>
                 <li>
-                  Optional website analytics with Google Analytics 4, when that measurement is enabled. Legal basis: your prior consent. Storage of analytics cookies and the related measurement take place only after you accept. You may refuse or withdraw consent without losing access to the website.
+                  Optional website analytics with Google Analytics 4. Legal basis: your prior consent. Storage of analytics cookies and the related measurement take place only after you accept. You may refuse or withdraw consent without losing access to the website.
                 </li>
                 <li>
                   Responding to messages you send to hello@coompass.org. Legal basis: taking steps at your request before any contract, and our legitimate interest in answering enquiries.
@@ -82,7 +82,7 @@ export default function PrivacyPolicy() {
                   <strong>coompass-guide-bookmarks</strong> and <strong>currentGuide</strong> in local storage, if you use Help Center bookmarks or open a guide. They remain until you change them or clear browser storage.
                 </li>
                 <li>
-                  <strong>_ga</strong> and <strong>_ga_&lt;container-id&gt;</strong> cookies, set only if analytics is enabled and you accept it. Google documents a default lifetime of up to 2 years, subject to browser limits. These cookies distinguish browsers and sessions for Google Analytics 4.
+                  <strong>_ga</strong> and <strong>_ga_&lt;container-id&gt;</strong> cookies, set only if you accept analytics. Google documents a default lifetime of up to 2 years, subject to browser limits. These cookies distinguish browsers and sessions for Google Analytics 4.
                 </li>
               </ul>
               <p>
@@ -94,10 +94,7 @@ export default function PrivacyPolicy() {
 
               <h2 className="text-xl font-semibold mt-8">5. Google Analytics 4</h2>
               <p>
-                Google Analytics 4 measurement on the public website is currently disabled. While it remains disabled, the website does not load Google Analytics scripts, does not set Google Analytics cookies and does not send analytics requests.
-              </p>
-              <p>
-                If measurement is enabled later, it will stay off until you choose Accept analytics and that acceptance has been successfully recorded. Before that recording, and if you reject or withdraw consent, the website will not load Google Analytics scripts, will not set Google Analytics cookies and will not send analytics requests.
+                Google Analytics 4 measurement on the public website stays off until you choose Accept analytics and that acceptance has been successfully recorded. Before that recording, and if you reject or withdraw consent, the website does not load Google Analytics scripts, does not set Google Analytics cookies and does not send analytics requests.
               </p>
               <p>
                 If you accept, the website sends its own measurement events for visits and commercial actions such as demo-request clicks, contact clicks, pricing views, customer story views and blog article views. These events do not depend on Google Analytics Enhanced Measurement. The website sends page path, page type, campaign parameters such as UTM values, and non-personal event details such as CTA location. Page URLs, referrers and outbound destinations are reduced before sending: query values other than campaign parameters are removed, and campaign values that look like email addresses are omitted. Form contents, names, email addresses and other contact details are not included in the events created by the website.
@@ -115,7 +112,7 @@ export default function PrivacyPolicy() {
                   <strong>Vercel</strong> hosts the public website, approved first-party media files used on the site, and the private store used for analytics consent records.
                 </li>
                 <li>
-                  <strong>Google</strong> provides Google Analytics 4 if measurement is enabled and you accept analytics. Google states that it acts as a processor for Google Analytics under its Ads Data Processing Terms. The controller has confirmed that those Google Data Processing Terms were accepted on 14 February 2024.
+                  <strong>Google</strong> provides Google Analytics 4 if you accept analytics. Google states that it acts as a processor for Google Analytics under its Ads Data Processing Terms. The controller has confirmed that those Google Data Processing Terms were accepted on 14 February 2024.
                 </li>
                 <li>
                   <strong>Cal.com</strong> is used for demo bookings. A click on coompass.org opens Cal.com. Completing a booking happens on Cal.com, under that service’s own terms.
