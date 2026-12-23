@@ -1,25 +1,17 @@
-# Editorial image brief
+# Editorial image processing brief
 
 - translationId:
 - English title:
 - Portuguese title:
-- English URL:
-- Portuguese URL:
+- Source artwork:
+- Approval status:
+- Generation source: ChatGPT
 
-## Article reading
-- Central argument:
-- Audience:
-- Desired transformation:
-
-## Concept
-- Previous metaphors to avoid:
-- Selected metaphor:
-- Why this metaphor:
-- Photographic scene:
-- Illustrated intervention:
-
-## Generation prompt
-Write an article-specific prompt. Do not paste the master system prompt. Exclude logos, headlines, URLs, labels, dashboards and statistics.
+## Processing
+- Hero focus:
+- OG focus:
+- Brand treatment:
+- Contrast adjustment:
 
 ## Publication assets
 - Hero:
@@ -30,9 +22,9 @@ Write an article-specific prompt. Do not paste the master system prompt. Exclude
 - Caption EN: Conceptual editorial illustration created for Coompass.
 - Caption PT: Ilustração editorial conceptual criada para a Coompass.
 
-## Provenance
-- Generation method:
-- Model:
-- Prompt:
-- Inspection notes:
-- Approval status:
+## Validation
+- Dimensions:
+- File sizes:
+- Headline spelling:
+- Logo:
+- Metadata:

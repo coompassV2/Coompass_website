@@ -14,10 +14,10 @@ tags:
   - "Employee Engagement"
   - "Nonprofit Partnerships"
   - "Social Impact"
-coverImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-hero.webp"
-coverImageAlt: "Illustrated figures arriving in a community workshop and gathering around a shared planning table, with a dotted path leading to a smaller partner room"
+coverImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp"
+coverImageAlt: "Illustrated colleagues planning together at a table, connected by a dotted line to a community garden scene"
 coverImageCaption: "Conceptual editorial illustration created for Coompass."
-ogImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en.jpg"
+ogImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v2.jpg"
 historical: false
 publicationStatus: "published"
 language: "en"

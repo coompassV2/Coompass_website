@@ -14,10 +14,10 @@ tags:
   - "Envolvimento dos colaboradores"
   - "Parcerias sociais"
   - "Impacto social"
-coverImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-hero.webp"
-coverImageAlt: "Figuras ilustradas a chegar a um espaço comunitário e a reunir-se em torno de uma mesa de planeamento, com um percurso pontilhado até uma sala parceira mais pequena"
+coverImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp"
+coverImageAlt: "Colegas ilustrados a planear em conjunto numa mesa, ligados por uma linha pontilhada a uma cena de horta comunitária"
 coverImageCaption: "Ilustração editorial conceptual criada para a Coompass."
-ogImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt.jpg"
+ogImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v2.jpg"
 historical: false
 publicationStatus: "published"
 language: "pt"

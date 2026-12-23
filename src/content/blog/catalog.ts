@@ -19,8 +19,8 @@ export const blogCatalog: BlogCatalogEntry[] = [
       "Parcerias sociais",
       "Impacto social"
     ],
-    "coverImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero.webp",
-    "coverImageAlt": "Figuras ilustradas a chegar a um espaço comunitário e a reunir-se em torno de uma mesa de planeamento, com um percurso pontilhado até uma sala parceira mais pequena",
+    "coverImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp",
+    "coverImageAlt": "Colegas ilustrados a planear em conjunto numa mesa, ligados por uma linha pontilhada a uma cena de horta comunitária",
     "mediumUrl": "",
     "mediumId": "",
     "historical": false,
@@ -30,7 +30,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "series": "editorial",
     "translationOf": "how-to-build-a-corporate-volunteering-programme",
     "translationId": "article-001",
-    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt.jpg",
+    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v2.jpg",
     "coverImageCaption": "Ilustração editorial conceptual criada para a Coompass.",
     "categoryLabel": "Voluntariado empresarial",
     "readingTimeMinutes": 8
@@ -51,8 +51,8 @@ export const blogCatalog: BlogCatalogEntry[] = [
       "Nonprofit Partnerships",
       "Social Impact"
     ],
-    "coverImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero.webp",
-    "coverImageAlt": "Illustrated figures arriving in a community workshop and gathering around a shared planning table, with a dotted path leading to a smaller partner room",
+    "coverImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp",
+    "coverImageAlt": "Illustrated colleagues planning together at a table, connected by a dotted line to a community garden scene",
     "mediumUrl": "",
     "mediumId": "",
     "historical": false,
@@ -62,7 +62,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "series": "editorial",
     "translationOf": "",
     "translationId": "article-001",
-    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en.jpg",
+    "ogImage": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v2.jpg",
     "coverImageCaption": "Conceptual editorial illustration created for Coompass.",
     "categoryLabel": "Corporate Volunteering",
     "readingTimeMinutes": 7
