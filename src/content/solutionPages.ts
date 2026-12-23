@@ -291,6 +291,24 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
           },
         ],
       },
+      {
+        storyPath: "/customer-stories/grace",
+        storyLabel: "GRACE / Plataforma +Impacto",
+        summary:
+          "Plataforma +Impacto is GRACE's digital gateway between companies and civil-society organizations. Member companies explore a curated catalogue, submit collaboration requests and receive proposals.",
+        metrics: [
+          {
+            value: "379",
+            label: "Member companies with platform access",
+            note: "GRACE member companies with access through the GRACE hub. Not presented as active users, paying customers or registered platform users.",
+          },
+          {
+            value: "202",
+            label: "Nonprofit partners",
+            note: "GRACE social partners available for potential collaboration. This is network size, not a count of completed partnerships.",
+          },
+        ],
+      },
     ],
     faqs: [
       {

@@ -5,6 +5,8 @@ interface HomeCtaSectionProps {
   description?: string;
   buttonText?: string;
   buttonHref?: string;
+  ctaLocation?: string;
+  ctaId?: string;
 }
 
 export function HomeCtaSection({
@@ -12,6 +14,8 @@ export function HomeCtaSection({
   description = "Reach out for a quick conversation with someone from our team.",
   buttonText = "Book a demo",
   buttonHref = "https://cal.com/coompass/30min",
+  ctaLocation = "home_cta",
+  ctaId = "home_cta:book_demo",
 }: HomeCtaSectionProps) {
   return (
     <Reveal as="section" className="bg-white">
@@ -39,8 +43,8 @@ export function HomeCtaSection({
               <RevealItem>
                 <a
                   href={buttonHref}
-                  data-cta-location="home_cta"
-                  data-cta-id="home_cta:book_demo"
+                  data-cta-location={ctaLocation}
+                  data-cta-id={ctaId}
                   className="mt-7 inline-flex items-center justify-center rounded-full border border-[#2f3542] bg-[#2f3542] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#3b4252]"
                 >
                   {buttonText}
