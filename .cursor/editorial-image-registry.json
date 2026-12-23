@@ -50,16 +50,15 @@
       "ogTreatment": {
         "logo": "white-lettering",
         "highlight": "forest",
-        "fontFamily": "Avenir Next",
-        "fontWeight": "Heavy",
-        "fontSize": 54,
-        "headlineMaxWidth": 840,
-        "pendingTypographyReview": "Roboto Regular and Medium comparisons generated; published OG assets remain v3 until founder approval."
+        "fontFamily": "Roboto",
+        "fontWeight": "Medium",
+        "fontSize": 58,
+        "headlineMaxWidth": 840
       },
       "assets": {
         "hero": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp",
-        "ogEn": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v3.jpg",
-        "ogPt": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v3.jpg"
+        "ogEn": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v4.jpg",
+        "ogPt": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt-v4.jpg"
       },
       "outputDimensions": {
         "hero": "1536x1024",

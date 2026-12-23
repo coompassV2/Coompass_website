@@ -17,7 +17,7 @@ tags:
 coverImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-hero-v2.webp"
 coverImageAlt: "Illustrated colleagues planning together at a table, connected by a dotted line to a community garden scene"
 coverImageCaption: "Conceptual editorial illustration created for Coompass."
-ogImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v3.jpg"
+ogImage: "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en-v4.jpg"
 historical: false
 publicationStatus: "published"
 language: "en"
