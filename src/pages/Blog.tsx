@@ -2,12 +2,15 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Header } from "@/components/home/Header";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
-import { BLOG_CATEGORIES, getCategoryLabel } from "@/content/blog/types";
+import { BLOG_CATEGORIES } from "@/content/blog/types";
 import { blogCatalog } from "@/content/blog/catalog";
 import { canReviewUnpublishedContent } from "@/content/publication";
+import { getBlogCopy } from "@/content/institutionalCopy";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
 
-function formatDate(value: string): string {
-  return new Date(`${value}T00:00:00Z`).toLocaleDateString("en-GB", {
+function formatDate(value: string, locale: string): string {
+  return new Date(`${value}T00:00:00Z`).toLocaleDateString(locale === "pt-PT" ? "pt-PT" : "en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -16,6 +19,9 @@ function formatDate(value: string): string {
 }
 
 export default function Blog() {
+  const locale = useLocale();
+  const blog = getBlogCopy(locale);
+  const copy = getUiCopy(locale);
   const posts = blogCatalog.filter((post) => post.publicationStatus === "published" || canReviewUnpublishedContent());
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
@@ -38,12 +44,12 @@ export default function Blog() {
       <main>
         <section className="bg-[linear-gradient(115deg,#0b1a3a_0%,#123268_48%,#9bd9b3_100%)] pb-16 pt-36">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
-            <p className="text-sm font-light tracking-[0.12em] text-white/75">Blog</p>
+            <p className="text-sm font-light tracking-[0.12em] text-white/75">{blog.eyebrow}</p>
             <h1 className="mt-4 max-w-3xl text-4xl font-light leading-tight text-white md:text-6xl">
-              Insights on social impact management
+              {blog.title}
             </h1>
             <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-white/85 md:text-lg">
-              Articles on corporate volunteering, ESG, nonprofit partnerships and the Coompass archive.
+              {blog.body}
             </p>
           </div>
         </section>
@@ -56,7 +62,7 @@ export default function Blog() {
                 onClick={() => setCategory("all")}
                 className={`rounded-full border px-3 py-1.5 text-sm ${category === "all" ? "border-[#0f5f4d] bg-[#0f5f4d] text-white" : "border-slate-200 text-slate-700 dark:border-slate-700 dark:text-slate-200"}`}
               >
-                All
+                {blog.all}
               </button>
               {BLOG_CATEGORIES.map((entry) => (
                 <button
@@ -65,16 +71,16 @@ export default function Blog() {
                   onClick={() => setCategory(entry.id)}
                   className={`rounded-full border px-3 py-1.5 text-sm ${category === entry.id ? "border-[#0f5f4d] bg-[#0f5f4d] text-white" : "border-slate-200 text-slate-700 dark:border-slate-700 dark:text-slate-200"}`}
                 >
-                  {entry.label}
+                  {blog.categories[entry.id]}
                 </button>
               ))}
             </div>
             <label className="block w-full max-w-sm">
-              <span className="sr-only">Search articles</span>
+              <span className="sr-only">{blog.search}</span>
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search articles"
+                placeholder={blog.search}
                 className="w-full rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-800 outline-none focus:border-[#0f5f4d] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               />
             </label>
@@ -86,7 +92,10 @@ export default function Blog() {
                 <img src={featured.coverImage} alt={featured.coverImageAlt || featured.title} className="h-full min-h-[240px] w-full object-cover" />
               ) : null}
               <div className="flex flex-col justify-center p-6 sm:p-8">
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f5f4d]">{getCategoryLabel(featured.category)}</p>
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f5f4d]">
+                  {blog.categories[featured.category]}
+                  {locale === "pt-PT" ? ` · ${copy.articleInEnglish}` : ""}
+                </p>
                 <h2 className="mt-3 text-3xl font-light leading-tight">
                   <Link to={`/blog/${featured.slug}`} className="hover:text-[#0f5f4d]">
                     {featured.title}
@@ -94,12 +103,12 @@ export default function Blog() {
                 </h2>
                 <p className="mt-4 text-base font-light leading-relaxed text-slate-600 dark:text-slate-300">{featured.excerpt}</p>
                 <p className="mt-4 text-sm text-slate-500">
-                  {featured.author} · {formatDate(featured.publishedAt)} · {featured.readingTimeMinutes} min read
+                  {featured.author} · {formatDate(featured.publishedAt, locale)} · {featured.readingTimeMinutes} {blog.minRead}
                 </p>
               </div>
             </article>
           ) : (
-            <p className="mt-10 text-slate-600">No articles match this filter.</p>
+            <p className="mt-10 text-slate-600">{blog.empty}</p>
           )}
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -109,7 +118,10 @@ export default function Blog() {
                   <img src={post.coverImage} alt={post.coverImageAlt || post.title} className="h-44 w-full object-cover" />
                 ) : null}
                 <div className="p-5">
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f5f4d]">{getCategoryLabel(post.category)}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f5f4d]">
+                    {blog.categories[post.category]}
+                    {locale === "pt-PT" ? ` · ${copy.articleInEnglish}` : ""}
+                  </p>
                   <h2 className="mt-2 text-xl font-light leading-snug">
                     <Link to={`/blog/${post.slug}`} className="hover:text-[#0f5f4d]">
                       {post.title}
@@ -117,7 +129,7 @@ export default function Blog() {
                   </h2>
                   <p className="mt-3 text-sm font-light leading-relaxed text-slate-600 dark:text-slate-300">{post.excerpt}</p>
                   <p className="mt-4 text-xs text-slate-500">
-                    {post.author} · {formatDate(post.publishedAt)} · {post.readingTimeMinutes} min read
+                    {post.author} · {formatDate(post.publishedAt, locale)} · {post.readingTimeMinutes} {blog.minRead}
                   </p>
                 </div>
               </article>
@@ -129,6 +141,7 @@ export default function Blog() {
               {posts.map((post) => (
                 <li key={post.slug}>
                   <a href={`/blog/${post.slug}`}>{post.title}</a>
+                  {locale === "pt-PT" ? ` (${copy.articleInEnglish})` : ""}
                 </li>
               ))}
             </ul>

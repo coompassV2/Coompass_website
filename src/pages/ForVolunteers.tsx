@@ -1,4 +1,3 @@
-
 import { IntroSection } from "@/components/for-pages/IntroSection";
 import { BenefitsSection } from "@/components/for-pages/BenefitsSection";
 import { ContentSection } from "@/components/for-pages/ContentSection";
@@ -8,16 +7,19 @@ import { VolunteerBentoGrid } from "@/components/for-pages/volunteers/VolunteerB
 import { VolunteerHowItWorks } from "@/components/for-pages/volunteers/VolunteerHowItWorks";
 import VolunteersHero from "@/components/for-pages/volunteers/VolunteersHero";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
+import { getForVolunteersCopy } from "@/content/forPagesCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 export default function ForVolunteers() {
+  const copy = getForVolunteersCopy(useLocale());
+
   return (
     <>
-      {/* New Hero Section */}
       <VolunteersHero />
 
       <PageLayout
-        title="Volunteers"
-        subtitle="Make an impact with your skills and time"
+        title={copy.pageTitle}
+        subtitle={copy.pageSubtitle}
         textColor="blue-500"
       >
         <div className="relative w-full">
@@ -25,10 +27,10 @@ export default function ForVolunteers() {
           <div className="relative z-10 py-16">
             <ContentSection>
               <IntroSection 
-                title="Unlock Your Impact Potential"
-                description="Coompass empowers professionals to contribute their skills and time to meaningful causes, creating positive social impact while developing personally and professionally."
+                title={copy.introTitle}
+                description={copy.introBody}
               />
-              <BenefitsSection title="Key Benefits for Volunteers">
+              <BenefitsSection title={copy.benefitsTitle}>
                 <VolunteerBenefits />
               </BenefitsSection>
               <VolunteerBentoGrid />

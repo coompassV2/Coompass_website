@@ -2,6 +2,8 @@ import { useState } from "react";
 import { BarChart3, Compass, Network, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import { getMunicipalitiesPersonaCopy } from "@/content/personaCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 type TerritorialFeature = {
   title: string;
@@ -10,29 +12,11 @@ type TerritorialFeature = {
   accentClassName: string;
 };
 
-const FEATURES: TerritorialFeature[] = [
-  {
-    title: "Strategic philanthropy",
-    description:
-      "Design and manage social investment programs aligned with municipal priorities, local needs, and measurable outcomes.",
-    icon: Compass,
-    accentClassName: "from-[#0f5f4d]/20 via-[#0f5f4d]/8 to-transparent",
-  },
-  {
-    title: "Local coordination",
-    description:
-      "Connect nonprofits, schools, companies, young volunteers, donations, and resources across the territory in one shared platform.",
-    icon: Network,
-    accentClassName: "from-[#174c43]/15 via-[#174c43]/6 to-transparent",
-  },
-  {
-    title: "Impact intelligence",
-    description:
-      "Monitor initiatives, beneficiaries, stock, volunteering, and results with real-time information always available at your fingertips.",
-    icon: BarChart3,
-    accentClassName: "from-[#0f5f4d]/18 via-[#0f5f4d]/6 to-transparent",
-  },
-];
+const FEATURE_META = [
+  { icon: Compass, accentClassName: "from-[#0f5f4d]/20 via-[#0f5f4d]/8 to-transparent" },
+  { icon: Network, accentClassName: "from-[#174c43]/15 via-[#174c43]/6 to-transparent" },
+  { icon: BarChart3, accentClassName: "from-[#0f5f4d]/18 via-[#0f5f4d]/6 to-transparent" },
+] as const;
 
 type TerritorialTab = {
   id: string;
@@ -43,43 +27,11 @@ type TerritorialTab = {
   imageAlt: string;
 };
 
-const TABS: TerritorialTab[] = [
-  {
-    id: "strategic-planning",
-    label: "Strategic planning",
-    title: "Strategic Social Responsibility Planning",
-    description:
-      "Turn scattered initiatives into a clear municipal impact strategy. Coompass helps municipalities map local priorities, define measurable goals, and align social responsibility actions with territorial needs.",
-    imageSrc: "/covers/services-org-municipalities.png",
-    imageAlt: "Municipal team reviewing social impact priorities",
-  },
-  {
-    id: "coordination",
-    label: "Coordination",
-    title: "Stakeholder & Community Coordination",
-    description:
-      "Connect municipalities, nonprofits, schools, companies, residents, and volunteers in one shared platform. Coordinate projects, assign responsibilities, and activate the local ecosystem more efficiently.",
-    imageSrc: "/covers/municipalities-coordination-dashboard.png",
-    imageAlt: "Municipal staff reviewing community impact dashboard on a laptop",
-  },
-  {
-    id: "environment",
-    label: "Environment",
-    title: "Environmental & Circular Economy Activation",
-    description:
-      "Launch and manage practical initiatives such as environmental volunteering, donation redistribution, stock management, reuse programs, and community awareness campaigns across the territory.",
-    imageSrc: "/covers/impact-food-distribution.png",
-    imageAlt: "Community environmental and donation redistribution program",
-  },
-  {
-    id: "impact-reporting",
-    label: "Impact reporting",
-    title: "Impact Measurement & Public Reporting",
-    description:
-      "Track initiatives, volunteers, beneficiaries, partners, donations, and resources in real time. Generate clear dashboards and reports to support decision-making, transparency, and public communication.",
-    imageSrc: "/covers/municipalities-impact-report.png",
-    imageAlt: "Impact Report 2026 cover showing communities supported, local partners, and initiatives delivered",
-  },
+const TAB_IMAGES = [
+  "/covers/services-org-municipalities.png",
+  "/covers/municipalities-coordination-dashboard.png",
+  "/covers/impact-food-distribution.png",
+  "/covers/municipalities-impact-report.png",
 ];
 
 function FeatureCard({ feature }: { feature: TerritorialFeature }) {
@@ -122,17 +74,22 @@ function FeatureCard({ feature }: { feature: TerritorialFeature }) {
 }
 
 function TerritorialCapabilitiesTabs() {
-  const [activeTabId, setActiveTabId] = useState(TABS[0].id);
-  const activeTab = TABS.find((tab) => tab.id === activeTabId) ?? TABS[0];
+  const persona = getMunicipalitiesPersonaCopy(useLocale());
+  const tabs: TerritorialTab[] = persona.tabs.map((tab, index) => ({
+    ...tab,
+    imageSrc: TAB_IMAGES[index],
+  }));
+  const [activeTabId, setActiveTabId] = useState(tabs[0].id);
+  const activeTab = tabs.find((tab) => tab.id === activeTabId) ?? tabs[0];
 
   return (
     <div className="mt-16 lg:mt-20">
       <div
         className="flex gap-0 overflow-x-auto border-b border-slate-200 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="tablist"
-        aria-label="Territorial impact capabilities"
+        aria-label={persona.tabsAria}
       >
-        {TABS.map((tab, index) => {
+        {tabs.map((tab, index) => {
           const isActive = tab.id === activeTabId;
 
           return (
@@ -146,7 +103,7 @@ function TerritorialCapabilitiesTabs() {
               onClick={() => setActiveTabId(tab.id)}
               className={cn(
                 "relative min-w-[9.5rem] shrink-0 px-4 pb-3 text-sm font-medium transition-colors md:min-w-0 md:flex-1 md:px-6 md:text-base",
-                index < TABS.length - 1 && "border-r border-slate-200",
+                index < tabs.length - 1 && "border-r border-slate-200",
                 isActive ? "text-[#174c43]" : "text-slate-500 hover:text-slate-700",
               )}
             >
@@ -194,6 +151,11 @@ function TerritorialCapabilitiesTabs() {
 }
 
 export function MunicipalitiesTerritorialImpactSection() {
+  const persona = getMunicipalitiesPersonaCopy(useLocale());
+  const features: TerritorialFeature[] = persona.features.map((feature, index) => ({
+    ...feature,
+    ...FEATURE_META[index],
+  }));
   return (
     <Reveal as="section" className="bg-white py-16 lg:py-20" aria-labelledby="municipalities-territorial-impact-heading">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-12">
@@ -202,16 +164,15 @@ export function MunicipalitiesTerritorialImpactSection() {
             id="municipalities-territorial-impact-heading"
             className="text-3xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-4xl"
           >
-            Unlocking Public-Private Resources
+            {persona.territorialTitle}
           </h2>
           <p className="mt-4 text-base font-light leading-relaxed text-slate-600 md:text-lg">
-            Coompass helps municipalities design strategic philanthropy programs, coordinate social impact across the
-            territory, activate local stakeholders, and measure impact with real-time information.
+            {persona.territorialBody}
           </p>
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {FEATURES.map((feature) => (
+          {features.map((feature) => (
             <FeatureCard key={feature.title} feature={feature} />
           ))}
         </div>

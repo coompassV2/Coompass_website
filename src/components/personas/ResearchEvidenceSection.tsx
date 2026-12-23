@@ -1,5 +1,7 @@
 import { BookOpen, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getUniversitiesPersonaCopy } from "@/content/personaCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 type ResearchArticle = {
   title: string;
@@ -83,10 +85,14 @@ function ArticleCard({
   article,
   tabIndex,
   className,
+  readArticle,
+  articleNewTab,
 }: {
   article: ResearchArticle;
   tabIndex?: number;
   className?: string;
+  readArticle: string;
+  articleNewTab: string;
 }) {
   return (
     <a
@@ -115,16 +121,17 @@ function ArticleCard({
         {article.source}
       </span>
       <span className="mt-auto flex shrink-0 items-center gap-1.5 pt-3 text-sm font-medium text-sky-400/90 transition group-hover/card:text-sky-300">
-        Read article
+        {readArticle}
         <span aria-hidden>→</span>
         <ExternalLink className="h-4 w-4 shrink-0 opacity-80" aria-hidden />
-        <span className="sr-only"> (opens in new tab)</span>
+        <span className="sr-only">{articleNewTab}</span>
       </span>
     </a>
   );
 }
 
 export function ResearchEvidenceSection() {
+  const persona = getUniversitiesPersonaCopy(useLocale());
   const loop = [...ARTICLES, ...ARTICLES];
 
   return (
@@ -142,17 +149,16 @@ export function ResearchEvidenceSection() {
             id="research-evidence-heading"
             className="text-3xl font-light leading-tight tracking-[-0.02em] text-white md:text-4xl"
           >
-            Research & Evidence
+            {persona.researchTitle}
           </h2>
           <p className="mt-4 text-base font-light leading-relaxed text-slate-300 md:text-lg">
-            Explore academic and institutional research on how universities can strengthen civic engagement, student
-            development and measurable community impact.
+            {persona.researchBody}
           </p>
         </div>
 
         <div className="mt-12 hidden gap-6 motion-reduce:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {ARTICLES.map((article) => (
-            <ArticleCard key={article.url} article={article} />
+            <ArticleCard key={article.url} article={article} readArticle={persona.readArticle} articleNewTab={persona.articleNewTab} />
           ))}
         </div>
 
@@ -171,6 +177,8 @@ export function ResearchEvidenceSection() {
                 <ArticleCard
                   key={`${article.url}-${index}`}
                   article={article}
+                  readArticle={persona.readArticle}
+                  articleNewTab={persona.articleNewTab}
                   tabIndex={index < ARTICLES.length ? undefined : -1}
                 />
               ))}

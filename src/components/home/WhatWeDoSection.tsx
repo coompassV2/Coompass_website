@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { BarChart3, FileText, Settings2, Target, type LucideIcon } from "lucide-react";
+import { getHomeCopy } from "@/content/homeCopy";
+import { useLocale } from "@/hooks/useLocale";
+import { localizePath } from "@/seo/localeRoutes";
 
 type WhatWeDoFeature = {
   title: string;
@@ -87,33 +90,41 @@ function FeatureCard({ feature }: FeatureCardProps) {
 }
 
 export function WhatWeDoSection() {
+  const locale = useLocale();
+  const home = getHomeCopy(locale);
+  const features = FEATURES.map((feature, index) => ({
+    ...feature,
+    title: home.workFeatures[index].title,
+    description: home.workFeatures[index].description,
+    imageAlt: home.workFeatures[index].imageAlt,
+  }));
   return (
     <section className="bg-white">
       <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto mb-10 max-w-[700px] text-center md:mb-12">
-          <p className="mb-3 text-sm font-light text-black/60">Our Work</p>
-          <h2 className="text-4xl font-light leading-tight text-black md:text-5xl">What teams can run with Coompass</h2>
+          <p className="mb-3 text-sm font-light text-black/60">{home.workEyebrow}</p>
+          <h2 className="text-4xl font-light leading-tight text-black md:text-5xl">{home.workTitle}</h2>
           <p className="mt-4 text-sm font-light leading-relaxed text-black/70 md:text-base">
-            Manage initiatives, engage people, collaborate with partners and report social impact from one platform.
+            {home.workBody}
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {FEATURES.map((feature) => (
+          {features.map((feature) => (
             <FeatureCard key={feature.title} feature={feature} />
           ))}
         </div>
         <p className="mt-8 text-center text-sm font-light text-black/70">
-          Explore{" "}
-          <Link to="/solutions/social-impact-management" className="text-[#0f5f4d] underline-offset-4 hover:underline">
-            social impact management
+          {home.explorePrefix}{" "}
+          <Link to={localizePath("/solutions/social-impact-management", locale)} className="text-[#0f5f4d] underline-offset-4 hover:underline">
+            {home.exploreManagement}
           </Link>
           ,{" "}
-          <Link to="/solutions/corporate-volunteering" className="text-[#0f5f4d] underline-offset-4 hover:underline">
-            corporate volunteering
+          <Link to={localizePath("/solutions/corporate-volunteering", locale)} className="text-[#0f5f4d] underline-offset-4 hover:underline">
+            {home.exploreVolunteering}
           </Link>{" "}
-          and{" "}
-          <Link to="/solutions/social-impact-reporting" className="text-[#0f5f4d] underline-offset-4 hover:underline">
-            social impact measurement and reporting
+          {locale === "pt-PT" ? "e" : "and"}{" "}
+          <Link to={localizePath("/solutions/social-impact-reporting", locale)} className="text-[#0f5f4d] underline-offset-4 hover:underline">
+            {home.exploreReporting}
           </Link>
           .
         </p>

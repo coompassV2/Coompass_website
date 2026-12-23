@@ -1,44 +1,17 @@
-
-import React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PersonaType } from "@/utils/personaLabels";
 import { FeaturesGuideProps } from "./guides/types";
+import { getHelpCopy, helpPersonaKey } from "@/content/helpCopy";
+import { useLocale } from "@/hooks/useLocale";
 
-export function FeaturesGuide({ persona, searchQuery = "" }: FeaturesGuideProps) {
-  // Different features by persona
-  const features = {
-    company: [
-      { id: "dashboard", title: "Dashboard", description: "Overview of your company's impact and volunteer activities." },
-      { id: "employees", title: "Employee Management", description: "Track and manage your employees' volunteer hours and impact." },
-      { id: "partnerships", title: "Partnerships", description: "Manage partnerships with nonprofits and track impact." },
-      { id: "reporting", title: "Reporting", description: "Generate impact reports for stakeholders and ESG reporting." },
-    ],
-    nonprofit: [
-      { id: "dashboard", title: "Dashboard", description: "Overview of your organization's volunteer management and partnerships." },
-      { id: "volunteers", title: "Volunteer Management", description: "Track volunteers, hours, and skills." },
-      { id: "partners", title: "Corporate Partners", description: "Manage corporate partnerships and resources." },
-      { id: "projects", title: "Projects", description: "Create and manage volunteer projects and missions." },
-    ],
-    volunteer: [
-      { id: "dashboard", title: "Dashboard", description: "Overview of your volunteer activities and impact." },
-      { id: "missions", title: "Missions", description: "Browse and apply for volunteer opportunities." },
-      { id: "profile", title: "Profile", description: "Manage your skills, interests, and volunteer history." },
-      { id: "certificates", title: "Certificates", description: "View and download your volunteer certificates." },
-    ],
-    provider: [
-      { id: "dashboard", title: "Dashboard", description: "Overview of your service provision and client relationships." },
-      { id: "services", title: "Services Management", description: "List and manage your service offerings." },
-      { id: "clients", title: "Client Management", description: "Track client relationships and projects." },
-      { id: "projects", title: "Projects", description: "Manage ongoing and completed service projects." },
-    ],
-  };
-  
-  const currentFeatures = features[persona] || features.company;
+export function FeaturesGuide({ persona }: FeaturesGuideProps) {
+  const copy = getHelpCopy(useLocale());
+  const currentFeatures = copy.featuresByPersona[helpPersonaKey(persona as PersonaType)] ?? copy.featuresByPersona.company;
   
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">Features Guide</h1>
+      <h1 className="text-2xl font-bold mb-6">{copy.featuresTitle}</h1>
       
       <Tabs defaultValue={currentFeatures[0].id} className="space-y-4">
         <TabsList className="w-full md:w-auto flex flex-wrap">
@@ -58,26 +31,25 @@ export function FeaturesGuide({ persona, searchQuery = "" }: FeaturesGuideProps)
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <h3 className="font-medium">How to Access</h3>
+                  <h3 className="font-medium">{copy.howToAccess}</h3>
                   <p className="text-sm text-muted-foreground">
                     {feature.id === "dashboard" 
-                      ? "Navigate to the Dashboard section from the main sidebar menu." 
-                      : `Navigate to the ${feature.title} section from the main sidebar menu.`}
+                      ? copy.accessDashboard
+                      : copy.accessSection.replace("{title}", feature.title)}
                   </p>
                 </div>
                 
                 <div className="space-y-2">
-                  <h3 className="font-medium">Key Capabilities</h3>
+                  <h3 className="font-medium">{copy.keyCapabilities}</h3>
                   <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                    <li>View and analyze data</li>
-                    <li>Manage relationships and activities</li>
-                    <li>Generate reports and insights</li>
-                    <li>Track progress over time</li>
+                    {copy.capabilities.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
                   </ul>
                 </div>
                 
                 <div className="space-y-2">
-                  <h3 className="font-medium">Related Features</h3>
+                  <h3 className="font-medium">{copy.relatedFeatures}</h3>
                   <div className="flex flex-wrap gap-2">
                     {currentFeatures
                       .filter(relatedFeature => relatedFeature.id !== feature.id)

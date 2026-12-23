@@ -1,14 +1,18 @@
-
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Home } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTheme } from "@/hooks/useTheme";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
+import { localizePath } from "@/seo/localeRoutes";
 
 const NotFound = () => {
   const location = useLocation();
   const { theme } = useTheme();
+  const locale = useLocale();
+  const copy = getUiCopy(locale);
 
   useEffect(() => {
     console.error(
@@ -37,12 +41,12 @@ const NotFound = () => {
         <h1 className={`text-4xl font-bold ${
           theme === 'dark' ? 'text-white' : 'text-gray-900'
         }`}>
-          Oops! Seems like someone got lost...
+          {copy.notFoundTitle}
         </h1>
         <h2 className={`text-xl ${
           theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
         }`}>
-          Don't worry, we've got your back.
+          {copy.notFoundBody}
         </h2>
         <div className="mt-12">
           <Button
@@ -53,9 +57,9 @@ const NotFound = () => {
                 : 'bg-white/30 backdrop-blur-sm border border-black/10 text-gray-900 hover:bg-coompass-success hover:border-transparent hover:text-white'
             } transition-all duration-300`}
           >
-            <Link to="/">
+            <Link to={localizePath("/", locale)}>
               <Home className="mr-2 h-4 w-4" />
-              Back to homepage
+              {copy.backHome}
             </Link>
           </Button>
         </div>

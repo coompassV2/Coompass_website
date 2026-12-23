@@ -1,3 +1,5 @@
+import { SOLUTION_PAGES_PT } from "@/content/solutionPages.pt";
+
 export type SolutionFaq = {
   question: string;
   answer: string;
@@ -782,10 +784,11 @@ export const SOLUTION_PAGES: SolutionPageContent[] = [
   },
 ];
 
-export function getSolutionPage(slug: string): SolutionPageContent | undefined {
-  return SOLUTION_PAGES.find((page) => page.slug === slug);
+export function getSolutionPage(slug: string, locale: "en" | "pt-PT" = "en"): SolutionPageContent | undefined {
+  const pages = locale === "pt-PT" ? SOLUTION_PAGES_PT : SOLUTION_PAGES;
+  return pages.find((page) => page.slug === slug);
 }
 
 export function getSolutionPageByPath(path: string): SolutionPageContent | undefined {
-  return SOLUTION_PAGES.find((page) => page.path === path);
+  return [...SOLUTION_PAGES, ...SOLUTION_PAGES_PT].find((page) => page.path === path);
 }

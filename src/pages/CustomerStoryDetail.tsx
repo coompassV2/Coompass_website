@@ -1,6 +1,8 @@
 import { Header } from "@/components/home/Header";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { getCustomerStoryBySlug, getFeaturedKpis, getFutureTargets, isStoryPublic } from "@/content/customerStories";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
 import NotFound from "@/pages/NotFound";
 
 function ContentBlock({ label, paragraphs }: { label: string; paragraphs: string[] }) {
@@ -19,7 +21,9 @@ function ContentBlock({ label, paragraphs }: { label: string; paragraphs: string
 }
 
 export default function CustomerStoryDetail({ slug }: { slug: string }) {
-  const story = getCustomerStoryBySlug(slug);
+  const locale = useLocale();
+  const copy = getUiCopy(locale);
+  const story = getCustomerStoryBySlug(slug, locale);
 
   if (!story) {
     return <NotFound />;
@@ -38,7 +42,7 @@ export default function CustomerStoryDetail({ slug }: { slug: string }) {
             <img src={story.logoSrc} alt={story.logoAlt} className="h-12 w-auto max-h-12 max-w-[200px] object-contain brightness-0 invert" />
             {!isStoryPublic(story) ? (
               <p className="w-fit rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-white">
-                Draft for review
+                {copy.draftReview}
               </p>
             ) : null}
             <p className="text-sm font-light tracking-[0.12em] text-white/75">{story.industry}</p>
@@ -47,7 +51,7 @@ export default function CustomerStoryDetail({ slug }: { slug: string }) {
               {story.headline ?? story.displayName}
             </h1>
             <p className="max-w-3xl text-base font-light leading-relaxed text-white/85 md:text-lg">
-              {story.overview ?? "Founder-approved narrative pending."}
+              {story.overview ?? copy.pending}
             </p>
           </div>
         </section>
@@ -59,7 +63,7 @@ export default function CustomerStoryDetail({ slug }: { slug: string }) {
               className={`rounded-2xl border bg-white p-5 ${kpi.primary ? "border-[#0f5f4d]/30 ring-1 ring-[#0f5f4d]/15" : "border-black/10"}`}
             >
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-slate-500">{kpi.label}</p>
-              <p className={`mt-3 font-light text-[#111827] ${kpi.primary ? "text-4xl" : "text-2xl"}`}>{kpi.value ?? "Pending"}</p>
+              <p className={`mt-3 font-light text-[#111827] ${kpi.primary ? "text-4xl" : "text-2xl"}`}>{kpi.value ?? copy.pending}</p>
               <p className="mt-2 text-sm font-light leading-relaxed text-slate-500">{kpi.definition}</p>
             </div>
           ))}
@@ -67,13 +71,13 @@ export default function CustomerStoryDetail({ slug }: { slug: string }) {
 
         <section className="mx-auto grid w-full max-w-7xl gap-5 px-4 pb-12 sm:px-6 lg:px-12">
           {story.overviewParagraphs.length > 0 ? (
-            <ContentBlock label="Programme" paragraphs={story.overviewParagraphs} />
+            <ContentBlock label={copy.programme} paragraphs={story.overviewParagraphs} />
           ) : (
-            <ContentBlock label="Programme" paragraphs={["Founder-approved narrative pending."]} />
+            <ContentBlock label={copy.programme} paragraphs={[copy.pending]} />
           )}
-          {story.platformRole ? <ContentBlock label="How the platform supports the programme" paragraphs={[story.platformRole]} /> : null}
+          {story.platformRole ? <ContentBlock label={copy.platformSupport} paragraphs={[story.platformRole]} /> : null}
           <section className="rounded-2xl border border-black/10 bg-white p-6">
-            <h2 className="text-2xl font-light text-[#111827]">Platform capabilities used</h2>
+            <h2 className="text-2xl font-light text-[#111827]">{copy.capabilitiesUsed}</h2>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {story.capabilities.map((capability) => (
                 <li key={capability} className="text-base font-light text-slate-600">
@@ -82,10 +86,10 @@ export default function CustomerStoryDetail({ slug }: { slug: string }) {
               ))}
             </ul>
           </section>
-          {story.results ? <ContentBlock label="Results" paragraphs={[story.results]} /> : null}
+          {story.results ? <ContentBlock label={copy.results} paragraphs={[story.results]} /> : null}
           {futureTargets.length > 0 ? (
             <section className="rounded-2xl border border-black/10 bg-white p-6">
-              <h2 className="text-2xl font-light text-[#111827]">Future programme objective</h2>
+              <h2 className="text-2xl font-light text-[#111827]">{copy.futureObjective}</h2>
               {futureTargets.map((kpi) => (
                 <div key={kpi.id} className="mt-4">
                   <p className="text-xs font-medium uppercase tracking-[0.12em] text-slate-500">{kpi.label}</p>
@@ -114,8 +118,8 @@ export default function CustomerStoryDetail({ slug }: { slug: string }) {
         </section>
 
         <HomeCtaSection
-          title="See Coompass in action"
-          description="Book a demo focused on volunteering, engagement, partner collaboration and reporting."
+          title={copy.seeInAction}
+          description={copy.seeInActionBody}
         />
       </main>
     </div>

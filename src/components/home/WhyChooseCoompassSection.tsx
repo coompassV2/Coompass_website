@@ -1,6 +1,8 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Ear, Handshake, TrendingUp, type LucideIcon } from "lucide-react";
+import { getHomeCopy } from "@/content/homeCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 type WhyChooseCard = {
   title: string;
@@ -30,6 +32,12 @@ const CARDS: WhyChooseCard[] = [
 ];
 
 export function WhyChooseCoompassSection() {
+  const home = getHomeCopy(useLocale());
+  const cards = CARDS.map((card, index) => ({
+    ...card,
+    title: home.whyCards[index].title,
+    description: home.whyCards[index].description,
+  }));
   const sectionRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -51,15 +59,15 @@ export function WhyChooseCoompassSection() {
       <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-12 lg:py-24">
         <div className="mb-10 max-w-[700px] md:mb-12">
           <h2 className="text-3xl font-light leading-tight text-white sm:text-4xl md:text-5xl">
-            Why choose Coompass
+            {home.whyTitle}
           </h2>
           <p className="mt-4 text-base font-light leading-relaxed text-white/85 md:text-lg">
-            Companies lead most rollouts. Nonprofits, universities, municipalities and foundations use Coompass to coordinate programs, partners and reporting with the same operating structure.
+            {home.whyBody}
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-0">
-          {CARDS.map((card, index) => {
+          {cards.map((card, index) => {
             const Icon = card.icon;
             const desktopStyle =
               index === 0

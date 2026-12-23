@@ -1,3 +1,5 @@
+import { SOLUTION_VISUALS_PT } from "@/content/solutionVisuals.pt";
+
 export type SolutionImage = {
   src: string;
   alt: string;
@@ -196,6 +198,9 @@ export const SOLUTION_VISUALS: Record<string, SolutionVisual> = {
   },
 };
 
-export function getSolutionVisual(slug: string): SolutionVisual | undefined {
+export function getSolutionVisual(slug: string, locale: "en" | "pt-PT" = "en"): SolutionVisual | undefined {
+  if (locale === "pt-PT") {
+    return SOLUTION_VISUALS_PT[slug];
+  }
   return SOLUTION_VISUALS[slug];
 }

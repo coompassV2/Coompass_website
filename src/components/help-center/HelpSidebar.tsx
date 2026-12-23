@@ -1,4 +1,3 @@
-
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { 
@@ -13,6 +12,8 @@ import { PersonaType } from "@/utils/personaLabels";
 import { cn } from "@/lib/utils";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { getHelpCopy } from "@/content/helpCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 interface HelpSidebarProps {
   activeCategory: string;
@@ -27,26 +28,23 @@ export function HelpSidebar({
   activePersona,
   setActivePersona
 }: HelpSidebarProps) {
-  // Categories with their icons
+  const copy = getHelpCopy(useLocale());
   const categories = [
-    { id: "getting-started", name: "Getting Started", icon: <BookOpen className="h-4 w-4" /> },
-    { id: "guides", name: "User Guides", icon: <GraduationCap className="h-4 w-4" /> },
-    { id: "faqs", name: "FAQs", icon: <HelpCircle className="h-4 w-4" /> },
-    { id: "features", name: "Features", icon: <PackageOpen className="h-4 w-4" /> },
-    { id: "troubleshooting", name: "Troubleshooting", icon: <AlertCircle className="h-4 w-4" /> },
-    { id: "bookmarks", name: "My Bookmarks", icon: <Bookmark className="h-4 w-4" /> },
+    { id: "getting-started", name: copy.gettingStarted, icon: <BookOpen className="h-4 w-4" /> },
+    { id: "guides", name: copy.guides, icon: <GraduationCap className="h-4 w-4" /> },
+    { id: "faqs", name: copy.faqs, icon: <HelpCircle className="h-4 w-4" /> },
+    { id: "features", name: copy.features, icon: <PackageOpen className="h-4 w-4" /> },
+    { id: "troubleshooting", name: copy.troubleshooting, icon: <AlertCircle className="h-4 w-4" /> },
+    { id: "bookmarks", name: copy.bookmarks, icon: <Bookmark className="h-4 w-4" /> },
   ];
   
-  // Available personas - map nonprofit to organization since they're the same
   const personas = [
-    { id: "company", name: "Company" },
-    { id: "organization", name: "Nonprofit" },
-    { id: "volunteer", name: "Volunteer" },
+    { id: "company", name: copy.company },
+    { id: "organization", name: copy.nonprofit },
+    { id: "volunteer", name: copy.volunteer },
   ];
 
-  // Handle persona selection, mapping "nonprofit" to "organization"
   const handlePersonaChange = (value: string) => {
-    // Map "nonprofit" to "organization" internally
     const personaValue = value === "nonprofit" ? "organization" : value as PersonaType;
     setActivePersona(personaValue);
   };
@@ -54,9 +52,8 @@ export function HelpSidebar({
   return (
     <Card className="p-4">
       <div className="space-y-4">
-        {/* Persona Selector */}
         <div>
-          <h3 className="text-sm font-medium mb-3">View As</h3>
+          <h3 className="text-sm font-medium mb-3">{copy.viewAs}</h3>
           <RadioGroup 
             defaultValue={activePersona || "company"}
             onValueChange={handlePersonaChange}
@@ -82,9 +79,8 @@ export function HelpSidebar({
           </RadioGroup>
         </div>
         
-        {/* Category Navigation */}
         <div>
-          <h3 className="text-sm font-medium mb-3">Categories</h3>
+          <h3 className="text-sm font-medium mb-3">{copy.categories}</h3>
           <nav className="space-y-1">
             {categories.map((category) => (
               <Button

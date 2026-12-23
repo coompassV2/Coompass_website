@@ -6,128 +6,21 @@ import { Check } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/analytics/track";
-type CtaLabel = "Get Started" | "Subscribe" | "Request";
-type SegmentToggle = "Volunteers" | "Nonprofits" | "Companies";
-
-type PricingPlan = {
-  name: string;
-  price: string;
-  billing: string;
-  description: string;
-  cta: CtaLabel;
-  features: string[];
-};
-
-type PricingSegment = {
-  title: "Volunteers" | "Nonprofits" | "Companies";
-  plans: PricingPlan[];
-};
+import { getPricingCopy, type PricingSegmentId } from "@/content/institutionalCopy";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 const BOOKING_URL = "https://cal.com/coompass/30min";
-
-const pricingSegments: PricingSegment[] = [
-  {
-    title: "Volunteers",
-    plans: [
-      {
-        name: "Basic",
-        price: "0€",
-        billing: "Free",
-        description: "Access volunteer opportunities and get involved in social impact.",
-        cta: "Get Started",
-        features: [
-          "Browse volunteer opportunities",
-          "Apply to missions",
-        ],
-      },
-      {
-        name: "Coompass Member",
-        price: "5,99€",
-        billing: "/month",
-        description: "Unlock your full impact journey.",
-        cta: "Subscribe",
-        features: [
-          "Engagement tracking",
-          "Activity history",
-          "Impact certificate",
-          "Vote on causes",
-          "Donations",
-          "Access to international volunteering",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Nonprofits",
-    plans: [
-      {
-        name: "Basic",
-        price: "0€",
-        billing: "Free",
-        description: "Start sharing opportunities and engaging volunteers.",
-        cta: "Get Started",
-        features: [
-          "Post volunteer opportunities",
-          "Engage with volunteers",
-        ],
-      },
-      {
-        name: "Pro Plan",
-        price: "29,99€",
-        billing: "/month",
-        description: "Manage and showcase your organization's impact.",
-        cta: "Subscribe",
-        features: [
-          "Impact tracking",
-          "Volunteer management",
-          "AI-powered impact tools",
-          "Impact reports",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Companies",
-    plans: [
-      {
-        name: "Basic",
-        price: "Starting at 250€",
-        billing: "/month",
-        description: "Engage employees and track your company's social impact.",
-        cta: "Request",
-        features: [
-          "Employee engagement stats",
-          "Company impact reports",
-          "Activity log",
-          "Nonprofit partnerships",
-          "Access to nonprofit community",
-        ],
-      },
-      {
-        name: "Custom Solution",
-        price: "Custom",
-        billing: "",
-        description: "Fully tailored solution for large organizations.",
-        cta: "Request",
-        features: [
-          "Everything in Basic",
-          "Custom integrations",
-          "Advanced reporting",
-          "Dedicated onboarding & support",
-        ],
-      },
-    ],
-  },
-];
 
 const segmentLabelClasses =
   "rounded-full px-5 py-2 text-sm font-light tracking-[0.01em] transition-colors";
 
 export default function Pricing() {
-  const [selectedSegment, setSelectedSegment] = useState<SegmentToggle>("Companies");
-
-  const selectedPlans =
-    pricingSegments.find((segment) => segment.title === selectedSegment)?.plans ?? [];
+  const locale = useLocale();
+  const pricing = getPricingCopy(locale);
+  const copy = getUiCopy(locale);
+  const [selectedSegment, setSelectedSegment] = useState<PricingSegmentId>("companies");
+  const selectedPlans = pricing.segments[selectedSegment].plans;
 
   return (
     <div className="min-h-screen bg-white">
@@ -138,66 +31,43 @@ export default function Pricing() {
           <div className="mx-auto w-full max-w-7xl px-6 sm:px-4 sm:px-6 lg:px-12">
             <section className="mx-auto max-w-4xl text-center">
               <h1 className="text-4xl font-light leading-[1.02] tracking-[-0.02em] text-white md:text-5xl lg:text-6xl">
-                Plans for companies and partner organizations
+                {pricing.title}
               </h1>
               <p className="mx-auto mt-5 max-w-3xl text-base font-light leading-relaxed text-slate-300 md:text-lg">
-                Company rollouts start with a conversation. Nonprofit and individual plans remain available.
+                {pricing.body}
               </p>
             </section>
 
             <div className="mt-8 flex justify-center">
               <div className="inline-flex rounded-full border border-slate-700 bg-slate-900/80 p-1">
-                <button
-                  type="button"
-                  className={cn(
-                    segmentLabelClasses,
-                    selectedSegment === "Companies"
-                      ? "bg-white text-slate-900"
-                      : "text-slate-300 hover:text-white"
-                  )}
-                  onClick={() => {
-                    setSelectedSegment("Companies");
-                    trackEvent("pricing_segment_select", { pricing_segment: "companies" });
-                  }}
-                >
-                  Companies
-                </button>
-                <button
-                  type="button"
-                  className={cn(
-                    segmentLabelClasses,
-                    selectedSegment === "Nonprofits"
-                      ? "bg-white text-slate-900"
-                      : "text-slate-300 hover:text-white"
-                  )}
-                  onClick={() => {
-                    setSelectedSegment("Nonprofits");
-                    trackEvent("pricing_segment_select", { pricing_segment: "nonprofits" });
-                  }}
-                >
-                  Nonprofits
-                </button>
-                <button
-                  type="button"
-                  className={cn(
-                    segmentLabelClasses,
-                    selectedSegment === "Volunteers"
-                      ? "bg-white text-slate-900"
-                      : "text-slate-300 hover:text-white"
-                  )}
-                  onClick={() => {
-                    setSelectedSegment("Volunteers");
-                    trackEvent("pricing_segment_select", { pricing_segment: "volunteers" });
-                  }}
-                >
-                  Individuals
-                </button>
+                {([
+                  ["companies", pricing.companies],
+                  ["nonprofits", pricing.nonprofits],
+                  ["volunteers", pricing.individuals],
+                ] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={cn(
+                      segmentLabelClasses,
+                      selectedSegment === id
+                        ? "bg-white text-slate-900"
+                        : "text-slate-300 hover:text-white"
+                    )}
+                    onClick={() => {
+                      setSelectedSegment(id);
+                      trackEvent("pricing_segment_select", { pricing_segment: id });
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
             </div>
-            {selectedSegment !== "Companies" ? (
+            {selectedSegment !== "companies" ? (
               <div className="mt-3 flex justify-center">
                 <span className="inline-flex rounded-full border border-slate-600 bg-slate-900/70 px-4 py-1 text-xs font-light tracking-[0.01em] text-slate-200">
-                  14-day money-back guarantee.
+                  {pricing.moneyBack}
                 </span>
               </div>
             ) : null}
@@ -214,7 +84,12 @@ export default function Pricing() {
               >
                 {selectedPlans.map((plan, index) => {
                   const isFreePlan = plan.cta === "Get Started";
-                  const isCompanySegment = selectedSegment === "Companies";
+                  const isCompanySegment = selectedSegment === "companies";
+                  const isHighlighted =
+                    plan.name === "Coompass Member" ||
+                    plan.name === "Pro Plan" ||
+                    plan.name === "Membro Coompass" ||
+                    plan.name === "Plano Pro";
                   return (
                     <motion.div
                       key={`${selectedSegment}-${plan.name}`}
@@ -231,7 +106,7 @@ export default function Pricing() {
                             : "border-cyan-400/40 bg-slate-900 text-white shadow-[0_0_0_1px_rgba(34,211,238,0.25),0_16px_40px_-24px_rgba(34,211,238,0.65)]",
                           isCompanySegment &&
                             "border-cyan-300/70 shadow-[0_0_0_1px_rgba(125,211,252,0.5),0_0_30px_-10px_rgba(56,189,248,0.8),0_18px_45px_-24px_rgba(34,211,238,0.75)]",
-                          (plan.name === "Coompass Member" || plan.name === "Pro Plan") &&
+                          isHighlighted &&
                             "border-cyan-300/70 shadow-[0_0_0_1px_rgba(125,211,252,0.5),0_0_30px_-10px_rgba(56,189,248,0.8),0_18px_45px_-24px_rgba(34,211,238,0.75)]"
                         )}
                       >
@@ -278,7 +153,7 @@ export default function Pricing() {
                           )}
                         >
                           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                            {isCompanySegment ? "Book a demo" : plan.cta}
+                            {isCompanySegment ? copy.bookDemo : plan.cta === "Get Started" ? (locale === "pt-PT" ? "Começar" : "Get Started") : plan.cta === "Subscribe" ? (locale === "pt-PT" ? "Subscrever" : "Subscribe") : copy.bookDemo}
                           </a>
                         </Button>
                       </Card>

@@ -24,62 +24,19 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Reveal, RevealItem, RevealStagger } from "@/components/motion";
-type OrgItem = {
-  title: string;
-  description: string;
-  icon: ComponentType<{ className?: string }>;
-  image: string;
-  imageAlt: string;
-  href: string;
-};
+import { getServicesCopy } from "@/content/institutionalCopy";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
+import { localizePath } from "@/seo/localeRoutes";
 
 const talkToUsUrl = "https://cal.com/coompass/30min";
 
-const organizationItems: OrgItem[] = [
-  {
-    title: "Companies",
-    description:
-      "Manage volunteering, nonprofit partnerships, employee engagement, social impact data and sustainability reporting from one place.",
-    icon: Building2,
-    image: "/covers/services-org-companies.png",
-    imageAlt: "Corporate social impact coordination session",
-    href: "/personas/companies",
-  },
-  {
-    title: "Nonprofits and Social Organizations",
-    description:
-      "Coordinate volunteers, donations, beneficiaries, missions and community programs with less manual work and more visibility.",
-    icon: Users,
-    image: "/covers/services-org-nonprofits.png",
-    imageAlt: "Nonprofit community volunteering operations",
-    href: "/personas/nonprofits",
-  },
-  {
-    title: "Municipalities and Institutions",
-    description:
-      "Map community needs, activate partnerships and monitor local initiatives across territories.",
-    icon: Landmark,
-    image: "/covers/services-org-municipalities.png",
-    imageAlt: "Institution-led local community program support",
-    href: "/personas/municipalities",
-  },
-  {
-    title: "Investors and Stakeholders",
-    description:
-      "Access a clearer view of social sustainability performance, ESG-related social indicators and impact evolution.",
-    icon: Factory,
-    image: "/covers/services-org-stakeholders.png",
-    imageAlt: "Impact monitoring and sustainability outcomes",
-    href: "/personas/investors-stakeholders",
-  },
-];
-
-const valuePills = [
-  "More structure",
-  "Less friction",
-  "Better data",
-  "Stronger reporting",
-  "Clearer stakeholder visibility",
+const orgIcons: ComponentType<{ className?: string }>[] = [Building2, Users, Landmark, Factory];
+const orgImages = [
+  "/covers/services-org-companies.png",
+  "/covers/services-org-nonprofits.png",
+  "/covers/services-org-municipalities.png",
+  "/covers/services-org-stakeholders.png",
 ];
 
 const heroCarouselImages = [
@@ -90,21 +47,13 @@ const heroCarouselImages = [
   "/covers/services-carousel-5.png",
 ];
 
-const recentImpactActivity = [
-  "New volunteering mission created",
-  "Donation recorded",
-  "Nonprofit partnership updated",
-  "Impact report generated",
-];
-
-const impactNotifications = [
-  "New nonprofit application received",
-  "Volunteer hours submitted",
-  "Partnership milestone reached",
-  "ESG report data updated",
-];
+const toolIcons = [Workflow, Users2, FileText, Handshake, BarChart3, Link2, UserCheck, Building2, Factory, Leaf];
 
 export default function Services() {
+  const locale = useLocale();
+  const services = getServicesCopy(locale);
+  const copy = getUiCopy(locale);
+
   return (
     <div className="min-h-screen bg-white">
       <Header />
@@ -115,16 +64,16 @@ export default function Services() {
           <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
             <RevealStagger className="mx-auto max-w-3xl text-center" immediate>
               <RevealItem>
-                <p className="mb-4 text-sm font-light tracking-[0.12em] text-white/80">Services</p>
+                <p className="mb-4 text-sm font-light tracking-[0.12em] text-white/80">{services.eyebrow}</p>
               </RevealItem>
               <RevealItem>
                 <h1 className="text-3xl font-light leading-[1.02] tracking-[-0.02em] text-white sm:text-4xl md:text-5xl lg:text-6xl">
-                  Manage social impact with structure and visibility
+                  {services.title}
                 </h1>
               </RevealItem>
               <RevealItem>
                 <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-slate-100 md:text-lg">
-                  Coompass helps companies run volunteering, employee engagement, partner collaboration and impact reporting. Nonprofits, universities, municipalities and foundations can use the same platform to coordinate programs.
+                  {services.body}
                 </p>
               </RevealItem>
             </RevealStagger>
@@ -145,7 +94,7 @@ export default function Services() {
                     >
                       <img
                         src={imageSrc}
-                        alt="Coompass impact operations preview"
+                        alt={services.carouselAlt}
                         className="h-full w-full object-cover"
                         loading={index < heroCarouselImages.length ? "eager" : "lazy"}
                       />
@@ -161,19 +110,18 @@ export default function Services() {
         <Reveal as="section" className="bg-white py-20 lg:py-24">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
             <Reveal>
-            <h2 className="text-center text-3xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-4xl">Built for the full impact chain</h2>
+            <h2 className="text-center text-3xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-4xl">{services.builtFor}</h2>
             </Reveal>
             <RevealStagger className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {organizationItems.map((item) => {
-                const Icon = item.icon;
+              {services.orgs.map((item, index) => {
+                const Icon = orgIcons[index];
                 return (
                   <RevealItem key={item.title}>
                   <Card
-                    key={item.title}
                     className="flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_22px_45px_-32px_rgba(15,23,42,0.38)]"
                   >
                     <div className="h-36 w-full overflow-hidden border-b border-black/10">
-                      <img src={item.image} alt={item.imageAlt} className="h-full w-full object-cover" loading="lazy" />
+                      <img src={orgImages[index]} alt={item.imageAlt} className="h-full w-full object-cover" loading="lazy" />
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eaf8ef]">
@@ -182,10 +130,10 @@ export default function Services() {
                       <h3 className="mt-4 text-xl font-medium text-[#174c43]">{item.title}</h3>
                       <p className="mt-2 flex-1 text-sm font-light leading-relaxed text-[#174c43]/85">{item.description}</p>
                       <Link
-                        to={item.href}
+                        to={localizePath(item.href, locale)}
                         className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#0f5f4d] transition-colors hover:text-[#174c43]"
                       >
-                        Read more
+                        {services.readMore}
                         <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
                       </Link>
                     </div>
@@ -201,10 +149,10 @@ export default function Services() {
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
             <div className="mx-auto max-w-4xl text-center">
               <h2 className="text-4xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-5xl">
-                Your impact, managed with clarity
+                {services.clarityTitle}
               </h2>
               <p className="mx-auto mt-4 max-w-3xl text-sm font-light leading-relaxed text-gray-600 md:text-base">
-                Built to help organizations centralize initiatives, mobilize people, automate workflows, and report social impact with confidence.
+                {services.clarityBody}
               </p>
             </div>
 
@@ -216,9 +164,9 @@ export default function Services() {
                 />
                 <div className="grid gap-5 lg:grid-cols-[1.35fr_2fr]">
                   <div className="relative z-10">
-                    <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">Clear impact movements</h3>
+                    <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">{services.movementsTitle}</h3>
                     <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-gray-600">
-                      Every initiative is easy to track, categorized clearly, and updated in real time.
+                      {services.movementsBody}
                     </p>
                   </div>
                   <div className="relative z-10 overflow-hidden rounded-xl border border-black/10 bg-[#f8fafc] p-4">
@@ -227,11 +175,11 @@ export default function Services() {
                       className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,rgba(148,163,184,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.16)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,rgba(0,0,0,0.95)_45%,rgba(0,0,0,0)_100%)]"
                     />
                     <div className="flex items-center justify-between">
-                      <h4 className="text-[28px] font-medium tracking-[-0.02em] text-[#1f2937]">Recent Impact Activity</h4>
+                      <h4 className="text-[28px] font-medium tracking-[-0.02em] text-[#1f2937]">{services.recentActivity}</h4>
                       <Activity className="h-5 w-5 text-gray-500" />
                     </div>
                     <ul className="mt-4 space-y-3">
-                      {recentImpactActivity.map((item) => (
+                      {services.recentItems.map((item) => (
                         <li key={item} className="relative z-10 flex items-center justify-between rounded-lg border border-black/10 bg-white px-3 py-2">
                           <span className="text-sm text-gray-700">{item}</span>
                           <CheckCircle2 className="h-4 w-4 text-emerald-500" />
@@ -248,15 +196,15 @@ export default function Services() {
                     <div className="overflow-hidden rounded-xl border border-black/10">
                       <img
                         src="/covers/services-support-collab.png"
-                        alt="People collaborating and supporting each other"
+                        alt={services.supportAlt}
                         className="h-40 w-full object-cover sm:h-full"
                         loading="lazy"
                       />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">Support always within reach</h3>
+                      <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">{services.supportTitle}</h3>
                       <p className="mt-4 text-sm font-light leading-relaxed text-gray-600">
-                        Our team supports each partner throughout the entire process, from setup and implementation to ongoing improvement. We adapt the platform, workflows, and support model to your specific needs, ensuring close guidance, personalized assistance, and continuous follow-up as your impact programs evolve.
+                        {services.supportBody}
                       </p>
                     </div>
                   </div>
@@ -273,17 +221,17 @@ export default function Services() {
                     />
                   </div>
                   <div className="relative z-10 max-w-sm">
-                    <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl">Automated workflows</h3>
+                    <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl">{services.workflowsTitle}</h3>
                     <p className="mt-4 text-sm font-light leading-relaxed text-blue-100">
-                      Reduce manual steps across registrations, approvals, communications, tracking, and reporting.
+                      {services.workflowsBody}
                     </p>
                   </div>
                   <div className="relative z-10 mt-5 rounded-xl border border-white/20 bg-white/15 p-3 backdrop-blur-sm">
                     {[
-                      { label: "Mission approved", icon: CheckCircle2 },
-                      { label: "Volunteer matched", icon: UserCheck },
-                      { label: "Report ready", icon: BarChart3 },
-                      { label: "Updated document", icon: FileText },
+                      { label: services.workflowItems[0], icon: CheckCircle2 },
+                      { label: services.workflowItems[1], icon: UserCheck },
+                      { label: services.workflowItems[2], icon: BarChart3 },
+                      { label: services.workflowItems[3], icon: FileText },
                     ].map(({ label, icon: Icon }) => (
                       <div key={label} className="flex items-center justify-between py-2 text-sm">
                         <span>{label}</span>
@@ -302,9 +250,9 @@ export default function Services() {
                 />
                 <div className="grid gap-5 lg:grid-cols-[1.35fr_2fr]">
                   <div className="relative z-10">
-                    <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">Stay informed without chasing updates</h3>
+                    <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">{services.informedTitle}</h3>
                     <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-gray-600">
-                      Get real-time visibility into important impact activity, from volunteer engagement to reporting milestones.
+                      {services.informedBody}
                     </p>
                   </div>
                   <div className="relative z-10 overflow-hidden rounded-xl border border-black/10 bg-[#f8fafc] p-4">
@@ -313,11 +261,11 @@ export default function Services() {
                       className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,rgba(148,163,184,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.16)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,rgba(0,0,0,0.95)_45%,rgba(0,0,0,0)_100%)]"
                     />
                     <div className="flex items-center justify-between">
-                      <h4 className="text-[28px] font-medium tracking-[-0.02em] text-[#1f2937]">Notifications</h4>
+                      <h4 className="text-[28px] font-medium tracking-[-0.02em] text-[#1f2937]">{services.notifications}</h4>
                       <Bell className="h-5 w-5 text-gray-500" />
                     </div>
                     <ul className="mt-4 space-y-3">
-                      {impactNotifications.map((item) => (
+                      {services.notificationItems.map((item) => (
                         <li key={item} className="relative z-10 flex items-center justify-between rounded-lg border border-black/10 bg-white px-3 py-2">
                           <span className="text-sm text-gray-700">{item}</span>
                           <span className="h-1.5 w-1.5 rounded-full bg-[#3b82f6]" />
@@ -330,25 +278,25 @@ export default function Services() {
 
               <div className="grid gap-5 lg:grid-cols-2">
                 <Card className="relative overflow-hidden rounded-2xl border border-transparent bg-[linear-gradient(130deg,#5f7cf8_0%,#3b82f6_45%,#0f5f4d_100%)] p-5 text-white shadow-[0_24px_48px_-28px_rgba(37,99,235,0.7)]">
-                  <h3 className="relative z-10 max-w-sm text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl">Reporting built into every action</h3>
+                  <h3 className="relative z-10 max-w-sm text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl">{services.reportingTitle}</h3>
                   <p className="relative z-10 mt-4 max-w-md text-sm font-light leading-relaxed text-blue-100">
-                    Every mission, donation, partnership, and volunteering hour becomes structured data ready for dashboards, ESG reporting, and leadership updates.
+                    {services.reportingBody}
                   </p>
                   <div className="relative z-10 mt-5 grid gap-2 rounded-xl border border-white/20 bg-white/15 p-3 backdrop-blur-sm">
                     <div className="flex items-center justify-between text-sm">
-                      <span>ESG social indicators</span>
+                      <span>{services.reportingItems[0]}</span>
                       <BarChart3 className="h-4 w-4" />
                     </div>
                     <div className="flex items-center justify-between text-sm">
-                      <span>Partnership outcomes</span>
+                      <span>{services.reportingItems[1]}</span>
                       <Handshake className="h-4 w-4" />
                     </div>
                     <div className="flex items-center justify-between text-sm">
-                      <span>Volunteer engagement</span>
+                      <span>{services.reportingItems[2]}</span>
                       <Users2 className="h-4 w-4" />
                     </div>
                     <div className="flex items-center justify-between text-sm">
-                      <span>Monthly missions</span>
+                      <span>{services.reportingItems[3]}</span>
                       <Workflow className="h-4 w-4" />
                     </div>
                   </div>
@@ -370,28 +318,20 @@ export default function Services() {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 opacity-50 [background-image:linear-gradient(to_right,rgba(148,163,184,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.14)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,rgba(0,0,0,0.95)_42%,rgba(0,0,0,0)_100%)]"
                   />
-                  <h3 className="relative z-10 max-w-sm text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">Works with the tools and teams you already use</h3>
+                  <h3 className="relative z-10 max-w-sm text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">{services.toolsTitle}</h3>
                   <p className="relative z-10 mt-4 max-w-md text-sm font-light leading-relaxed text-gray-600">
-                    Keep impact operations aligned with the teams, partners and reporting needs already involved in your programs.
+                    {services.toolsBody}
                   </p>
                   <div className="relative z-10 mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-                    {[
-                      { icon: Workflow, label: "Flows" },
-                      { icon: Users2, label: "Teams" },
-                      { icon: FileText, label: "Reports" },
-                      { icon: Handshake, label: "Partners" },
-                      { icon: BarChart3, label: "Data" },
-                      { icon: Link2, label: "Links" },
-                      { icon: UserCheck, label: "Approvals" },
-                      { icon: Building2, label: "Orgs" },
-                      { icon: Factory, label: "ESG" },
-                      { icon: Leaf, label: "Impact" },
-                    ].map(({ icon: Icon, label }) => (
+                    {services.toolLabels.map((label, index) => {
+                      const Icon = toolIcons[index];
+                      return (
                       <div key={label} className="rounded-lg border border-gray-200 bg-gray-50 p-2 text-center">
                         <Icon className="mx-auto h-4 w-4 text-[#0f5f4d]" />
                         <p className="mt-1 text-[11px] font-medium text-gray-600">{label}</p>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </Card>
               </div>
@@ -401,36 +341,18 @@ export default function Services() {
 
         <Reveal as="section" className="bg-white py-16">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
-            <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-4xl">Commercial solutions</h2>
+            <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-4xl">{services.commercialTitle}</h2>
             <p className="mt-4 max-w-3xl text-sm font-light leading-relaxed text-gray-600 md:text-base">
-              These pages explain distinct buyer needs. Audience pages remain available for companies, nonprofits and institutions.
+              {services.commercialBody}
             </p>
             <ul className="mt-6 grid gap-3 md:grid-cols-2">
-              <li>
-                <Link to="/solutions/corporate-volunteering" className="text-[#0f5f4d] underline-offset-4 hover:underline">
-                  Corporate volunteering software
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions/social-impact-management" className="text-[#0f5f4d] underline-offset-4 hover:underline">
-                  Social impact management software
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions/social-impact-reporting" className="text-[#0f5f4d] underline-offset-4 hover:underline">
-                  Social impact measurement and reporting
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions/nonprofit-partnerships" className="text-[#0f5f4d] underline-offset-4 hover:underline">
-                  Nonprofit partnership software
-                </Link>
-              </li>
-              <li>
-                <Link to="/solutions/volunteer-management" className="text-[#0f5f4d] underline-offset-4 hover:underline">
-                  Volunteer management software
-                </Link>
-              </li>
+              {services.commercialLinks.map((link) => (
+                <li key={link.href}>
+                  <Link to={localizePath(link.href, locale)} className="text-[#0f5f4d] underline-offset-4 hover:underline">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </Reveal>
@@ -438,19 +360,16 @@ export default function Services() {
         <Reveal as="section" className="bg-[linear-gradient(180deg,#f5fbf7_0%,#ffffff_100%)] py-20 lg:py-24">
           <div className="mx-auto grid w-full max-w-7xl gap-10 px-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:px-12">
             <div>
-              <h2 className="text-4xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-5xl">Why it matters</h2>
+              <h2 className="text-4xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-5xl">{services.whyTitle}</h2>
               <div className="mt-6 space-y-6 text-base font-light leading-relaxed text-gray-700 md:text-lg">
-                <p>
-                  Social impact can no longer be managed as a side process. Organizations are increasingly expected to show what they do, how they do it, who benefits, and what outcomes they create.
-                </p>
-                <p>
-                  Coompass helps bring structure, accountability and intelligence to that responsibility, so impact becomes easier to manage, easier to measure and easier to communicate.
-                </p>
+                {services.whyParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             </div>
             <Card className="rounded-2xl border border-[#0f5f4d]/20 bg-white p-6 shadow-[0_22px_44px_-28px_rgba(15,95,77,0.4)]">
               <div className="grid grid-cols-1 gap-3">
-                {valuePills.map((pill, index) => (
+                {services.pills.map((pill, index) => (
                   <div
                     key={pill}
                     className={cn(
@@ -471,15 +390,15 @@ export default function Services() {
         <Reveal as="section" className="bg-[#0b1a3a] py-20 lg:py-24">
           <div className="mx-auto w-full max-w-5xl px-8 text-center lg:px-12">
             <h2 className="text-4xl font-light leading-tight tracking-[-0.02em] text-white md:text-5xl">
-              Ready to manage social impact with more structure and less friction?
+              {services.ctaTitle}
             </h2>
             <p className="mx-auto mt-6 max-w-3xl text-base font-light leading-relaxed text-slate-200 md:text-lg">
-              Whether you are a company, nonprofit, municipality, foundation or stakeholder looking for better visibility into social sustainability, Coompass helps you manage, measure and scale your impact.
+              {services.ctaBody}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg" className="rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600">
                 <a href={talkToUsUrl} target="_blank" rel="noopener noreferrer">
-                  Book a demo
+                  {copy.bookDemo}
                 </a>
               </Button>
             </div>
@@ -489,4 +408,3 @@ export default function Services() {
     </div>
   );
 }
-

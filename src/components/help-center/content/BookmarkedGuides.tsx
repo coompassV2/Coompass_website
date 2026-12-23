@@ -5,8 +5,11 @@ import { Button } from "@/components/ui/button";
 import { getBookmarkedGuides, getGuideTitleFromId, removeBookmark } from "../guide-details/guideUtils";
 import { BookmarkX, BookOpen } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { getHelpCopy } from "@/content/helpCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 export function BookmarkedGuides() {
+  const copy = getHelpCopy(useLocale());
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const { toast } = useToast();
 
@@ -24,8 +27,8 @@ export function BookmarkedGuides() {
       setBookmarks(prev => prev.filter(id => id !== guideId));
       
       toast({
-        title: "Bookmark removed",
-        description: "The guide has been removed from your bookmarks.",
+        title: copy.bookmarkRemoved,
+        description: copy.bookmarkRemovedBody,
       });
     }
   };
@@ -34,9 +37,9 @@ export function BookmarkedGuides() {
     return (
       <div className="flex flex-col items-center justify-center p-8 text-center">
         <BookOpen className="h-12 w-12 text-gray-400 mb-4" />
-        <h2 className="text-xl font-medium mb-2">No bookmarked guides yet</h2>
+        <h2 className="text-xl font-medium mb-2">{copy.noBookmarks}</h2>
         <p className="text-gray-500 mb-4">
-          Need help with Coompass? Contact our team at{" "}
+          {copy.contactHelp}{" "}
           <a href="mailto:hello@coompass.org" className="text-coompass-success hover:underline">
             hello@coompass.org
           </a>
@@ -48,7 +51,7 @@ export function BookmarkedGuides() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">My Bookmarked Guides</h1>
+      <h1 className="text-2xl font-bold mb-6">{copy.bookmarkedTitle}</h1>
       
       <div className="space-y-4">
         {bookmarks.map((guideId) => (
@@ -65,7 +68,7 @@ export function BookmarkedGuides() {
                 className="text-gray-500 hover:text-red-600"
               >
                 <BookmarkX className="h-4 w-4" />
-                <span className="sr-only">Remove bookmark</span>
+                <span className="sr-only">{copy.removeBookmark}</span>
               </Button>
             </CardContent>
           </Card>

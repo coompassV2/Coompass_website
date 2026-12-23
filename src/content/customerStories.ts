@@ -1,4 +1,6 @@
 import { canReviewUnpublishedContent } from "@/content/publication";
+import type { SiteLocale } from "@/i18n/locale";
+import { localizeCustomerStory } from "@/content/customerStories.pt";
 
 export type PublicationStatus = "draft" | "approved";
 export type RelationshipType = "customer" | "project-partner" | "institutional";
@@ -323,24 +325,21 @@ export function isStoryPublic(story: CustomerStory): boolean {
   return story.publicationStatus === "approved" && story.publicationAuthorized;
 }
 
-export function getVisibleCustomerStories(): CustomerStory[] {
-  if (canReviewUnpublishedContent()) {
-    return customerStories;
-  }
-
-  return customerStories.filter(isStoryPublic);
+export function getVisibleCustomerStories(locale: SiteLocale = "en"): CustomerStory[] {
+  const stories = canReviewUnpublishedContent() ? customerStories : customerStories.filter(isStoryPublic);
+  return stories.map((story) => localizeCustomerStory(story, locale));
 }
 
-export function getCustomerStoryBySlug(slug: string): CustomerStory | undefined {
-  return getVisibleCustomerStories().find((story) => story.slug === slug);
+export function getCustomerStoryBySlug(slug: string, locale: SiteLocale = "en"): CustomerStory | undefined {
+  return getVisibleCustomerStories(locale).find((story) => story.slug === slug);
 }
 
-export function getPublishedCustomerStories(): CustomerStory[] {
-  return customerStories.filter(isStoryPublic);
+export function getPublishedCustomerStories(locale: SiteLocale = "en"): CustomerStory[] {
+  return customerStories.filter(isStoryPublic).map((story) => localizeCustomerStory(story, locale));
 }
 
-export function getFeaturedHomepageStories(): CustomerStory[] {
-  return getVisibleCustomerStories().filter((story) => story.featuredOnHomepage);
+export function getFeaturedHomepageStories(locale: SiteLocale = "en"): CustomerStory[] {
+  return getVisibleCustomerStories(locale).filter((story) => story.featuredOnHomepage);
 }
 
 export function getFeaturedKpis(story: CustomerStory): CustomerStoryKpi[] {

@@ -45,8 +45,8 @@ export const guides: PersonaGuides = {
         path: "#impact-metrics"
       },
       {
-        title: "Generating ESG reports",
-        description: "How to create comprehensive ESG reports using your Coompass data.",
+        title: "Generating social impact reports",
+        description: "How to create structured social impact reports using your Coompass activity data.",
         path: "#esg-reports"
       },
       {

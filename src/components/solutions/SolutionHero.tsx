@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import type { SolutionPageContent } from "@/content/solutionPages";
 import type { SolutionVisual } from "@/content/solutionVisuals";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 const BOOKING_URL = "https://cal.com/coompass/30min";
 
@@ -11,6 +13,7 @@ export function SolutionHero({
   page: SolutionPageContent;
   visual: SolutionVisual;
 }) {
+  const copy = getUiCopy(useLocale());
   return (
     <section className="bg-[#0b1a3a] pt-28 text-white dark:bg-slate-950">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:px-12 lg:pb-20">
@@ -31,7 +34,7 @@ export function SolutionHero({
               data-cta-id={`solution_hero:book_demo:${page.slug}`}
               className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-[#0b1a3a] transition hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Book a demo
+              {copy.bookDemo}
             </a>
             {visual.secondaryCta.href.startsWith("/") ? (
               <Link

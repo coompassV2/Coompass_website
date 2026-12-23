@@ -48,8 +48,37 @@ Its website also presents solutions for nonprofits, universities and schools, mu
 - [Privacy Policy](https://coompass.org/privacy-policy): Information about privacy and data handling.
 - [Terms and Conditions](https://coompass.org/terms-conditions): Website and service terms.
 
+## Portuguese commercial pages
+
+These pages present the same Coompass platform in European Portuguese for the Portuguese market. Coompass is not ESG compliance software.
+
+- [Página inicial](https://coompass.org/pt): Visão geral da plataforma de gestão de impacto social.
+- [Serviços](https://coompass.org/pt/servicos): Capacidades da plataforma.
+- [Preços](https://coompass.org/pt/precos): Planos públicos e informação comercial.
+- [Sobre nós](https://coompass.org/pt/sobre-nos): Missão e abordagem da Coompass.
+- [Voluntariado empresarial](https://coompass.org/pt/solucoes/voluntariado-empresarial): Software de voluntariado empresarial para programas de colaboradores.
+- [Gestão de impacto social](https://coompass.org/pt/solucoes/gestao-de-impacto-social): Software de gestão de impacto social para programas, pessoas e parceiros.
+- [Medição e reporting de impacto social](https://coompass.org/pt/solucoes/medicao-e-reporting-de-impacto-social): Medição e reporting de atividade de impacto social. A Coompass não é software de conformidade ESG.
+- [Parcerias sociais](https://coompass.org/pt/solucoes/parcerias-sociais): Software de parcerias para empresas e redes que colaboram com organizações sociais.
+- [Gestão de voluntariado](https://coompass.org/pt/solucoes/gestao-de-voluntariado): Software de gestão de voluntariado para missões, participação e horas.
+- [Para empresas](https://coompass.org/pt/para-empresas): Responsabilidade social, voluntariado empresarial e envolvimento dos colaboradores.
+- [Para organizações sociais](https://coompass.org/pt/para-organizacoes-sociais): Iniciativas de impacto social e coordenação organizacional.
+- [Para universidades e escolas](https://coompass.org/pt/para-universidades-e-escolas): Envolvimento institucional e iniciativas de impacto social.
+- [Para municípios](https://coompass.org/pt/para-municipios): Envolvimento comunitário e impacto social local.
+- [Para investidores e parceiros](https://coompass.org/pt/para-investidores-e-parceiros): Visibilidade de impacto social e envolvimento de stakeholders.
+- [Casos de sucesso](https://coompass.org/pt/casos-de-sucesso): Casos de clientes e projetos publicados.
+- [Grupo BRISA / Impact+](https://coompass.org/pt/casos-de-sucesso/brisa): Como o Grupo BRISA usa a Coompass para ligar colaboradores, organizações sociais parceiras e causas sociais.
+- [Cruz Vermelha Portuguesa / Sonae Sierra - Geração Futuro](https://coompass.org/pt/casos-de-sucesso/cruz-vermelha-sonae-sierra): Como a plataforma digital apoia o programa Geração Futuro.
+- [GRACE / Plataforma +Impacto](https://coompass.org/pt/casos-de-sucesso/grace): Como as empresas membro da GRACE acedem à Plataforma +Impacto para explorar colaboração com parceiros sociais.
+- [Centro de ajuda](https://coompass.org/pt/centro-de-ajuda): Informação de apoio e contactos.
+- [Política de privacidade](https://coompass.org/pt/politica-de-privacidade): Informação sobre privacidade e tratamento de dados.
+- [Termos e condições](https://coompass.org/pt/termos-e-condicoes): Termos do website e do serviço.
+
+Historical blog articles remain at their original English URLs. The Portuguese blog listing at https://coompass.org/pt/blog is an interface listing of those articles.
+
 ## Contact
 
 - Website: https://coompass.org/
 - Email: hello@coompass.org
 - Book a demo: https://cal.com/coompass/30min
+- Marcar demonstração: https://cal.com/coompass/30min

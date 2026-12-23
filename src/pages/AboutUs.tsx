@@ -1,6 +1,9 @@
 import { Header } from "@/components/home/Header";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { motion } from "framer-motion";
+import { getAboutCopy } from "@/content/institutionalCopy";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 28 },
@@ -20,6 +23,9 @@ const fadeIn = {
 };
 
 export default function AboutUs() {
+  const locale = useLocale();
+  const about = getAboutCopy(locale);
+  const copy = getUiCopy(locale);
   const aboutHeroImageSrc = "/about-hero.png";
   const aboutFoundersImageSrc = "/about-founders.png";
   const aboutVisionImageSrc = "/about-vision-road.png";
@@ -39,18 +45,18 @@ export default function AboutUs() {
             <div className="mx-auto w-full max-w-7xl px-8 pb-20 pt-40 lg:px-12 lg:pb-24 lg:pt-48">
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_420px]">
                 <motion.div data-static-reveal="true" variants={fadeInUp}>
-                  <p className="mb-5 text-sm font-light tracking-[0.14em] text-white/75">About Coompass</p>
+                  <p className="mb-5 text-sm font-light tracking-[0.14em] text-white/75">{about.eyebrow}</p>
                   <h1 className="max-w-4xl text-5xl font-light leading-[0.95] tracking-[-0.02em] text-white md:text-6xl lg:text-[72px]">
-                    We are building the missing infrastructure for social impact management.
+                    {about.title}
                   </h1>
                   <p className="mt-8 max-w-3xl text-lg font-light leading-relaxed text-white/85 md:text-xl">
-                    Coompass helps companies and partner organizations move from intention to execution, with the structure and visibility needed to run volunteering, engagement and reporting.
+                    {about.body}
                   </p>
                   <a
                     href="https://cal.com/coompass/30min"
                     className="mt-8 inline-flex items-center justify-center rounded-full border border-white/65 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
                   >
-                    Book a demo
+                    {copy.bookDemo}
                   </a>
                 </motion.div>
                 <motion.div data-static-reveal="true"
@@ -59,7 +65,7 @@ export default function AboutUs() {
                 >
                   <img
                     src={aboutHeroImageSrc}
-                    alt="Professional working at laptop"
+                    alt={about.heroAlt}
                     className="h-[320px] w-full object-cover sm:h-[420px] lg:h-[520px]"
                     loading="lazy"
                   />
@@ -77,12 +83,12 @@ export default function AboutUs() {
           >
             <div className="mx-auto w-full max-w-7xl px-8 py-20 lg:px-12 lg:py-24">
               <div className="mx-auto max-w-3xl text-center">
-                <p className="text-sm font-light tracking-[0.08em] text-[#185b45]">Our Vision</p>
+                <p className="text-sm font-light tracking-[0.08em] text-[#185b45]">{about.visionEyebrow}</p>
                 <h2 className="mt-4 text-4xl font-light leading-[1.05] tracking-[-0.02em] text-[#0f5a46] md:text-5xl lg:text-6xl">
-                  A future where social impact is easier to manage for every organization.
+                  {about.visionTitle}
                 </h2>
                 <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-[#0f5a46]/85 md:text-lg">
-                  We help organizations reduce complexity, simplify daily operations, and manage social impact with clearer records and follow-through.
+                  {about.visionBody}
                 </p>
               </div>
             </div>
@@ -98,23 +104,11 @@ export default function AboutUs() {
             <div className="mx-auto w-full max-w-7xl px-8 py-20 lg:px-12 lg:py-24">
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
                 <motion.div data-static-reveal="true" variants={fadeInUp} className="min-w-0">
-                  <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-[40px]">Why we built Coompass</h2>
+                  <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-[40px]">{about.whyTitle}</h2>
                   <div className="mt-8 space-y-6 text-base font-light leading-relaxed text-gray-700 md:text-lg">
-                    <p>
-                      Coompass started from a simple frustration: too many good ideas for social impact never become real action.
-                    </p>
-                    <p>
-                      Companies want to help, employees want to contribute, and nonprofits need support. But between intention and impact, there is often too much friction and slow decision making progress.
-                    </p>
-                    <p>
-                      We built Coompass to make that connection easier.
-                    </p>
-                    <p>
-                      A platform where companies can manage their entire sustainability and social impact chain in one place. From employee engagement and nonprofit partnerships to impact tracking and reporting, Coompass makes it easier for organisations to connect with the social economy and turn plans into action.
-                    </p>
-                    <p>
-                      For us, social responsibility should not feel like an isolated campaign or a yearly report. It should be something practical, human, and part of the way organisations work.
-                    </p>
+                    {about.whyParagraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
                   </div>
                 </motion.div>
                 <motion.div data-static-reveal="true"
@@ -123,7 +117,7 @@ export default function AboutUs() {
                 >
                   <img
                     src={aboutFoundersImageSrc}
-                    alt="Notebook sketch of the Coompass social impact overview dashboard"
+                    alt={about.foundersAlt}
                     className="h-auto w-full object-contain"
                     loading="lazy"
                   />
@@ -147,20 +141,17 @@ export default function AboutUs() {
                 >
                   <img
                     src={aboutVisionImageSrc}
-                    alt="Road through forest"
+                    alt={about.roadAlt}
                     className="h-[280px] w-full object-cover sm:h-[320px] lg:h-[360px]"
                     loading="lazy"
                   />
                 </motion.div>
                 <motion.div data-static-reveal="true" className="order-1 lg:order-2 lg:text-left" variants={fadeInUp}>
-                  <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-[40px]">Where we are going</h2>
+                  <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-[40px]">{about.goingTitle}</h2>
                   <div className="mt-8 space-y-6 text-base font-light leading-relaxed text-gray-700 md:text-lg">
-                    <p>
-                      We believe impact will become a core operational layer inside every company. Our mission is to offer a simple tool and reliable support that help teams understand their impact, set meaningful goals, and report outcomes with confidence. We focus on creating a smoother, clearer path to sustainability one that works for everyday operations.
-                    </p>
-                    <p>
-                      Coompass aims to become the standard infrastructure that organisations use to manage and scale their impact globally.
-                    </p>
+                    {about.goingParagraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
                   </div>
                 </motion.div>
               </div>
@@ -168,9 +159,9 @@ export default function AboutUs() {
           </motion.section>
 
           <HomeCtaSection
-            title="Let’s build your impact infrastructure"
-            description="Speak with our team about structuring and scaling your company’s impact operations."
-            buttonText="Book a demo"
+            title={about.ctaTitle}
+            description={about.ctaBody}
+            buttonText={copy.bookDemo}
             buttonHref="https://cal.com/coompass/30min"
           />
         </main>

@@ -1,11 +1,14 @@
 import type { SolutionFaq as FaqItem } from "@/content/solutionPages";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 export function SolutionFaq({ faqs }: { faqs: FaqItem[] }) {
+  const copy = getUiCopy(useLocale());
   return (
     <section className="bg-white py-16 dark:bg-slate-950">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
         <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] dark:text-white md:text-4xl">
-          Frequently asked questions
+          {copy.faqTitle}
         </h2>
         <div className="mt-8 max-w-3xl divide-y divide-black/10 dark:divide-slate-700">
           {faqs.map((faq) => (

@@ -1,11 +1,16 @@
 import { useState } from "react";
 import { grantAnalyticsConsent, denyAnalyticsConsent } from "@/analytics/consent";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
+import { localizePath } from "@/seo/localeRoutes";
 
 type ConsentBannerProps = {
   onDecision: () => void;
 };
 
 export function ConsentBanner({ onDecision }: ConsentBannerProps) {
+  const locale = useLocale();
+  const copy = getUiCopy(locale);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -16,7 +21,7 @@ export function ConsentBanner({ onDecision }: ConsentBannerProps) {
     const recorded = choice === "granted" ? await grantAnalyticsConsent() : await denyAnalyticsConsent();
     setPending(false);
     if (choice === "granted" && !recorded) {
-      setError("Analytics stayed off because the consent choice could not be recorded. Please try again.");
+      setError(copy.consentError);
       return;
     }
     onDecision();
@@ -32,16 +37,12 @@ export function ConsentBanner({ onDecision }: ConsentBannerProps) {
     >
       <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-lg sm:p-5">
         <h2 id="consent-banner-title" className="text-base font-semibold text-slate-900">
-          Analytics cookies
+          {copy.consentTitle}
         </h2>
         <p id="consent-banner-copy" className="mt-2 text-sm leading-relaxed text-slate-600">
-          Optional Google Analytics cookies help us understand how coompass.org is used. They stay off until you accept
-          and that choice has been recorded. Advertising and personalization stay off. A random consent identifier, your
-          choice, the time of the choice and the consent policy version are stored in this browser and on a private
-          Coompass record. We ask again after six months, or if the consent policy changes. You can change it later in
-          Cookie settings.{" "}
-          <a href="/privacy-policy" className="text-[#0f5f4d] underline">
-            Privacy Policy
+          {copy.consentBody}{" "}
+          <a href={localizePath("/privacy-policy", locale)} className="text-[#0f5f4d] underline">
+            {copy.consentPrivacy}
           </a>
         </p>
         {error ? <p className="mt-2 text-sm text-slate-700">{error}</p> : null}
@@ -54,7 +55,7 @@ export function ConsentBanner({ onDecision }: ConsentBannerProps) {
               void decide("denied");
             }}
           >
-            Reject analytics
+            {copy.consentReject}
           </button>
           <button
             type="button"
@@ -64,7 +65,7 @@ export function ConsentBanner({ onDecision }: ConsentBannerProps) {
               void decide("granted");
             }}
           >
-            Accept analytics
+            {copy.consentAccept}
           </button>
         </div>
       </div>

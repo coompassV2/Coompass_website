@@ -8,11 +8,15 @@ import { SolutionHero } from "@/components/solutions/SolutionHero";
 import { SolutionProcess } from "@/components/solutions/SolutionProcess";
 import { getSolutionPage } from "@/content/solutionPages";
 import { getSolutionVisual } from "@/content/solutionVisuals";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
 import NotFound from "@/pages/NotFound";
 
 export default function SolutionLandingPage({ slug }: { slug: string }) {
-  const page = getSolutionPage(slug);
-  const visual = getSolutionVisual(slug);
+  const locale = useLocale();
+  const copy = getUiCopy(locale);
+  const page = getSolutionPage(slug, locale);
+  const visual = getSolutionVisual(slug, locale);
 
   if (!page || !visual) {
     return <NotFound />;
@@ -39,7 +43,7 @@ export default function SolutionLandingPage({ slug }: { slug: string }) {
                 {page.problemsTitle}
               </h2>
               <p className="mt-4 text-base font-light leading-relaxed text-slate-700 dark:text-slate-300">
-                These are the operating problems this solution is meant to address.
+                {copy.problemsIntro}
               </p>
             </div>
             <div className="space-y-6">
@@ -86,7 +90,7 @@ export default function SolutionLandingPage({ slug }: { slug: string }) {
                 loading="lazy"
               />
               <figcaption className="mt-3 text-xs font-light text-slate-500 dark:text-slate-400">
-                Illustrative photography. It does not depict a named Coompass customer or project.
+                {copy.illustrativeCaption}
               </figcaption>
             </figure>
           </div>
@@ -129,7 +133,7 @@ export default function SolutionLandingPage({ slug }: { slug: string }) {
         <section className="bg-[#f3f4f6] py-16 dark:bg-slate-900">
           <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-12">
             <div>
-              <h2 className="text-2xl font-light text-[#111827] dark:text-white">Related pages</h2>
+              <h2 className="text-2xl font-light text-[#111827] dark:text-white">{copy.relatedPages}</h2>
               <ul className="mt-4 space-y-2">
                 {page.relatedLinks.map((link) => (
                   <li key={link.href}>
@@ -141,12 +145,13 @@ export default function SolutionLandingPage({ slug }: { slug: string }) {
               </ul>
             </div>
             <div>
-              <h2 className="text-2xl font-light text-[#111827] dark:text-white">Related articles</h2>
+              <h2 className="text-2xl font-light text-[#111827] dark:text-white">{copy.relatedArticles}</h2>
               <ul className="mt-4 space-y-2">
                 {page.blogLinks.map((link) => (
                   <li key={link.href}>
                     <Link to={link.href} className="text-[#0f5f4d] underline-offset-4 hover:underline dark:text-[#9bd9b3]">
                       {link.label}
+                      {locale === "pt-PT" ? ` (${copy.articleInEnglish})` : ""}
                     </Link>
                   </li>
                 ))}
@@ -156,8 +161,9 @@ export default function SolutionLandingPage({ slug }: { slug: string }) {
         </section>
 
         <HomeCtaSection
-          title="See this solution in a short demo"
-          description="Book a conversation about the programme, participation and reporting needs of your organisation."
+          title={copy.solutionCtaTitle}
+          description={copy.solutionCtaBody}
+          buttonText={copy.bookDemo}
           ctaLocation="solution_footer"
           ctaId={`solution_footer:book_demo:${page.slug}`}
         />
