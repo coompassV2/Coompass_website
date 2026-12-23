@@ -1,0 +1,40 @@
+---
+description: Coompass editorial image system for bilingual blog articles
+globs: src/content/blog/**,public/images/blog/editorial/**,scripts/compose-editorial-images.py
+alwaysApply: false
+---
+
+# Editorial image system
+
+Use this workflow for new original Coompass articles. Do not regenerate the 42 historical Medium covers.
+
+## Visual language
+- Photography shows the world as it exists. Fine-line illustration shows what coordinated human action can make possible.
+- Default illustration accent: mint `#93EAC1`. Official palette: forest `#10241F`, mint `#93EAC1`, off-white `#F7F8F6`, accent `#0F5F4D`.
+- Do not generate logos, headlines, URLs, labels, dashboards, statistics or customer evidence.
+- Apply the official logo, exact localized headline and `coompass.org` programmatically with `scripts/compose-editorial-images.py`.
+- English and Portuguese share one unbranded hero. Each language gets its own Open Graph image from the same concept.
+
+## Required assets
+Store files in `public/images/blog/editorial/{translationId}/`.
+- Shared hero: 1800×1200 WebP, no typography.
+- English OG: 1200×630 JPEG with logo, exact English title, `coompass.org`.
+- Portuguese OG: 1200×630 JPEG with logo, exact Portuguese title, `coompass.org`.
+
+## Captions
+- English: `Conceptual editorial illustration created for Coompass.`
+- Portuguese: `Ilustração editorial conceptual criada para a Coompass.`
+Alternative text must describe the visible scene, not repeat the headline.
+
+## Workflow
+1. Read the complete article in both languages.
+2. Review `.cursor/editorial-image-registry.json` and avoid repeating the previous metaphor, setting or composition.
+3. Select one concept, write an article-specific generation prompt, then generate or receive artwork.
+4. Inspect the artwork before replacing any published image.
+5. Compose hero and OG assets, optimize, update only image metadata, then record provenance in the registry.
+6. Do not rewrite article bodies, titles, slugs, dates, metrics, FAQs or CTAs.
+
+## Constraints
+- Do not use stock photography as a silent substitute.
+- Do not introduce a paid image service without founder approval.
+- Do not imply that conceptual artwork documents a named customer programme.

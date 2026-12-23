@@ -1,0 +1,47 @@
+{
+  "system": {
+    "hero": {
+      "width": 1800,
+      "height": 1200,
+      "format": "webp",
+      "branded": false
+    },
+    "openGraph": {
+      "width": 1200,
+      "height": 630,
+      "format": "jpeg",
+      "logo": "/lovable-uploads/ed0df35e-439d-4191-8e03-881490d2a245.png",
+      "website": "coompass.org"
+    },
+    "illustrationAccent": "#93EAC1",
+    "composeScript": "scripts/compose-editorial-images.py"
+  },
+  "articles": [
+    {
+      "translationId": "article-001",
+      "englishSlug": "how-to-build-a-corporate-volunteering-programme",
+      "portugueseSlug": "como-criar-programa-voluntariado-empresarial",
+      "metaphor": "Individual arrivals become a coordinated programme around a shared planning table, then connect to a partner room.",
+      "photographicScene": "Quiet late-afternoon community workshop with tall windows, wooden tables and an adjoining room.",
+      "illustratedIntervention": "Mint fine-line figures enter from the left, gather at the central table, and follow a dotted floor path into a smaller partner room.",
+      "avoidRepeating": [
+        "community workshop interior",
+        "shared planning table",
+        "arrivals converging into one room"
+      ],
+      "assets": {
+        "hero": "/images/blog/editorial/article-001/corporate-volunteering-programme-hero.webp",
+        "ogEn": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-en.jpg",
+        "ogPt": "/images/blog/editorial/article-001/corporate-volunteering-programme-og-pt.jpg"
+      },
+      "generation": {
+        "method": "Cursor GenerateImage, then programmatic crop, mint reinforcement, logo and headline compositing",
+        "heroAspectRequested": "4:3",
+        "ogAspectRequested": "16:9",
+        "heroPrompt": "Photorealistic editorial photograph of a quiet community workshop, with a restrained mint line drawing integrated into the scene. Absolutely no text, letters, numbers, logos, icons, targets, bullseyes, circles, charts, dashboards or watermarks. Scene: late-afternoon civic workshop, tall industrial windows on the left, plaster walls, worn wooden tables, stacked chairs, crates, notebooks, blank notice board, doorway to a smaller adjoining room on the right. Natural directional sunlight, muted stone and charcoal tones, slightly desaturated, subtle film grain. Empty of real people. Drawing: fine technical-pen lines in Coompass mint #93EAC1, thin consistent stroke, not glowing, not neon, not white, not cyan. All illustrated people stand on the floor with correct scale and perspective. No one stands on tables. No one floats in the air. Story: three simplified figures enter from the left doorway and window side; four figures gather around the central table reviewing blank papers; a dotted floor path leads through the right doorway into the smaller room where two figures wait at a table. A few short arrows on the floor show movement toward the shared table. The drawing reveals coordination: scattered individual arrivals becoming one organized programme. Keep the composition balanced, with the table as the centre. No decorative symbols.",
+        "ogPrompt": "Wide photorealistic editorial photograph of a quiet community workshop, with a restrained mint line drawing on the right side only. Absolutely no text, letters, numbers, logos, icons, targets, bullseyes, circles, charts, dashboards or watermarks. Composition: the left 38 percent is a calm empty plaster wall and window light, almost no objects, reserved for later headline text. The main scene occupies the right 62 percent. Scene on the right: late-afternoon civic workshop, tall windows, worn wooden table, stacked chairs, crates, notebooks, blank notice board, doorway to a smaller adjoining room. Natural directional sunlight, muted stone and charcoal tones, slightly desaturated, subtle film grain. Empty of real people. Drawing on the right only: fine technical-pen lines in Coompass mint #93EAC1, thin consistent stroke, not glowing, not neon, not white. All illustrated people stand on the floor with correct scale. No one stands on tables. No one floats near the ceiling. Three figures enter; four gather around the table; a dotted floor path leads into the smaller room where two figures wait. Short floor arrows show movement toward the shared table. The drawing reveals scattered arrivals becoming one coordinated programme. Keep illustration away from the empty left wall. No decorative symbols."
+      },
+      "approvalStatus": "pending-founder-review"
+    }
+  ]
+}

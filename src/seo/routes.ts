@@ -20,6 +20,8 @@ export type PublicRouteSeo = {
   robots?: string;
   ogType?: "website" | "article";
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   publishedTime?: string;
   modifiedTime?: string;
   author?: string;
@@ -340,6 +342,8 @@ function blogRoute(post: BlogCatalogEntry): PublicRouteSeo {
     canonical,
     ogType: "article",
     image,
+    imageWidth: post.ogImage ? 1200 : undefined,
+    imageHeight: post.ogImage ? 630 : undefined,
     publishedTime: post.publishedAt,
     modifiedTime: post.modifiedAt,
     author: post.author,
