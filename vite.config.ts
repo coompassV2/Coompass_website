@@ -3,64 +3,37 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
-import { isConsentStoreConfigured, parseConsentWrite, recordConsentEvidence } from "./api/lib/consentEvidence";
+import { handleConsentRequest } from "./api/lib/consentRequest";
 
 function consentEvidencePlugin(): Plugin {
-  const handle = async (req: { method?: string; url?: string; on: Function }, res: { statusCode: number; setHeader: Function; end: Function }, next: () => void) => {
+  const handle = async (
+    req: { method?: string; url?: string; headers: Record<string, string | string[] | undefined> },
+    res: { statusCode: number; setHeader: Function; end: Function },
+    next: () => void,
+  ) => {
     if (!req.url?.startsWith("/api/consent")) {
       next();
-      return;
-    }
-    if (req.method !== "POST") {
-      res.statusCode = 405;
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.end(JSON.stringify({ ok: false, error: "method_not_allowed" }));
-      return;
-    }
-    if (!isConsentStoreConfigured()) {
-      res.statusCode = 503;
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.end(JSON.stringify({ ok: false, error: "store_unavailable" }));
       return;
     }
     const chunks: Buffer[] = [];
     for await (const chunk of req as AsyncIterable<Buffer>) {
       chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
     }
-    let payload: unknown = null;
-    try {
-      payload = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-    } catch {
-      res.statusCode = 400;
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.end(JSON.stringify({ ok: false, error: "invalid_json" }));
-      return;
+    const headers = new Headers();
+    for (const [key, value] of Object.entries(req.headers)) {
+      if (typeof value === "string") headers.set(key, value);
     }
-    const input = parseConsentWrite(payload);
-    if (!input) {
-      res.statusCode = 400;
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.end(JSON.stringify({ ok: false, error: "invalid_consent" }));
-      return;
-    }
-    try {
-      const record = await recordConsentEvidence(input);
-      res.statusCode = 200;
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.setHeader("Cache-Control", "no-store");
-      res.end(
-        JSON.stringify({
-          ok: true,
-          consentId: record.consentId,
-          recordedAt: record.recordedAt,
-          policyVersion: record.policyVersion,
-        }),
-      );
-    } catch {
-      res.statusCode = 503;
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.end(JSON.stringify({ ok: false, error: "store_unavailable" }));
-    }
+    const request = new Request(`http://127.0.0.1${req.url}`, {
+      method: req.method,
+      headers,
+      body: req.method === "GET" || req.method === "HEAD" ? undefined : Buffer.concat(chunks),
+    });
+    const response = await handleConsentRequest(request);
+    res.statusCode = response.status;
+    response.headers.forEach((value, key) => {
+      res.setHeader(key, value);
+    });
+    res.end(await response.text());
   };
 
   return {

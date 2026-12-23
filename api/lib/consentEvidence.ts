@@ -56,13 +56,24 @@ function localDir(): string {
   return path.join(process.cwd(), ".consent-evidence");
 }
 
+function isVercelPreview(): boolean {
+  return Boolean(process.env.VERCEL) && process.env.VERCEL_ENV !== "production";
+}
+
 function privateBlobAuth(): { token: string } | null {
-  const token = process.env.CONSENT_BLOB_READ_WRITE_TOKEN?.trim();
+  if (isVercelPreview()) return null;
+  const token = process.env.CONSENT_READ_WRITE_TOKEN?.trim();
   return token ? { token } : null;
 }
 
 function canUseLocalStore(): boolean {
   return !process.env.VERCEL;
+}
+
+function retentionLooksValid(expiresAt: Date | undefined): boolean {
+  if (!expiresAt) return false;
+  const days = (expiresAt.getTime() - Date.now()) / 86_400_000;
+  return days >= 728 && days <= 732;
 }
 
 async function readExisting(consentId: string): Promise<ConsentEvidenceRecord | null> {
@@ -91,7 +102,7 @@ async function writeRecord(record: ConsentEvidenceRecord): Promise<void> {
   const body = JSON.stringify(record);
   const auth = privateBlobAuth();
   if (auth) {
-    await put(blobPath(record.consentId), body, {
+    const blob = await put(blobPath(record.consentId), body, {
       access: "private",
       token: auth.token,
       addRandomSuffix: false,
@@ -100,6 +111,9 @@ async function writeRecord(record: ConsentEvidenceRecord): Promise<void> {
       cacheControlMaxAge: 60,
       ttlDays: CONSENT_RETENTION_DAYS,
     });
+    if (!retentionLooksValid(blob.expiresAt)) {
+      throw new Error("Consent evidence retention was not applied");
+    }
     return;
   }
 
@@ -131,5 +145,6 @@ export async function recordConsentEvidence(input: ConsentWriteInput): Promise<C
 }
 
 export function isConsentStoreConfigured(): boolean {
+  if (isVercelPreview()) return false;
   return Boolean(privateBlobAuth()) || canUseLocalStore();
 }
