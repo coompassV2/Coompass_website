@@ -1,6 +1,8 @@
 import { FileText, Shield, TrendingUp, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import { getInvestorsPersonaCopy } from "@/content/personaCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 type OutcomeFeature = {
   title: string;
@@ -9,28 +11,10 @@ type OutcomeFeature = {
   placement: "left" | "right" | "bottom";
 };
 
-const OUTCOMES: OutcomeFeature[] = [
-  {
-    title: "Clearer performance narratives",
-    description:
-      "Transform dispersed initiatives into a coherent story of progress, value creation, and accountability.",
-    icon: FileText,
-    placement: "left",
-  },
-  {
-    title: "Stronger stakeholder trust",
-    description:
-      "Provide investors, boards, partners, and institutional audiences with credible, structured information.",
-    icon: Shield,
-    placement: "right",
-  },
-  {
-    title: "Better strategic decisions",
-    description:
-      "Understand what is working, where to scale, and how social sustainability supports long-term organizational goals.",
-    icon: TrendingUp,
-    placement: "bottom",
-  },
+const OUTCOME_META: Array<Pick<OutcomeFeature, "icon" | "placement">> = [
+  { icon: FileText, placement: "left" },
+  { icon: Shield, placement: "right" },
+  { icon: TrendingUp, placement: "bottom" },
 ];
 
 function BranchLines() {
@@ -84,13 +68,14 @@ function OutcomeCard({ feature }: { feature: OutcomeFeature }) {
 }
 
 function CentralNode() {
+  const persona = getInvestorsPersonaCopy(useLocale());
   return (
     <div className="relative z-10 flex flex-col items-center text-center lg:col-start-2 lg:row-start-1 lg:px-4">
       <div className="w-full max-w-xs rounded-2xl border border-slate-400/30 bg-[linear-gradient(165deg,#94a3b8_0%,#64748b_45%,#475569_100%)] px-8 py-9 shadow-[0_28px_56px_-28px_rgba(15,23,42,0.22)] md:max-w-sm md:px-10 md:py-10">
-        <p className="text-xs font-medium tracking-[0.18em] text-slate-100/90">CORE FRAMEWORK</p>
-        <h3 className="mt-3 text-2xl font-medium tracking-tight text-white md:text-[1.65rem]">Executive Layer</h3>
+        <p className="text-xs font-medium tracking-[0.18em] text-slate-100/90">{persona.coreFramework}</p>
+        <h3 className="mt-3 text-2xl font-medium tracking-tight text-white md:text-[1.65rem]">{persona.executiveLayer}</h3>
         <p className="mt-3 text-sm font-light leading-relaxed text-slate-100/90 md:text-[0.9375rem]">
-          Connecting performance, governance, and stakeholder confidence.
+          {persona.executiveBody}
         </p>
       </div>
     </div>
@@ -98,9 +83,14 @@ function CentralNode() {
 }
 
 export function InvestorsExecutiveLayerOutcomesSection() {
-  const left = OUTCOMES.find((o) => o.placement === "left")!;
-  const right = OUTCOMES.find((o) => o.placement === "right")!;
-  const bottom = OUTCOMES.find((o) => o.placement === "bottom")!;
+  const persona = getInvestorsPersonaCopy(useLocale());
+  const outcomes: OutcomeFeature[] = persona.outcomes.map((outcome, index) => ({
+    ...outcome,
+    ...OUTCOME_META[index],
+  }));
+  const left = outcomes.find((o) => o.placement === "left")!;
+  const right = outcomes.find((o) => o.placement === "right")!;
+  const bottom = outcomes.find((o) => o.placement === "bottom")!;
 
   return (
     <Reveal as="section" className="bg-white py-16 lg:py-24" aria-labelledby="investors-layer-outcomes-heading">
@@ -109,7 +99,7 @@ export function InvestorsExecutiveLayerOutcomesSection() {
           id="investors-layer-outcomes-heading"
           className="mx-auto max-w-3xl text-center text-3xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-4xl"
         >
-          What this layer enables
+          {persona.outcomesTitle}
         </h2>
 
         {/* Desktop branching layout */}
@@ -126,7 +116,7 @@ export function InvestorsExecutiveLayerOutcomesSection() {
         {/* Mobile stacked layout */}
         <div className="mt-12 space-y-6 lg:hidden">
           <CentralNode />
-          {OUTCOMES.map((feature) => (
+          {outcomes.map((feature) => (
             <OutcomeCard key={feature.title} feature={feature} />
           ))}
         </div>

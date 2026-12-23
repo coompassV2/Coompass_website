@@ -1,4 +1,6 @@
 import { Reveal, RevealItem, RevealStagger } from "@/components/motion";
+import { getHomeCopy } from "@/content/homeCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 type StatCard = {
   value: string;
@@ -28,18 +30,20 @@ const STATS: StatCard[] = [
 ];
 
 export function ImpactStatsSection() {
+  const home = getHomeCopy(useLocale());
+  const stats = home.stats;
   return (
     <Reveal as="section" className="bg-white">
       <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-12 lg:py-24">
         <Reveal className="mb-10 max-w-3xl text-center md:mb-12 md:mx-auto">
-          <p className="mb-3 text-sm font-light text-black/60">Our Impact</p>
+          <p className="mb-3 text-sm font-light text-black/60">{home.impactEyebrow}</p>
           <h2 className="text-4xl font-light leading-tight text-black md:text-5xl">
-            From participation to reporting
+            {home.impactTitle}
           </h2>
         </Reveal>
 
         <RevealStagger className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.12}>
-          {STATS.map((stat, index) => (
+          {stats.map((stat, index) => (
             <RevealItem key={stat.title}>
               <article
                 className={`min-h-[260px] rounded-2xl p-6 shadow-[0_24px_44px_-30px_rgba(15,23,42,0.35)] md:p-7 ${
@@ -50,7 +54,7 @@ export function ImpactStatsSection() {
                   <>
                     <img
                       src="/covers/impact-hands-sky.png"
-                      alt="Hands reaching connection"
+                      alt={home.impactHandsAlt}
                       className="absolute inset-0 h-full w-full object-cover"
                       loading="lazy"
                     />

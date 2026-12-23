@@ -1,4 +1,6 @@
 import { Reveal } from "@/components/motion";
+import { getInvestorsPersonaCopy } from "@/content/personaCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 type GovernanceCard = {
   title: string;
@@ -8,31 +10,10 @@ type GovernanceCard = {
   imageAlt: string;
 };
 
-const CARDS: GovernanceCard[] = [
-  {
-    title: "Investor confidence",
-    description:
-      "Provide investors and strategic stakeholders with credible visibility over social impact performance, execution quality, and measurable outcomes.",
-    tag: "Investors",
-    imageSrc: "/covers/investors-board-meeting.png",
-    imageAlt: "Executive board meeting reviewing impact and governance performance",
-  },
-  {
-    title: "Governance visibility",
-    description:
-      "Give boards and leadership teams a structured view of risks, opportunities, program progress, and portfolio-level impact.",
-    tag: "Governance",
-    imageSrc: "/covers/investors-governance-presentation.png",
-    imageAlt: "Leadership team reviewing impact overview and ESG indicators in a boardroom",
-  },
-  {
-    title: "Long-term value creation",
-    description:
-      "Translate social sustainability data into evidence that supports trust, accountability, reputation, and strategic decision-making.",
-    tag: "Strategy",
-    imageSrc: "/covers/investors-long-term-impact.png",
-    imageAlt: "Professionals reviewing a solar energy installation for long-term sustainability impact",
-  },
+const CARD_IMAGES = [
+  "/covers/investors-board-meeting.png",
+  "/covers/investors-governance-presentation.png",
+  "/covers/investors-long-term-impact.png",
 ];
 
 function GovernanceCardItem({ card }: { card: GovernanceCard }) {
@@ -63,6 +44,11 @@ function GovernanceCardItem({ card }: { card: GovernanceCard }) {
 }
 
 export function InvestorsExecutiveGovernanceSection() {
+  const persona = getInvestorsPersonaCopy(useLocale());
+  const cards: GovernanceCard[] = persona.governanceCards.map((card, index) => ({
+    ...card,
+    imageSrc: CARD_IMAGES[index],
+  }));
   return (
     <Reveal as="section" className="bg-[#f3f4f6] py-16 lg:py-20" aria-labelledby="investors-governance-heading">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
@@ -70,10 +56,10 @@ export function InvestorsExecutiveGovernanceSection() {
           id="investors-governance-heading"
           className="mx-auto max-w-4xl text-center text-3xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-4xl"
         >
-          Add an executive layer for performance visibility.
+          {persona.governanceTitle}
         </h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {CARDS.map((card) => (
+          {cards.map((card) => (
             <GovernanceCardItem key={card.title} card={card} />
           ))}
         </div>

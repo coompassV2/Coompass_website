@@ -1,8 +1,14 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { BarChart3, Bot, Layers3 } from "lucide-react";
+import { getHomeCopy } from "@/content/homeCopy";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 export function ImpactOperationsSection() {
+  const locale = useLocale();
+  const home = getHomeCopy(locale);
+  const copy = getUiCopy(locale);
   return (
     <section className="relative overflow-hidden bg-white">
       <div className="relative z-10 mx-auto w-full max-w-[1320px] bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-12">
@@ -28,7 +34,7 @@ export function ImpactOperationsSection() {
             />
           </div>
           <h2 className="relative z-10 my-[29px] max-w-4xl px-2 text-3xl font-light leading-[1.12] tracking-[-0.02em] text-white md:text-[38px] lg:text-[40px]">
-            Good intentions aren&apos;t enough anymore. Impact happens when you have the infrastructure to execute.
+            {home.operationsTitle}
           </h2>
 
           <div className="relative z-10 mt-[6px] grid grid-cols-1 gap-8 sm:grid-cols-3">
@@ -39,7 +45,7 @@ export function ImpactOperationsSection() {
               >
                 <Layers3 className="h-6 w-6 text-white" aria-hidden="true" />
               </motion.div>
-              <h3 className="mt-3 text-lg font-semibold text-white">Centralize</h3>
+              <h3 className="mt-3 text-lg font-semibold text-white">{home.centralize}</h3>
             </div>
 
             <div className="flex flex-col items-center">
@@ -49,7 +55,7 @@ export function ImpactOperationsSection() {
               >
                 <Bot className="h-6 w-6 text-white" aria-hidden="true" />
               </motion.div>
-              <h3 className="mt-3 text-lg font-semibold text-white">Automate</h3>
+              <h3 className="mt-3 text-lg font-semibold text-white">{home.automate}</h3>
             </div>
 
             <div className="flex flex-col items-center">
@@ -59,7 +65,7 @@ export function ImpactOperationsSection() {
               >
                 <BarChart3 className="h-6 w-6 text-white" aria-hidden="true" />
               </motion.div>
-              <h3 className="mt-3 text-lg font-semibold text-white">Report</h3>
+              <h3 className="mt-3 text-lg font-semibold text-white">{home.report}</h3>
             </div>
           </div>
 
@@ -70,7 +76,7 @@ export function ImpactOperationsSection() {
               className="rounded-full bg-white px-8 text-sm font-medium text-[#111827] hover:bg-white/90"
             >
               <a href="https://cal.com/coompass/30min" target="_blank" rel="noopener noreferrer">
-                Book a demo
+                {copy.bookDemo}
               </a>
             </Button>
           </div>

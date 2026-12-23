@@ -8,6 +8,7 @@ import { registerBlogPages } from "@/content/blog/pageRegistry";
 import Blog from "@/pages/Blog";
 import BlogArticle from "@/pages/BlogArticle";
 import "@/i18n";
+import { applyUrlLanguage } from "@/i18n";
 
 registerBlogPages({ Blog, BlogArticle });
 
@@ -22,6 +23,7 @@ export const publishedBlogPosts = getPublishedBlogPosts().map((post) => ({
 }));
 
 export function render(url: string) {
+  applyUrlLanguage(url);
   const helmetContext: { helmet?: HelmetServerState } = {};
   const html = renderToString(
     <HelmetProvider context={helmetContext}>

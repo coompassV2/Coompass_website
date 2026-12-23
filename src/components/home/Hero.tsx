@@ -13,8 +13,15 @@ import {
   subscribeHeroEligibility,
   type HeroVideoVariant,
 } from "@/components/home/heroMedia";
+import { getHomeCopy } from "@/content/homeCopy";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
+import { localizePath } from "@/seo/localeRoutes";
 
 export function Hero() {
+  const locale = useLocale();
+  const home = getHomeCopy(locale);
+  const copy = getUiCopy(locale);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [activeVariant, setActiveVariant] = useState<HeroVideoVariant | null>(null);
   const [videoVisible, setVideoVisible] = useState(false);
@@ -162,7 +169,7 @@ export function Hero() {
             data-static-reveal="true"
           >
             <span className="block text-white mb-4">
-              Social impact, made actionable.
+              {home.heroTitle}
             </span>
           </h1>
           
@@ -171,7 +178,7 @@ export function Hero() {
             className="lg:max-w-3xl text-white font-normal text-lg leading-relaxed"
             data-static-reveal="true"
           >
-            Coompass is a social impact management platform. Companies use it to engage employees, run volunteering, collaborate with partners and report what was delivered. Nonprofits, universities, municipalities and foundations use the same operating structure.
+            {home.heroBody}
           </p>
           <div className="mt-6 flex flex-wrap gap-3" data-static-reveal="true">
             <a
@@ -182,13 +189,13 @@ export function Hero() {
               data-cta-id="hero:book_demo"
               className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-white/90"
             >
-              Book a demo
+              {copy.bookDemo}
             </a>
             <Link
-              to="/personas/companies"
+              to={localizePath("/personas/companies", locale)}
               className="inline-flex items-center justify-center rounded-full border border-white/70 bg-black/25 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-black/40"
             >
-              See company solutions
+              {home.seeCompanySolutions}
             </Link>
           </div>
         </div>

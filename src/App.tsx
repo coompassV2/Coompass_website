@@ -103,6 +103,33 @@ export function AppTree() {
           <Route path="/solutions/volunteer-management" element={<SolutionLandingPage slug="volunteer-management" />} />
           <Route path="/thank-you/demo" element={<ThankYouDemo />} />
           <Route path="/thank-you/contact" element={<ThankYouContact />} />
+          <Route path="/pt" element={<Homepage />} />
+          <Route path="/pt/sobre-nos" element={<AboutUs />} />
+          <Route path="/pt/precos" element={<Pricing />} />
+          <Route path="/pt/servicos" element={<Services />} />
+          <Route path="/pt/para-empresas" element={<CompaniesPersona />} />
+          <Route path="/pt/para-organizacoes-sociais" element={<NonprofitsPersona />} />
+          <Route path="/pt/para-universidades-e-escolas" element={<UniversitiesSchoolsPersona />} />
+          <Route path="/pt/para-municipios" element={<MunicipalitiesPersona />} />
+          <Route path="/pt/para-investidores-e-parceiros" element={<InvestorsStakeholdersPersona />} />
+          <Route path="/pt/programas-organizacoes-sociais" element={<ForNonprofits />} />
+          <Route path="/pt/informacao-voluntariado" element={<ForVolunteers />} />
+          <Route path="/pt/centro-de-ajuda" element={<HelpCenter />} />
+          <Route path="/pt/casos-de-sucesso" element={<CustomerStories />} />
+          <Route path="/pt/casos-de-sucesso/brisa" element={<CustomerStoryDetail slug="brisa" />} />
+          <Route path="/pt/casos-de-sucesso/cruz-vermelha-sonae-sierra" element={<CustomerStoryDetail slug="cruz-vermelha-sonae-sierra" />} />
+          <Route path="/pt/casos-de-sucesso/iseg" element={<CustomerStoryDetail slug="iseg" />} />
+          <Route path="/pt/casos-de-sucesso/grace" element={<CustomerStoryDetail slug="grace" />} />
+          <Route path="/pt/blog" element={<BlogRoute />} />
+          <Route path="/pt/termos-e-condicoes" element={<TermsConditions />} />
+          <Route path="/pt/politica-de-privacidade" element={<PrivacyPolicy />} />
+          <Route path="/pt/solucoes/voluntariado-empresarial" element={<SolutionLandingPage slug="corporate-volunteering" />} />
+          <Route path="/pt/solucoes/gestao-de-impacto-social" element={<SolutionLandingPage slug="social-impact-management" />} />
+          <Route path="/pt/solucoes/medicao-e-reporting-de-impacto-social" element={<SolutionLandingPage slug="social-impact-reporting" />} />
+          <Route path="/pt/solucoes/parcerias-sociais" element={<SolutionLandingPage slug="nonprofit-partnerships" />} />
+          <Route path="/pt/solucoes/gestao-de-voluntariado" element={<SolutionLandingPage slug="volunteer-management" />} />
+          <Route path="/pt/obrigado/demonstracao" element={<ThankYouDemo />} />
+          <Route path="/pt/obrigado/contacto" element={<ThankYouContact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />

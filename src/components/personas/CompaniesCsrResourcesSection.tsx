@@ -1,17 +1,14 @@
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { Button } from "@/components/ui/button";
+import { getCompaniesPersonaCopy } from "@/content/personaCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 const INVESTOPEDIA_URL = "https://www.investopedia.com/terms/c/corp-social-responsibility.asp";
 const IBM_CSR_URL = "https://www.ibm.com/think/topics/corporate-social-responsibility";
 
-const FRAMEWORK_STEPS = [
-  { step: "01", title: "Program design", detail: "Goals, scope, and local priorities" },
-  { step: "02", title: "Implementation", detail: "Partners, delivery, and coordination" },
-  { step: "03", title: "Reporting", detail: "Benchmarks, disclosure, and review" },
-];
-
 function CsrAbstractVisual() {
+  const persona = getCompaniesPersonaCopy(useLocale());
   return (
     <div className="relative mx-auto w-full max-w-lg lg:max-w-none" aria-hidden>
       <div className="overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(160deg,rgba(8,20,42,0.98)_0%,rgba(11,35,72,0.92)_100%)] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
@@ -23,12 +20,12 @@ function CsrAbstractVisual() {
             backgroundSize: "24px 24px",
           }}
         >
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-slate-400">CSR structure</p>
-          <p className="mt-1 text-base font-medium text-white">Program framework</p>
+          <p className="text-[0.65rem] font-medium uppercase tracking-[0.22em] text-slate-400">{persona.csrVisualEyebrow}</p>
+          <p className="mt-1 text-base font-medium text-white">{persona.csrVisualTitle}</p>
         </div>
 
         <div className="divide-y divide-white/10 p-4 md:p-5">
-          {FRAMEWORK_STEPS.map((item) => (
+          {persona.csrSteps.map((item) => (
             <div key={item.step} className="grid grid-cols-[3rem_1fr] items-center gap-4 py-4 first:pt-0 last:pb-0">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/10 text-xs font-semibold text-sky-200">
                 {item.step}
@@ -46,6 +43,7 @@ function CsrAbstractVisual() {
 }
 
 export function CompaniesCsrResourcesSection() {
+  const persona = getCompaniesPersonaCopy(useLocale());
   return (
     <Reveal
       as="section"
@@ -63,12 +61,10 @@ export function CompaniesCsrResourcesSection() {
               id="companies-csr-resources-heading"
               className="text-3xl font-light leading-tight tracking-[-0.02em] text-white md:text-4xl lg:text-[2.5rem]"
             >
-              Explore CSR Program Design and Benchmarks
+              {persona.csrTitle}
             </h2>
             <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-slate-300 md:text-lg">
-              Explore how structured CSR programs are designed and implemented in your local area. Review practical
-              guidelines and industry benchmarks through trusted global resources such as Investopedia&apos;s Corporate
-              Social Responsibility Overview and IBM&apos;s Thought Leadership on CSR.
+              {persona.csrBody}
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
               <Button
@@ -77,7 +73,7 @@ export function CompaniesCsrResourcesSection() {
                 className="rounded-full bg-sky-500 px-8 text-white transition-colors hover:bg-sky-400"
               >
                 <a href={INVESTOPEDIA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-                  Read Investopedia Overview
+                  {persona.csrInvestopedia}
                   <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden />
                 </a>
               </Button>
@@ -88,7 +84,7 @@ export function CompaniesCsrResourcesSection() {
                 className="rounded-full border-white/25 bg-transparent px-8 text-white transition-colors hover:border-white/40 hover:bg-white/5"
               >
                 <a href={IBM_CSR_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-                  Read IBM CSR Insights
+                  {persona.csrIbm}
                   <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden />
                 </a>
               </Button>

@@ -1,28 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://coompass.org/</loc></url>
-  <url><loc>https://coompass.org/about-us</loc></url>
-  <url><loc>https://coompass.org/services</loc></url>
-  <url><loc>https://coompass.org/pricing</loc></url>
-  <url><loc>https://coompass.org/personas/companies</loc></url>
-  <url><loc>https://coompass.org/personas/nonprofits</loc></url>
-  <url><loc>https://coompass.org/personas/universities-schools</loc></url>
-  <url><loc>https://coompass.org/personas/municipalities</loc></url>
-  <url><loc>https://coompass.org/personas/investors-stakeholders</loc></url>
-  <url><loc>https://coompass.org/for-nonprofits</loc></url>
-  <url><loc>https://coompass.org/for-volunteers</loc></url>
-  <url><loc>https://coompass.org/help-center</loc></url>
-  <url><loc>https://coompass.org/terms-conditions</loc></url>
-  <url><loc>https://coompass.org/privacy-policy</loc></url>
-  <url><loc>https://coompass.org/solutions/corporate-volunteering</loc></url>
-  <url><loc>https://coompass.org/solutions/social-impact-management</loc></url>
-  <url><loc>https://coompass.org/solutions/social-impact-reporting</loc></url>
-  <url><loc>https://coompass.org/solutions/nonprofit-partnerships</loc></url>
-  <url><loc>https://coompass.org/solutions/volunteer-management</loc></url>
-  <url><loc>https://coompass.org/customer-stories</loc></url>
-  <url><loc>https://coompass.org/customer-stories/brisa</loc></url>
-  <url><loc>https://coompass.org/customer-stories/cruz-vermelha-sonae-sierra</loc></url>
-  <url><loc>https://coompass.org/customer-stories/grace</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://coompass.org/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/" />
+  </url>
+  <url>
+    <loc>https://coompass.org/about-us</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/about-us" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/sobre-nos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/about-us" />
+  </url>
+  <url>
+    <loc>https://coompass.org/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/services" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/servicos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/services" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/pricing" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/precos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/pricing" />
+  </url>
+  <url>
+    <loc>https://coompass.org/personas/companies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/companies" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-empresas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/companies" />
+  </url>
+  <url>
+    <loc>https://coompass.org/personas/nonprofits</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/nonprofits" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-organizacoes-sociais" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/nonprofits" />
+  </url>
+  <url>
+    <loc>https://coompass.org/personas/universities-schools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/universities-schools" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-universidades-e-escolas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/universities-schools" />
+  </url>
+  <url>
+    <loc>https://coompass.org/personas/municipalities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/municipalities" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-municipios" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/municipalities" />
+  </url>
+  <url>
+    <loc>https://coompass.org/personas/investors-stakeholders</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/investors-stakeholders" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-investidores-e-parceiros" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/investors-stakeholders" />
+  </url>
+  <url>
+    <loc>https://coompass.org/for-nonprofits</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/for-nonprofits" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/programas-organizacoes-sociais" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/for-nonprofits" />
+  </url>
+  <url>
+    <loc>https://coompass.org/for-volunteers</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/for-volunteers" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/informacao-voluntariado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/for-volunteers" />
+  </url>
+  <url>
+    <loc>https://coompass.org/help-center</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/help-center" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/centro-de-ajuda" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/help-center" />
+  </url>
+  <url>
+    <loc>https://coompass.org/terms-conditions</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/terms-conditions" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/termos-e-condicoes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/terms-conditions" />
+  </url>
+  <url>
+    <loc>https://coompass.org/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/politica-de-privacidade" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/privacy-policy" />
+  </url>
+  <url>
+    <loc>https://coompass.org/solutions/corporate-volunteering</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/corporate-volunteering" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/voluntariado-empresarial" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/corporate-volunteering" />
+  </url>
+  <url>
+    <loc>https://coompass.org/solutions/social-impact-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/social-impact-management" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/gestao-de-impacto-social" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/social-impact-management" />
+  </url>
+  <url>
+    <loc>https://coompass.org/solutions/social-impact-reporting</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/social-impact-reporting" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/medicao-e-reporting-de-impacto-social" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/social-impact-reporting" />
+  </url>
+  <url>
+    <loc>https://coompass.org/solutions/nonprofit-partnerships</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/nonprofit-partnerships" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/parcerias-sociais" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/nonprofit-partnerships" />
+  </url>
+  <url>
+    <loc>https://coompass.org/solutions/volunteer-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/volunteer-management" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/gestao-de-voluntariado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/volunteer-management" />
+  </url>
+  <url>
+    <loc>https://coompass.org/customer-stories/brisa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/customer-stories/brisa" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/casos-de-sucesso/brisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/customer-stories/brisa" />
+  </url>
+  <url>
+    <loc>https://coompass.org/customer-stories/cruz-vermelha-sonae-sierra</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/customer-stories/cruz-vermelha-sonae-sierra" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/casos-de-sucesso/cruz-vermelha-sonae-sierra" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/customer-stories/cruz-vermelha-sonae-sierra" />
+  </url>
+  <url>
+    <loc>https://coompass.org/customer-stories/grace</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/customer-stories/grace" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/casos-de-sucesso/grace" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/customer-stories/grace" />
+  </url>
+  <url>
+    <loc>https://coompass.org/customer-stories</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/customer-stories" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/casos-de-sucesso" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/customer-stories" />
+  </url>
   <url><loc>https://coompass.org/blog</loc></url>
   <url><loc>https://coompass.org/blog/achieving-sustainable-development-goals-coompasss-roadmap</loc></url>
   <url><loc>https://coompass.org/blog/spotlight-on-impact-meet-inspiring-social-organizations-lisbon-project</loc></url>
@@ -66,4 +181,142 @@
   <url><loc>https://coompass.org/blog/the-challenge-the-problem-the-solution</loc></url>
   <url><loc>https://coompass.org/blog/esg-a-guide-to-environmental-social-and-governance-excellence</loc></url>
   <url><loc>https://coompass.org/blog/introducing-coompass-transforming-esg-into-a-workforce-strategy-and-brand-identity-through</loc></url>
+  <url>
+    <loc>https://coompass.org/pt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/sobre-nos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/about-us" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/sobre-nos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/about-us" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/servicos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/services" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/servicos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/services" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/precos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/pricing" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/precos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/pricing" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/para-empresas</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/companies" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-empresas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/companies" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/para-organizacoes-sociais</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/nonprofits" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-organizacoes-sociais" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/nonprofits" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/para-universidades-e-escolas</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/universities-schools" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-universidades-e-escolas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/universities-schools" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/para-municipios</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/municipalities" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-municipios" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/municipalities" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/para-investidores-e-parceiros</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/personas/investors-stakeholders" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/para-investidores-e-parceiros" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/personas/investors-stakeholders" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/programas-organizacoes-sociais</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/for-nonprofits" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/programas-organizacoes-sociais" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/for-nonprofits" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/informacao-voluntariado</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/for-volunteers" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/informacao-voluntariado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/for-volunteers" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/centro-de-ajuda</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/help-center" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/centro-de-ajuda" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/help-center" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/termos-e-condicoes</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/terms-conditions" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/termos-e-condicoes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/terms-conditions" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/politica-de-privacidade</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/politica-de-privacidade" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/privacy-policy" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/solucoes/voluntariado-empresarial</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/corporate-volunteering" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/voluntariado-empresarial" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/corporate-volunteering" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/solucoes/gestao-de-impacto-social</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/social-impact-management" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/gestao-de-impacto-social" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/social-impact-management" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/solucoes/medicao-e-reporting-de-impacto-social</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/social-impact-reporting" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/medicao-e-reporting-de-impacto-social" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/social-impact-reporting" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/solucoes/parcerias-sociais</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/nonprofit-partnerships" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/parcerias-sociais" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/nonprofit-partnerships" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/solucoes/gestao-de-voluntariado</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/solutions/volunteer-management" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/solucoes/gestao-de-voluntariado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/solutions/volunteer-management" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/casos-de-sucesso/brisa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/customer-stories/brisa" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/casos-de-sucesso/brisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/customer-stories/brisa" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/casos-de-sucesso/cruz-vermelha-sonae-sierra</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/customer-stories/cruz-vermelha-sonae-sierra" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/casos-de-sucesso/cruz-vermelha-sonae-sierra" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/customer-stories/cruz-vermelha-sonae-sierra" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/casos-de-sucesso/grace</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/customer-stories/grace" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/casos-de-sucesso/grace" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/customer-stories/grace" />
+  </url>
+  <url>
+    <loc>https://coompass.org/pt/casos-de-sucesso</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coompass.org/customer-stories" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://coompass.org/pt/casos-de-sucesso" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coompass.org/customer-stories" />
+  </url>
 </urlset>

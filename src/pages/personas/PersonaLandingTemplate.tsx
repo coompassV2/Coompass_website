@@ -8,6 +8,8 @@ import { Reveal, RevealItem, RevealStagger } from "@/components/motion";
 import { CorporateImpactPlatformHub } from "@/components/personas/CorporateImpactPlatformHub";
 import { heroContainer, heroItem } from "@/lib/motion-presets";
 import { cn } from "@/lib/utils";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 type PersonaFeature = {
   title: string;
@@ -164,6 +166,7 @@ export default function PersonaLandingTemplate({
   platformHubLogoAlt,
   afterPlatformSection,
 }: PersonaLandingTemplateProps) {
+  const copy = getUiCopy(useLocale());
   const heroGridClassName = hideWhyCard
     ? "grid grid-cols-1 items-center gap-10"
     : "grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.3fr_1fr]";
@@ -241,7 +244,7 @@ export default function PersonaLandingTemplate({
               <motion.div variants={heroItem} data-static-reveal="true" className="mt-8">
                 <Button asChild size="lg" className="rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600">
                   <a href={calendlyUrl} target="_blank" rel="noopener noreferrer">
-                    Book a demo
+                    {copy.bookDemo}
                   </a>
                 </Button>
               </motion.div>
@@ -462,7 +465,7 @@ export default function PersonaLandingTemplate({
             <div className="mt-8 flex justify-center">
               <Button asChild size="lg" className="rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600">
                 <a href={calendlyUrl} target="_blank" rel="noopener noreferrer">
-                  Book a demo
+                  {copy.bookDemo}
                 </a>
               </Button>
             </div>

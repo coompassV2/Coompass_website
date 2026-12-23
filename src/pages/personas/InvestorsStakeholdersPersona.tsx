@@ -2,16 +2,20 @@ import { InvestorsEsgRatingActivitiesSection } from "@/components/personas/Inves
 import { InvestorsExecutiveGovernanceSection } from "@/components/personas/InvestorsExecutiveGovernanceSection";
 import { InvestorsExecutiveLayerOutcomesSection } from "@/components/personas/InvestorsExecutiveLayerOutcomesSection";
 import PersonaLandingTemplate from "@/pages/personas/PersonaLandingTemplate";
+import { getInvestorsPersonaCopy } from "@/content/personaCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 export default function InvestorsStakeholdersPersona() {
+  const persona = getInvestorsPersonaCopy(useLocale());
+
   return (
     <PersonaLandingTemplate
       seoTitle="Coompass for Investors and Stakeholders"
       seoDescription="Access clear and comparable social impact visibility across portfolios, programs and partners."
       canonicalUrl="/personas/investors-stakeholders"
-      eyebrow="IMPACT INTELLIGENCE PLATFORM"
-      heroTitle="Investor: Relations & Governance"
-      heroDescription="Give investors, boards, and strategic stakeholders a clear executive layer to evaluate social impact, program performance, governance quality, and long-term value creation."
+      eyebrow={persona.eyebrow}
+      heroTitle={persona.heroTitle}
+      heroDescription={persona.heroDescription}
       heroSectionClassName="bg-black"
       heroBackgroundImageSrc="/covers/investors-esg-globe-hero.png"
       heroBackgroundSize="min(62%, 760px) auto"
@@ -26,8 +30,8 @@ export default function InvestorsStakeholdersPersona() {
           <InvestorsEsgRatingActivitiesSection />
         </>
       }
-      ctaTitle="Add an executive layer to your governance strategy"
-      ctaDescription="See how Coompass helps leadership teams connect social sustainability performance with investor expectations, stakeholder trust, and strategic decision-making."
+      ctaTitle={persona.ctaTitle}
+      ctaDescription={persona.ctaDescription}
     />
   );
 }

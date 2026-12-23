@@ -1,5 +1,3 @@
-
-import { IntroSection } from "@/components/for-pages/IntroSection";
 import { BenefitsSection } from "@/components/for-pages/BenefitsSection";
 import { ContentSection } from "@/components/for-pages/ContentSection";
 import { PageLayout } from "@/components/for-pages/PageLayout";
@@ -9,16 +7,19 @@ import { NonprofitBentoGrid } from "@/components/for-pages/nonprofits/NonprofitB
 import { NonprofitHowItWorks } from "@/components/for-pages/nonprofits/NonprofitHowItWorks";
 import NonprofitsHero from "@/components/for-pages/nonprofits/NonprofitsHero";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
+import { getForNonprofitsCopy } from "@/content/forPagesCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 export default function ForNonprofits() {
+  const copy = getForNonprofitsCopy(useLocale());
+
   return (
     <>
-      {/* New Hero Section */}
       <NonprofitsHero />
 
       <PageLayout
-        title="Nonprofits"
-        subtitle="Expand your reach and amplify your impact"
+        title={copy.pageTitle}
+        subtitle={copy.pageSubtitle}
         textColor="green-500"
       >
         <div className="relative w-full">
@@ -26,20 +27,20 @@ export default function ForNonprofits() {
           <div className="relative z-10 py-16">
             <ContentSection>
               <section className="mb-8">
-                <h2 className="text-xl font-semibold mb-2">Unlock New Opportunities</h2>
+                <h2 className="text-xl font-semibold mb-2">{copy.unlockTitle}</h2>
                 <p className="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed text-sm">
-                  Coompass connects your nonprofit with mission-aligned companies and skilled volunteers, providing a sustainable ecosystem to help you achieve your social impact goals.
+                  {copy.unlockBody}
                 </p>
               </section>
-              <BenefitsSection title="Key Benefits for Nonprofits">
+              <BenefitsSection title={copy.benefitsTitle}>
                 <NonprofitBenefits />
               </BenefitsSection>
               <NonprofitBentoGrid />
               <NonprofitHowItWorks />
               <CallToActionSection 
-                title="Ready to expand your organization's impact?"
-                description="Join our network of nonprofits connecting with corporate resources and skilled volunteers."
-                buttonText="Join the Network"
+                title={copy.ctaTitle}
+                description={copy.ctaBody}
+                buttonText={copy.ctaButton}
                 buttonHref="https://tally.so/r/3xYk7o"
                 bgColor="green-50"
                 buttonColor="green-600"

@@ -1,16 +1,20 @@
 import { MunicipalitiesCsrEuropeContextSection } from "@/components/personas/MunicipalitiesCsrEuropeContextSection";
 import { MunicipalitiesTerritorialImpactSection } from "@/components/personas/MunicipalitiesTerritorialImpactSection";
 import PersonaLandingTemplate from "@/pages/personas/PersonaLandingTemplate";
+import { getMunicipalitiesPersonaCopy } from "@/content/personaCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 export default function MunicipalitiesPersona() {
+  const persona = getMunicipalitiesPersonaCopy(useLocale());
+
   return (
     <PersonaLandingTemplate
       seoTitle="Coompass for Municipalities"
       seoDescription="Coordinate local social impact initiatives across territories, partners and public programs."
       canonicalUrl="/personas/municipalities"
-      eyebrow="MUNICIPAL IMPACT PLATFORM"
-      heroTitle={"Bridge the gap between public resources\nand community needs"}
-      heroDescription="Coordinate local stakeholders, activate social programs, and track impact across the territory with real-time data."
+      eyebrow={persona.eyebrow}
+      heroTitle={persona.heroTitle}
+      heroDescription={persona.heroDescription}
       heroBackgroundImageSrc="/covers/municipalities-hero.png"
       heroBackgroundFadeLeft
       hideWhyCard
@@ -20,8 +24,8 @@ export default function MunicipalitiesPersona() {
           <MunicipalitiesCsrEuropeContextSection />
         </>
       }
-      ctaTitle="Directly target local community needs"
-      ctaDescription="Book a walkthrough focused on your local priorities, operational needs and transparency goals."
+      ctaTitle={persona.ctaTitle}
+      ctaDescription={persona.ctaDescription}
     />
   );
 }

@@ -51,8 +51,8 @@ export function rememberConversionIntent(kind: ConversionKind): void {
 }
 
 export function conversionKindForPath(pathname: string): ConversionKind | null {
-  if (pathname === "/thank-you/demo") return "demo";
-  if (pathname === "/thank-you/contact") return "contact";
+  if (pathname === "/thank-you/demo" || pathname === "/pt/obrigado/demonstracao") return "demo";
+  if (pathname === "/thank-you/contact" || pathname === "/pt/obrigado/contacto") return "contact";
   return null;
 }
 

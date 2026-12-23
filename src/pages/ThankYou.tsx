@@ -2,6 +2,9 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Header } from "@/components/home/Header";
 import { stripThankYouQuery } from "@/analytics/conversion";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
+import { localizePath } from "@/seo/localeRoutes";
 
 type ThankYouPageProps = {
   heading: string;
@@ -10,6 +13,8 @@ type ThankYouPageProps = {
 
 function ThankYouPage({ heading, body }: ThankYouPageProps) {
   const { pathname } = useLocation();
+  const locale = useLocale();
+  const copy = getUiCopy(locale);
 
   useEffect(() => {
     stripThankYouQuery(pathname);
@@ -24,14 +29,14 @@ function ThankYouPage({ heading, body }: ThankYouPageProps) {
             <h1 className="max-w-3xl text-4xl font-light leading-tight text-white md:text-6xl">{heading}</h1>
             <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-white/85 md:text-lg">{body}</p>
             <nav className="mt-8 flex flex-col gap-3 text-sm font-light text-white sm:flex-row sm:flex-wrap sm:gap-6">
-              <Link to="/customer-stories" className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
-                Customer Stories
+              <Link to={localizePath("/customer-stories", locale)} className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                {copy.customerStories}
               </Link>
-              <Link to="/blog" className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
-                Blog
+              <Link to={localizePath("/blog", locale)} className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                {copy.blog}
               </Link>
-              <Link to="/" className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
-                Homepage
+              <Link to={localizePath("/", locale)} className="underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                {copy.homepage}
               </Link>
             </nav>
           </div>
@@ -42,19 +47,21 @@ function ThankYouPage({ heading, body }: ThankYouPageProps) {
 }
 
 export function ThankYouDemo() {
+  const copy = getUiCopy(useLocale());
   return (
     <ThankYouPage
-      heading="Your demo is booked."
-      body="Thank you for your interest in Coompass. We look forward to discussing your organization's social impact goals."
+      heading={copy.thankYouDemoTitle}
+      body={copy.thankYouDemoBody}
     />
   );
 }
 
 export function ThankYouContact() {
+  const copy = getUiCopy(useLocale());
   return (
     <ThankYouPage
-      heading="Thank you for getting in touch."
-      body="Your request has been submitted. Our team will be in touch."
+      heading={copy.thankYouContactTitle}
+      body={copy.thankYouContactBody}
     />
   );
 }

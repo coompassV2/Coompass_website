@@ -1,11 +1,12 @@
-
-import React from "react";
+import { getHelpCopy } from "@/content/helpCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 export function VideoTutorials() {
+  const copy = getHelpCopy(useLocale());
   return (
     <div className="text-center py-12 px-4 border border-dashed rounded-lg border-gray-300">
       <p className="text-gray-600">
-        Video tutorials are coming soon! Check back later for visual guides on using Coompass features.
+        {copy.videosSoon}
       </p>
     </div>
   );

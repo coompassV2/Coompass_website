@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
-import { customerStories } from "@/content/customerStories";
+import { getVisibleCustomerStories } from "@/content/customerStories";
 import type { SolutionEvidence as EvidenceItem } from "@/content/solutionPages";
+import { getUiCopy } from "@/content/uiCopy";
+import { useLocale } from "@/hooks/useLocale";
+import { toEnglishPath } from "@/seo/localeRoutes";
 
 export function SolutionEvidence({
   title,
@@ -11,6 +14,9 @@ export function SolutionEvidence({
   intro: string;
   evidence: EvidenceItem[];
 }) {
+  const locale = useLocale();
+  const copy = getUiCopy(locale);
+  const stories = getVisibleCustomerStories(locale);
   return (
     <section className="bg-[#f8fafc] py-16 dark:bg-slate-900">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
@@ -18,7 +24,7 @@ export function SolutionEvidence({
         <p className="mt-4 max-w-3xl text-base font-light leading-relaxed text-slate-700 dark:text-slate-300">{intro}</p>
         <div className="mt-10 space-y-8">
           {evidence.map((item) => {
-            const story = customerStories.find((entry) => entry.path === item.storyPath);
+            const story = stories.find((entry) => entry.path === item.storyPath || entry.path === toEnglishPath(item.storyPath));
             return (
               <article
                 key={item.storyPath}
@@ -27,7 +33,7 @@ export function SolutionEvidence({
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#0f5f4d] dark:text-[#9bd9b3]">
-                      Approved customer story
+                      {copy.approvedStory}
                     </p>
                     <h3 className="mt-2 text-2xl font-light text-[#174c43] dark:text-white">
                       <Link to={item.storyPath} className="hover:underline">
@@ -59,7 +65,7 @@ export function SolutionEvidence({
                 </dl>
                 <p className="mt-5">
                   <Link to={item.storyPath} className="text-sm font-medium text-[#0f5f4d] underline-offset-4 hover:underline dark:text-[#9bd9b3]">
-                    Read the full customer story
+                    {copy.readFullStory}
                   </Link>
                 </p>
               </article>

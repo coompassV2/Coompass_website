@@ -2,10 +2,13 @@ export const SITE_ORIGIN = "https://coompass.org";
 export const OG_IMAGE_URL = "https://coompass.org/og/coompass-og.jpg";
 
 import { canReviewUnpublishedContent } from "@/content/publication";
-import { customerStories, isStoryPublic } from "@/content/customerStories";
+import { customerStories, getPublishedCustomerStories, isStoryPublic } from "@/content/customerStories";
 import { blogCatalog, type BlogCatalogEntry } from "@/content/blog/catalog";
 import { SOLUTION_PAGES } from "@/content/solutionPages";
+import { SOLUTION_PAGES_PT } from "@/content/solutionPages.pt";
 import type { BlogPost } from "@/content/blog/types";
+import { getLocaleRoutePair } from "@/seo/localeRoutes";
+import { PT_ROUTE_SEO } from "@/seo/ptSeo";
 
 export type PublicRouteSeo = {
   path: string;
@@ -20,6 +23,8 @@ export type PublicRouteSeo = {
   modifiedTime?: string;
   author?: string;
   language?: string;
+  htmlLang?: "en" | "pt-PT";
+  hreflang?: { lang: string; href: string }[];
 };
 
 const organization = {
@@ -205,7 +210,111 @@ export const publicRoutes: PublicRouteSeo[] = [
     "Articles on corporate volunteering, social impact, ESG, nonprofit partnerships and Coompass news.",
   ),
   ...blogCatalog.filter((post) => post.publicationStatus === "published").map(blogRoute),
+  ...buildPortugueseRoutes(),
 ];
+
+function canonicalFor(path: string): string {
+  return path === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`;
+}
+
+function withLanguageAlternates(entry: PublicRouteSeo): PublicRouteSeo {
+  const pair = getLocaleRoutePair(entry.path);
+  const htmlLang = entry.path === "/pt" || entry.path.startsWith("/pt/") ? "pt-PT" : entry.language === "pt" ? "pt-PT" : "en";
+  if (!pair?.translated) {
+    return { ...entry, htmlLang, language: entry.language ?? (htmlLang === "pt-PT" ? "pt" : "en") };
+  }
+
+  return {
+    ...entry,
+    htmlLang,
+    language: htmlLang === "pt-PT" ? "pt" : "en",
+    hreflang: [
+      { lang: "en", href: canonicalFor(pair.en) },
+      { lang: "pt-PT", href: canonicalFor(pair.pt) },
+      { lang: "x-default", href: canonicalFor(pair.en) },
+    ],
+  };
+}
+
+function ptRoute(path: string, jsonLd: Record<string, unknown>[] = []): PublicRouteSeo {
+  const seo = PT_ROUTE_SEO[path];
+  if (!seo) {
+    throw new Error(`Missing Portuguese SEO copy for ${path}`);
+  }
+  return route(path, seo.title, seo.description, jsonLd);
+}
+
+function buildPortugueseRoutes(): PublicRouteSeo[] {
+  const stories = getPublishedCustomerStories("pt-PT");
+  return [
+    ptRoute("/pt", [organization]),
+    ptRoute("/pt/sobre-nos"),
+    ptRoute("/pt/servicos"),
+    ptRoute("/pt/precos"),
+    ptRoute("/pt/para-empresas"),
+    ptRoute("/pt/para-organizacoes-sociais"),
+    ptRoute("/pt/para-universidades-e-escolas"),
+    ptRoute("/pt/para-municipios"),
+    ptRoute("/pt/para-investidores-e-parceiros"),
+    ptRoute("/pt/programas-organizacoes-sociais"),
+    ptRoute("/pt/informacao-voluntariado"),
+    ptRoute("/pt/centro-de-ajuda"),
+    ptRoute("/pt/termos-e-condicoes"),
+    ptRoute("/pt/politica-de-privacidade"),
+    ...SOLUTION_PAGES_PT.map((page) =>
+      route(page.path, page.seoTitle, page.seoDescription, [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_ORIGIN}/pt` },
+            { "@type": "ListItem", position: 2, name: page.navLabel, item: `${SITE_ORIGIN}${page.path}` },
+          ],
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: page.h1,
+          description: page.seoDescription,
+          url: `${SITE_ORIGIN}${page.path}`,
+          provider: {
+            "@type": "Organization",
+            name: "Coompass",
+            url: `${SITE_ORIGIN}/`,
+          },
+          areaServed: "PT",
+          serviceType: page.navLabel,
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: page.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        },
+      ]),
+    ),
+    {
+      ...ptRoute("/pt/obrigado/demonstracao"),
+      robots: "noindex, follow",
+    },
+    {
+      ...ptRoute("/pt/obrigado/contacto"),
+      robots: "noindex, follow",
+    },
+    ...stories.map((story) => route(story.path, story.seoTitle, story.seoDescription)),
+    ...(stories.length > 0 ? [ptRoute("/pt/casos-de-sucesso")] : []),
+    {
+      ...ptRoute("/pt/blog"),
+      robots: "noindex, follow",
+    },
+  ];
+}
 
 function getBlogPostPath(post: Pick<BlogPost, "slug">): string {
   return `/blog/${post.slug}`;
@@ -280,10 +389,16 @@ const reviewCustomerStoryRoutes: PublicRouteSeo[] = [
       ]),
   ...customerStories
     .filter((story) => !isStoryPublic(story))
-    .map((story) => ({
-      ...route(story.path, story.seoTitle, story.seoDescription),
-      robots: "noindex, nofollow",
-    })),
+    .flatMap((story) => [
+      {
+        ...route(story.path, story.seoTitle, story.seoDescription),
+        robots: "noindex, nofollow",
+      },
+      {
+        ...route("/pt/casos-de-sucesso/iseg", "ISEG Civic Scholar Programme | Caso de sucesso Coompass", "Como o ISEG utiliza a Coompass para coordenar o envolvimento social no ensino superior."),
+        robots: "noindex, nofollow",
+      },
+    ]),
 ];
 
 export function normalizePublicPath(pathname: string): string {
@@ -297,7 +412,7 @@ export function getPublicRoute(pathname: string): PublicRouteSeo | undefined {
   const path = normalizePublicPath(pathname);
   const published = publicRoutes.find((entry) => entry.path === path);
   if (published) {
-    return published;
+    return withLanguageAlternates(published);
   }
 
   if (!canReviewUnpublishedContent()) {
@@ -314,7 +429,8 @@ export function getPublicRoute(pathname: string): PublicRouteSeo | undefined {
     };
   }
 
-  return reviewCustomerStoryRoutes.find((entry) => entry.path === path);
+  const review = reviewCustomerStoryRoutes.find((entry) => entry.path === path);
+  return review ? withLanguageAlternates(review) : undefined;
 }
 
 export function getPrerenderPaths(): string[] {

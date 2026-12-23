@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/for-pages/PageLayout";
 import { HelpSidebar } from "@/components/help-center/HelpSidebar";
 import { HelpContent } from "@/components/help-center/HelpContent";
 import { PersonaType } from "@/utils/personaLabels";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
+import { getHelpCopy } from "@/content/helpCopy";
+import { useLocale } from "@/hooks/useLocale";
 
-// Define the necessary types
 export type CategoryType = "getting-started" | "features" | "troubleshooting" | "faq" | "bookmarked" | "guides" | "faqs";
 
 export interface HelpContentProps {
@@ -23,7 +23,7 @@ export interface HelpSidebarProps {
 }
 
 function HelpCenterHero() {
-  const { t } = useTranslation();
+  const copy = getHelpCopy(useLocale());
   return (
     <div
       className="relative w-full h-[60vh] min-h-[400px] flex items-center justify-center"
@@ -37,10 +37,10 @@ function HelpCenterHero() {
       <div className="absolute inset-0 bg-black/40" />
       <div className="relative z-10 text-center text-white px-4">
         <h1 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
-          {t("Help Center")}
+          {copy.title}
         </h1>
         <p className="text-lg md:text-2xl font-light drop-shadow">
-          {t("Find answers and learn how to make the most of Coompass")}
+          {copy.subtitle}
         </p>
       </div>
     </div>
@@ -48,12 +48,11 @@ function HelpCenterHero() {
 }
 
 export default function HelpCenter() {
-  const { t } = useTranslation();
+  const copy = getHelpCopy(useLocale());
   const [activeCategory, setActiveCategory] = useState<string>("getting-started");
   const [activePersona, setActivePersona] = useState<PersonaType>("company");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
-  // Type-safe handlers
   const handleCategoryChange = (category: string) => {
     setActiveCategory(category);
   };
@@ -66,8 +65,8 @@ export default function HelpCenter() {
     <>
       <HelpCenterHero />
       <PageLayout
-        title={t("Help Center")}
-        subtitle={t("Find answers and learn how to make the most of Coompass")}
+        title={copy.title}
+        subtitle={copy.subtitle}
         hideCallToAction={true}
       >
         <div className="relative w-full">

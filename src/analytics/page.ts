@@ -1,4 +1,5 @@
 import type { PageType } from "@/analytics/types";
+import { toEnglishPath } from "@/seo/localeRoutes";
 
 const SENSITIVE_PARAM = /^(email|e-mail|token|password|passwd|code|session|auth|key|secret|phone|name)$/i;
 const CAMPAIGN_PARAM = /^(utm_[a-z0-9_]+|utm_id)$/i;
@@ -40,7 +41,7 @@ export function getSafePageLocation(origin: string, pathname: string, search: st
 }
 
 export function getPageType(pathname: string): PageType {
-  const path = sanitizePathname(pathname);
+  const path = toEnglishPath(sanitizePathname(pathname));
   if (path === "/") return "home";
   if (path === "/about-us") return "about";
   if (path === "/services") return "services";
@@ -57,7 +58,7 @@ export function getPageType(pathname: string): PageType {
 }
 
 export function getPersona(pathname: string): string | undefined {
-  const path = sanitizePathname(pathname);
+  const path = toEnglishPath(sanitizePathname(pathname));
   if (!path.startsWith("/personas/")) return undefined;
   return path.slice("/personas/".length) || undefined;
 }
@@ -69,7 +70,7 @@ export function getArticleSlug(pathname: string): string | undefined {
 }
 
 export function getCustomerStorySlug(pathname: string): string | undefined {
-  const path = sanitizePathname(pathname);
+  const path = toEnglishPath(sanitizePathname(pathname));
   if (!path.startsWith("/customer-stories/")) return undefined;
   return path.slice("/customer-stories/".length) || undefined;
 }

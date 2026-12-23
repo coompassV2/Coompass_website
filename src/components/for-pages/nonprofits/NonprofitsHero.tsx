@@ -1,6 +1,8 @@
-import React from "react";
+import { getForNonprofitsCopy } from "@/content/forPagesCopy";
+import { useLocale } from "@/hooks/useLocale";
 
 export default function NonprofitsHero() {
+  const copy = getForNonprofitsCopy(useLocale());
   return (
     <div
       className="relative w-full h-[60vh] min-h-[400px] flex items-center justify-center"
@@ -14,12 +16,12 @@ export default function NonprofitsHero() {
       <div className="absolute inset-0 bg-black/40" />
       <div className="relative z-10 text-center text-white px-4">
         <h1 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
-          For Nonprofits
+          {copy.heroTitle}
         </h1>
         <p className="text-lg md:text-2xl font-light drop-shadow">
-          Expand your reach and amplify your impact
+          {copy.heroBody}
         </p>
       </div>
     </div>
   );
-} 
+}
