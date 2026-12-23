@@ -64,7 +64,7 @@ export const PT_ROUTE_SEO: Record<string, { title: string; description: string }
   "/pt/blog": {
     title: "Blog | Impacto social e voluntariado empresarial | Coompass",
     description:
-      "Listagem em português dos artigos do arquivo Coompass. Os artigos históricos permanecem no idioma original de publicação.",
+      "Artigos originais em português sobre voluntariado empresarial e impacto social, com o arquivo histórico da Coompass identificado em inglês.",
   },
   "/pt/obrigado/demonstracao": {
     title: "A sua demonstração está marcada. | Coompass",

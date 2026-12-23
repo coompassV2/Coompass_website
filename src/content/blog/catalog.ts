@@ -4,6 +4,70 @@ export type BlogCatalogEntry = Omit<BlogPost, "body"> & { readingTimeMinutes: nu
 
 export const blogCatalog: BlogCatalogEntry[] = [
   {
+    "title": "Como criar um programa de voluntariado empresarial em 2027",
+    "description": "Saiba como criar um programa de voluntariado empresarial, envolver colaboradores, colaborar com organizações sociais e medir os resultados.",
+    "excerpt": "O voluntariado empresarial torna-se mais eficaz quando faz parte da forma como uma empresa opera, em vez de se limitar a um conjunto de ações pontuais.",
+    "slug": "como-criar-programa-voluntariado-empresarial",
+    "author": "Coompass",
+    "authorProfile": "https://coompass.org/about-us",
+    "publishedAt": "2026-12-23",
+    "modifiedAt": "2026-12-23",
+    "category": "corporate-volunteering",
+    "tags": [
+      "Voluntariado empresarial",
+      "Envolvimento dos colaboradores",
+      "Parcerias sociais",
+      "Impacto social"
+    ],
+    "coverImage": "/images/blog/v2/article-001-cover.webp",
+    "coverImageAlt": "Pessoas a organizar roupa e bens doados em conjunto num espaço comunitário",
+    "mediumUrl": "",
+    "mediumId": "",
+    "historical": false,
+    "publicationStatus": "published",
+    "language": "pt",
+    "commercialCta": true,
+    "series": "editorial",
+    "translationOf": "how-to-build-a-corporate-volunteering-programme",
+    "translationId": "article-001",
+    "ogImage": "/images/blog/v2/article-001-og.jpg",
+    "coverImageCaption": "Fotografia ilustrativa. Não representa um cliente ou projeto identificado da Coompass.",
+    "categoryLabel": "Voluntariado empresarial",
+    "readingTimeMinutes": 8
+  },
+  {
+    "title": "How to Build a Corporate Volunteering Programme in 2027",
+    "description": "Build a corporate volunteering programme with practical steps, employee engagement strategies, measurable KPIs and a 90-day action plan.",
+    "excerpt": "Corporate volunteering is most effective when it becomes part of how a company operates, rather than a collection of occasional activities.",
+    "slug": "how-to-build-a-corporate-volunteering-programme",
+    "author": "Coompass",
+    "authorProfile": "https://coompass.org/about-us",
+    "publishedAt": "2026-12-23",
+    "modifiedAt": "2026-12-23",
+    "category": "corporate-volunteering",
+    "tags": [
+      "Corporate Volunteering",
+      "Employee Engagement",
+      "Nonprofit Partnerships",
+      "Social Impact"
+    ],
+    "coverImage": "/images/blog/v2/article-001-cover.webp",
+    "coverImageAlt": "People sorting donated clothes and supplies together in a community workspace",
+    "mediumUrl": "",
+    "mediumId": "",
+    "historical": false,
+    "publicationStatus": "published",
+    "language": "en",
+    "commercialCta": true,
+    "series": "editorial",
+    "translationOf": "",
+    "translationId": "article-001",
+    "ogImage": "/images/blog/v2/article-001-og.jpg",
+    "coverImageCaption": "Illustrative photography. It does not depict a named Coompass customer or project.",
+    "categoryLabel": "Corporate Volunteering",
+    "readingTimeMinutes": 7
+  },
+  {
     "title": "Achieving Sustainable Development Goals: Coompass’s Roadmap",
     "description": "Achieving Sustainable Development Goals: Coompass’s Roadmap At Coompass, we are dedicated to transforming how businesses and organizations tackle sustainability and social impact. Our roadmap",
     "excerpt": "At Coompass, we are dedicated to transforming how businesses and organizations tackle sustainability and social impact. Our roadmap outlines a clear vision for contributing to the global sustainability objectives set by the United Nations S",
@@ -29,6 +93,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 5
   },
   {
@@ -58,6 +127,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": true,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -86,6 +160,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -115,6 +194,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": true,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -144,6 +228,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": true,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -173,6 +262,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": true,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -202,6 +296,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": true,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -231,6 +330,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": true,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -260,6 +364,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": true,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -289,6 +398,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -317,6 +431,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": true,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 5
   },
   {
@@ -346,6 +465,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -375,6 +499,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -403,6 +532,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 5
   },
   {
@@ -432,6 +566,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -461,6 +600,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -490,6 +634,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -519,6 +668,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "Spotlight on Impact",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -547,6 +701,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 5
   },
   {
@@ -575,6 +734,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 6
   },
   {
@@ -603,6 +767,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -631,6 +800,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -659,6 +833,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -687,6 +866,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 5
   },
   {
@@ -715,6 +899,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 6
   },
   {
@@ -743,6 +932,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 2
   },
   {
@@ -771,6 +965,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 5
   },
   {
@@ -799,6 +998,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 2
   },
   {
@@ -827,6 +1031,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -855,6 +1064,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -883,6 +1097,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -911,6 +1130,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -939,6 +1163,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -967,6 +1196,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -996,6 +1230,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -1024,6 +1263,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -1052,6 +1296,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 2
   },
   {
@@ -1080,6 +1329,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -1108,6 +1362,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   },
   {
@@ -1136,6 +1395,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -1164,6 +1428,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 4
   },
   {
@@ -1192,6 +1461,11 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "language": "en",
     "commercialCta": false,
     "series": "",
+    "translationOf": "",
+    "translationId": "",
+    "ogImage": "",
+    "coverImageCaption": "",
+    "categoryLabel": "",
     "readingTimeMinutes": 3
   }
 ];

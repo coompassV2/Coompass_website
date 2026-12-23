@@ -52,6 +52,7 @@ const requiredPortuguesePaths = [
   "/pt/solucoes/voluntariado-empresarial",
   "/pt/casos-de-sucesso/brisa",
   "/pt/blog",
+  "/pt/blog/como-criar-programa-voluntariado-empresarial",
 ];
 if (requiredPortuguesePaths.some((path) => !publicPaths.includes(path))) {
   throw new Error("Expected Portuguese routes to be prerendered.");
@@ -59,6 +60,9 @@ if (requiredPortuguesePaths.some((path) => !publicPaths.includes(path))) {
 const articlePaths = publicPaths.filter((path) => path.startsWith("/blog/"));
 if (articlePaths.length === 0) {
   throw new Error("Expected published blog article paths to be prerendered.");
+}
+if (!publicPaths.includes("/blog/how-to-build-a-corporate-volunteering-programme")) {
+  throw new Error("Expected the English Article 001 path to be prerendered.");
 }
 if (publicPaths.includes("/customer-stories/iseg") && process.env.VERCEL_ENV === "production") {
   throw new Error("ISEG must remain unpublished in production prerendering.");
@@ -105,7 +109,6 @@ for (const routePath of publicPaths) {
   }
   if (
     (routePath === "/pt" || routePath.startsWith("/pt/")) &&
-    routePath !== "/pt/blog" &&
     !routePath.startsWith("/pt/obrigado") &&
     routePath !== "/pt/casos-de-sucesso/iseg" &&
     !document.includes('hreflang="pt-PT"') &&
@@ -135,7 +138,6 @@ const sitemapExcluded = new Set([
   "/thank-you/contact",
   "/pt/obrigado/demonstracao",
   "/pt/obrigado/contacto",
-  "/pt/blog",
 ]);
 const sitemapPaths = publicPaths.filter((path) => !sitemapExcluded.has(path));
 const localePairs = [
@@ -162,6 +164,8 @@ const localePairs = [
   ["/help-center", "/pt/centro-de-ajuda"],
   ["/terms-conditions", "/pt/termos-e-condicoes"],
   ["/privacy-policy", "/pt/politica-de-privacidade"],
+  ["/blog", "/pt/blog"],
+  ["/blog/how-to-build-a-corporate-volunteering-programme", "/pt/blog/como-criar-programa-voluntariado-empresarial"],
 ];
 const pairByPath = new Map(localePairs.flatMap(([en, pt]) => [[en, { en, pt }], [pt, { en, pt }]]));
 

@@ -6,6 +6,7 @@ import { customerStories, getPublishedCustomerStories, isStoryPublic } from "@/c
 import { blogCatalog, type BlogCatalogEntry } from "@/content/blog/catalog";
 import { SOLUTION_PAGES } from "@/content/solutionPages";
 import { SOLUTION_PAGES_PT } from "@/content/solutionPages.pt";
+import { ARTICLE_001_FAQS, ARTICLE_001_ID } from "@/content/blog/article001";
 import type { BlogPost } from "@/content/blog/types";
 import { getLocaleRoutePair } from "@/seo/localeRoutes";
 import { PT_ROUTE_SEO } from "@/seo/ptSeo";
@@ -209,7 +210,9 @@ export const publicRoutes: PublicRouteSeo[] = [
     "Blog | Social Impact Management Insights | Coompass",
     "Articles on corporate volunteering, social impact, ESG, nonprofit partnerships and Coompass news.",
   ),
-  ...blogCatalog.filter((post) => post.publicationStatus === "published").map(blogRoute),
+  ...blogCatalog
+    .filter((post) => post.publicationStatus === "published" && post.language !== "pt" && post.language !== "pt-PT")
+    .map(blogRoute),
   ...buildPortugueseRoutes(),
 ];
 
@@ -219,7 +222,7 @@ function canonicalFor(path: string): string {
 
 function withLanguageAlternates(entry: PublicRouteSeo): PublicRouteSeo {
   const pair = getLocaleRoutePair(entry.path);
-  const htmlLang = entry.path === "/pt" || entry.path.startsWith("/pt/") ? "pt-PT" : entry.language === "pt" ? "pt-PT" : "en";
+  const htmlLang = entry.path === "/pt" || entry.path.startsWith("/pt/") ? "pt-PT" : entry.language === "pt" || entry.language === "pt-PT" ? "pt-PT" : "en";
   if (!pair?.translated) {
     return { ...entry, htmlLang, language: entry.language ?? (htmlLang === "pt-PT" ? "pt" : "en") };
   }
@@ -309,21 +312,27 @@ function buildPortugueseRoutes(): PublicRouteSeo[] {
     },
     ...stories.map((story) => route(story.path, story.seoTitle, story.seoDescription)),
     ...(stories.length > 0 ? [ptRoute("/pt/casos-de-sucesso")] : []),
-    {
-      ...ptRoute("/pt/blog"),
-      robots: "noindex, follow",
-    },
+    ptRoute("/pt/blog"),
+    ...blogCatalog
+      .filter(
+        (post) =>
+          post.publicationStatus === "published" && (post.language === "pt" || post.language === "pt-PT"),
+      )
+      .map(blogRoute),
   ];
 }
 
-function getBlogPostPath(post: Pick<BlogPost, "slug">): string {
-  return `/blog/${post.slug}`;
+function getBlogPostPath(post: Pick<BlogPost, "slug" | "language">): string {
+  return post.language === "pt" || post.language === "pt-PT" ? `/pt/blog/${post.slug}` : `/blog/${post.slug}`;
 }
 
 function blogRoute(post: BlogCatalogEntry): PublicRouteSeo {
   const path = getBlogPostPath(post);
   const canonical = `${SITE_ORIGIN}${path}`;
-  const image = post.coverImage ? `${SITE_ORIGIN}${post.coverImage}` : OG_IMAGE_URL;
+  const imagePath = post.ogImage || post.coverImage;
+  const image = imagePath ? `${SITE_ORIGIN}${imagePath}` : OG_IMAGE_URL;
+  const portuguese = post.language === "pt" || post.language === "pt-PT";
+  const faqs = post.translationId === ARTICLE_001_ID ? (portuguese ? ARTICLE_001_FAQS.pt : ARTICLE_001_FAQS.en) : [];
   return {
     path,
     title: `${post.title} | Coompass`,
@@ -334,7 +343,7 @@ function blogRoute(post: BlogCatalogEntry): PublicRouteSeo {
     publishedTime: post.publishedAt,
     modifiedTime: post.modifiedAt,
     author: post.author,
-    language: post.language,
+    language: portuguese ? "pt" : post.language,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -343,7 +352,7 @@ function blogRoute(post: BlogCatalogEntry): PublicRouteSeo {
         description: post.description,
         datePublished: post.publishedAt,
         dateModified: post.modifiedAt,
-        inLanguage: post.language,
+        inLanguage: portuguese ? "pt-PT" : post.language,
         mainEntityOfPage: canonical,
         image,
         author: {
@@ -365,11 +374,27 @@ function blogRoute(post: BlogCatalogEntry): PublicRouteSeo {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
-          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_ORIGIN}/blog` },
+          { "@type": "ListItem", position: 1, name: portuguese ? "Início" : "Home", item: portuguese ? `${SITE_ORIGIN}/pt` : `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: portuguese ? `${SITE_ORIGIN}/pt/blog` : `${SITE_ORIGIN}/blog` },
           { "@type": "ListItem", position: 3, name: post.title, item: canonical },
         ],
       },
+      ...(faqs.length
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

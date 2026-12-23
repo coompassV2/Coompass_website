@@ -121,6 +121,7 @@ export function AppTree() {
           <Route path="/pt/casos-de-sucesso/iseg" element={<CustomerStoryDetail slug="iseg" />} />
           <Route path="/pt/casos-de-sucesso/grace" element={<CustomerStoryDetail slug="grace" />} />
           <Route path="/pt/blog" element={<BlogRoute />} />
+          <Route path="/pt/blog/:slug" element={<BlogArticleRoute />} />
           <Route path="/pt/termos-e-condicoes" element={<TermsConditions />} />
           <Route path="/pt/politica-de-privacidade" element={<PrivacyPolicy />} />
           <Route path="/pt/solucoes/voluntariado-empresarial" element={<SolutionLandingPage slug="corporate-volunteering" />} />

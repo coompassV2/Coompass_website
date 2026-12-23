@@ -27,8 +27,17 @@ export function getPublishedBlogPosts(): BlogPost[] {
   return allPosts.filter(isPostPublic);
 }
 
-export function getBlogPostBySlug(slug: string): BlogPost | undefined {
-  const post = allPosts.find((entry) => entry.slug === slug);
+function isPortuguesePost(post: Pick<BlogPost, "language">): boolean {
+  return post.language === "pt" || post.language === "pt-PT";
+}
+
+export function getBlogPostBySlug(slug: string, language?: string): BlogPost | undefined {
+  const post = allPosts.find((entry) => {
+    if (entry.slug !== slug) return false;
+    if (!language) return true;
+    if (language === "pt" || language === "pt-PT") return isPortuguesePost(entry);
+    return !isPortuguesePost(entry);
+  });
   if (!post) return undefined;
   if (isPostPublic(post) || canReviewUnpublishedContent()) {
     return post;
@@ -38,7 +47,7 @@ export function getBlogPostBySlug(slug: string): BlogPost | undefined {
 
 export function getRelatedPosts(post: BlogPost, limit = 3): BlogPost[] {
   return getVisibleBlogPosts()
-    .filter((entry) => entry.slug !== post.slug)
+    .filter((entry) => entry.slug !== post.slug && isPortuguesePost(entry) === isPortuguesePost(post))
     .sort((a, b) => {
       const categoryScore = Number(b.category === post.category) - Number(a.category === post.category);
       if (categoryScore !== 0) return categoryScore;
@@ -51,6 +60,13 @@ export function getPostReadingTime(post: BlogPost): number {
   return readingTimeMinutes(post.body);
 }
 
-export function getBlogPostPath(post: BlogPost): string {
-  return `/blog/${post.slug}`;
+export function getBlogPostPath(post: Pick<BlogPost, "slug" | "language">): string {
+  return isPortuguesePost(post) ? `/pt/blog/${post.slug}` : `/blog/${post.slug}`;
+}
+
+export function getBlogPostTranslation(post: BlogPost): BlogPost | undefined {
+  if (!post.translationId) return undefined;
+  return getVisibleBlogPosts().find(
+    (entry) => entry.translationId === post.translationId && entry.slug !== post.slug,
+  );
 }

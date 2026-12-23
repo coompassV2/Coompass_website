@@ -39,7 +39,8 @@ Its website also presents solutions for nonprofits, universities and schools, mu
 ## Blog
 
 - [Coompass Blog](https://coompass.org/blog): Articles on social impact management, corporate volunteering, ESG, nonprofit partnerships and company news.
-- [RSS feed](https://coompass.org/rss.xml): Machine-readable feed of published articles.
+- [How to Build a Corporate Volunteering Programme in 2027](https://coompass.org/blog/how-to-build-a-corporate-volunteering-programme): Practical steps, measurement framework and a 90-day plan for employer-supported volunteering.
+- [RSS feed](https://coompass.org/rss.xml): Machine-readable feed of published English articles.
 - Historical Medium articles are republished in the Coompass archive with their original publication dates.
 
 ## Additional Resources
@@ -73,8 +74,10 @@ These pages present the same Coompass platform in European Portuguese for the Po
 - [Centro de ajuda](https://coompass.org/pt/centro-de-ajuda): Informação de apoio e contactos.
 - [Política de privacidade](https://coompass.org/pt/politica-de-privacidade): Informação sobre privacidade e tratamento de dados.
 - [Termos e condições](https://coompass.org/pt/termos-e-condicoes): Termos do website e do serviço.
+- [Blog em português](https://coompass.org/pt/blog): Artigos originais em português e arquivo histórico em inglês, identificado em separado.
+- [Como criar um programa de voluntariado empresarial em 2027](https://coompass.org/pt/blog/como-criar-programa-voluntariado-empresarial): Passos práticos, indicadores e plano de 90 dias para voluntariado empresarial.
 
-Historical blog articles remain at their original English URLs. The Portuguese blog listing at https://coompass.org/pt/blog is an interface listing of those articles.
+Historical English blog articles remain at their original URLs.
 
 ## Contact
 
@@ -82,3 +85,4 @@ Historical blog articles remain at their original English URLs. The Portuguese b
 - Email: hello@coompass.org
 - Book a demo: https://cal.com/coompass/30min
 - Marcar demonstração: https://cal.com/coompass/30min
+- Product video: https://coompass.org/videos/marketing/v1/coompass-demo.mp4 (first-party product demonstration, distinct from the Cal.com booking page)

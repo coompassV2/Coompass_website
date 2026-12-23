@@ -78,6 +78,10 @@ export function parseMarkdownPost(raw: string): BlogPost {
     commercialCta: Boolean(fields.commercialCta),
     series: fields.series ? String(fields.series) : undefined,
     translationOf: fields.translationOf ? String(fields.translationOf) : undefined,
+    translationId: fields.translationId ? String(fields.translationId) : undefined,
+    ogImage: fields.ogImage ? String(fields.ogImage) : undefined,
+    coverImageCaption: fields.coverImageCaption ? String(fields.coverImageCaption) : undefined,
+    categoryLabel: fields.categoryLabel ? String(fields.categoryLabel) : undefined,
   };
 }
 

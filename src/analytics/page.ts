@@ -49,8 +49,9 @@ export function getPageType(pathname: string): PageType {
   if (path.startsWith("/personas/")) return "persona";
   if (path === "/customer-stories") return "customer_stories";
   if (path.startsWith("/customer-stories/")) return "customer_story";
-  if (path === "/blog") return "blog_index";
-  if (path.startsWith("/blog/")) return "blog_article";
+  const rawPath = sanitizePathname(pathname);
+  if (path === "/blog" || rawPath === "/pt/blog") return "blog_index";
+  if (path.startsWith("/blog/") || rawPath.startsWith("/pt/blog/")) return "blog_article";
   if (path === "/help-center") return "help";
   if (path === "/privacy-policy" || path === "/terms-conditions") return "legal";
   if (path === "/thank-you/demo" || path === "/thank-you/contact") return "thank_you";
@@ -65,6 +66,7 @@ export function getPersona(pathname: string): string | undefined {
 
 export function getArticleSlug(pathname: string): string | undefined {
   const path = sanitizePathname(pathname);
+  if (path.startsWith("/pt/blog/")) return path.slice("/pt/blog/".length) || undefined;
   if (!path.startsWith("/blog/")) return undefined;
   return path.slice("/blog/".length) || undefined;
 }
