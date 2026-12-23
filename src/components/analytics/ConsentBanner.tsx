@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { grantAnalyticsConsent, denyAnalyticsConsent } from "@/analytics/consent";
 
 type ConsentBannerProps = {
@@ -5,6 +6,22 @@ type ConsentBannerProps = {
 };
 
 export function ConsentBanner({ onDecision }: ConsentBannerProps) {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const decide = async (choice: "granted" | "denied") => {
+    if (pending) return;
+    setPending(true);
+    setError(null);
+    const recorded = choice === "granted" ? await grantAnalyticsConsent() : await denyAnalyticsConsent();
+    setPending(false);
+    if (choice === "granted" && !recorded) {
+      setError("Analytics stayed off because the consent choice could not be recorded. Please try again.");
+      return;
+    }
+    onDecision();
+  };
+
   return (
     <div
       className="fixed inset-x-0 bottom-0 z-[80] p-4"
@@ -18,29 +35,33 @@ export function ConsentBanner({ onDecision }: ConsentBannerProps) {
           Analytics cookies
         </h2>
         <p id="consent-banner-copy" className="mt-2 text-sm leading-relaxed text-slate-600">
-          Optional Google Analytics cookies help us understand how coompass.org is used. They stay off until you accept.
-          Advertising and personalization stay off. Your choice is stored in this browser. You can change it later in Cookie settings.{" "}
+          Optional Google Analytics cookies help us understand how coompass.org is used. They stay off until you accept
+          and that choice has been recorded. Advertising and personalization stay off. A random consent identifier, your
+          choice, the time of the choice and the consent policy version are stored in this browser and on a private
+          Coompass record. We ask again after six months, or if the consent policy changes. You can change it later in
+          Cookie settings.{" "}
           <a href="/privacy-policy" className="text-[#0f5f4d] underline">
             Privacy Policy
           </a>
         </p>
+        {error ? <p className="mt-2 text-sm text-slate-700">{error}</p> : null}
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <button
             type="button"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
+            disabled={pending}
+            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition hover:bg-slate-50 disabled:opacity-60"
             onClick={() => {
-              denyAnalyticsConsent();
-              onDecision();
+              void decide("denied");
             }}
           >
             Reject analytics
           </button>
           <button
             type="button"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
+            disabled={pending}
+            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition hover:bg-slate-50 disabled:opacity-60"
             onClick={() => {
-              grantAnalyticsConsent();
-              onDecision();
+              void decide("granted");
             }}
           >
             Accept analytics

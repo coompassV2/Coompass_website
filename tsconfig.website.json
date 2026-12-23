@@ -7,6 +7,7 @@
     "src/analytics/consent.ts",
     "src/analytics/gtag.ts",
     "src/analytics/page.ts",
+    "src/analytics/record.ts",
     "src/analytics/track.ts",
     "src/analytics/types.ts",
     "src/components/analytics/ConsentBanner.tsx",

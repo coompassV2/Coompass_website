@@ -1,6 +1,11 @@
-const CONSENT_STORAGE_KEY = "coompass_consent_v1";
+const CONSENT_STORAGE_KEY = "coompass_consent_v2";
+const LEGACY_CONSENT_STORAGE_KEY = "coompass_consent_v1";
 const TEST_STORAGE_KEY = "coompass_analytics_test";
 const TEST_QUERY_PARAM = "analytics_test";
+
+export const CONSENT_POLICY_VERSION = "2026-12-23-2";
+export const CONSENT_RENEWAL_MONTHS = 6;
+export const CONSENT_HISTORY_LIMIT = 12;
 
 export const PRODUCTION_HOSTS = new Set(["coompass.org", "www.coompass.org"]);
 
@@ -51,6 +56,10 @@ export function canUseAnalytics(): boolean {
 
 export function getConsentStorageKey(): string {
   return CONSENT_STORAGE_KEY;
+}
+
+export function getLegacyConsentStorageKey(): string {
+  return LEGACY_CONSENT_STORAGE_KEY;
 }
 
 export function isDebugAnalytics(): boolean {

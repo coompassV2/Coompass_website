@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { canUseAnalytics, isBrowser } from "@/analytics/config";
 import { startClickTracking } from "@/analytics/clicks";
-import { denyAnalyticsConsent, readConsentPreference, subscribeConsent } from "@/analytics/consent";
+import {
+  ensureGrantedConsentRecorded,
+  hasRecordedAnalyticsConsent,
+  readConsentPreference,
+  subscribeConsent,
+} from "@/analytics/consent";
 import { applySanitizedPageContext, disableGoogleAnalytics, enableGoogleAnalytics } from "@/analytics/gtag";
 import { resetAnalyticsTrackingState, trackPageView } from "@/analytics/track";
 import { ConsentBanner } from "@/components/analytics/ConsentBanner";
@@ -11,14 +16,30 @@ export function GoogleAnalytics() {
   const location = useLocation();
   const [ready, setReady] = useState(false);
   const [consent, setConsent] = useState<"granted" | "denied" | null>(null);
+  const [recordedGrant, setRecordedGrant] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
     if (!isBrowser()) return;
-    setConsent(readConsentPreference());
-    setReady(true);
+    const preference = readConsentPreference();
+    setConsent(preference);
+    if (preference !== "granted") {
+      disableGoogleAnalytics();
+      setRecordedGrant(false);
+      setReady(true);
+    } else {
+      void ensureGrantedConsentRecorded().then((recorded) => {
+        setRecordedGrant(recorded);
+        if (!recorded) {
+          disableGoogleAnalytics();
+          setConsent(null);
+        }
+        setReady(true);
+      });
+    }
     return subscribeConsent((preference) => {
       setConsent(preference);
+      setRecordedGrant(preference === "granted" && hasRecordedAnalyticsConsent());
       setSettingsOpen(false);
     });
   }, []);
@@ -37,7 +58,7 @@ export function GoogleAnalytics() {
   useEffect(() => {
     if (!ready || !canUseAnalytics()) return;
 
-    if (consent !== "granted") {
+    if (consent !== "granted" || !recordedGrant) {
       disableGoogleAnalytics();
       resetAnalyticsTrackingState();
       return;
@@ -54,7 +75,7 @@ export function GoogleAnalytics() {
     return () => {
       cancelled = true;
     };
-  }, [consent, location.pathname, location.search, ready]);
+  }, [consent, recordedGrant, location.pathname, location.search, ready]);
 
   if (!ready || !canUseAnalytics()) return null;
 
@@ -65,9 +86,6 @@ export function GoogleAnalytics() {
     <ConsentBanner
       onDecision={() => {
         setSettingsOpen(false);
-        if (readConsentPreference() !== "granted") {
-          denyAnalyticsConsent();
-        }
       }}
     />
   );
