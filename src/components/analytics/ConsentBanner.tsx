@@ -19,7 +19,8 @@ export function ConsentBanner({ onDecision }: ConsentBannerProps) {
         </h2>
         <p id="consent-banner-copy" className="mt-2 text-sm leading-relaxed text-slate-600">
           Optional Google Analytics cookies help us understand how coompass.org is used. They stay off until you accept.
-          Advertising and personalization stay off. Your choice is stored in this browser. You can change it later in Cookie settings.{" "}
+          Advertising and personalization stay off. Your choice, the time of the choice and the consent policy version are stored in this browser.
+          We ask again after six months, or if the consent policy changes. You can change it later in Cookie settings.{" "}
           <a href="/privacy-policy" className="text-[#0f5f4d] underline">
             Privacy Policy
           </a>

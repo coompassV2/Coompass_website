@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
           <div className="mb-6 mt-16">
             <h1 className="text-2xl font-bold mb-3">Privacy Policy</h1>
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-3 inline-block">
-              <p className="text-sm text-gray-600">Last Updated: December 22, 2026</p>
+              <p className="text-sm text-gray-600">Last Updated: December 23, 2026</p>
             </div>
           </div>
 
@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
               <p>When you browse coompass.org, the following may be processed:</p>
               <ul>
                 <li>Technical data needed to deliver the website, such as IP address, browser type, requested URL and timestamps, processed by the hosting provider.</li>
-                <li>If analytics is enabled, your analytics consent choice, stored in this browser.</li>
+                <li>If analytics is enabled, your analytics consent choice, the time of that choice and the consent policy version, stored in this browser.</li>
                 <li>If analytics is enabled and you accept it, usage data collected through Google Analytics 4, as described below.</li>
                 <li>If you contact us by email, the information you choose to send.</li>
               </ul>
@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
                   Delivering and securing the public website, including technical request data processed by the hosting provider. Legal basis: legitimate interests in operating a secure public website, and providing the website you request.
                 </li>
                 <li>
-                  Remembering language preference and display preference in this browser, and, if analytics is enabled, your analytics choice. Legal basis: providing the website functions you use, and keeping a record of the analytics choice you made.
+                  Remembering language preference and display preference in this browser, and, if analytics is enabled, your analytics choice, timestamp and consent policy version. Legal basis: providing the website functions you use, and keeping a record of the analytics choice you made.
                 </li>
                 <li>
                   Optional website analytics with Google Analytics 4, when that measurement is enabled. Legal basis: your prior consent. Storage of analytics cookies and the related measurement take place only after you accept. You may refuse or withdraw consent without losing access to the website.
@@ -70,7 +70,7 @@ export default function PrivacyPolicy() {
               <p>The public website uses the following storage:</p>
               <ul>
                 <li>
-                  <strong>coompass_consent_v1</strong> in local storage. Stores whether analytics was accepted or rejected, and the time of that choice. It remains until you change the choice or clear browser storage.
+                  <strong>coompass_consent_v2</strong> in local storage. Stores whether analytics was accepted or rejected, the time of that choice, the consent policy version, and a short history of later changes in this browser. The record does not include your name, email address, IP address or a browser fingerprint. A stored choice is used for up to six months. After that, or after a material change to this consent policy, the website asks for a fresh choice. This six-month renewal is an internal Coompass policy. The record remains until you change the choice, it is replaced after renewal, or you clear browser storage.
                 </li>
                 <li>
                   <strong>theme</strong> in local storage. Stores the light or dark display preference. It remains until you change it or clear browser storage.
@@ -106,7 +106,7 @@ export default function PrivacyPolicy() {
                 After consent, Google Analytics may still receive technical information needed to process an event, such as browser type and approximate country or region derived from IP address. Google states that it does not log or store IP addresses from EU users in Google Analytics.
               </p>
               <p>
-                You can reject analytics in the cookie banner, or change your choice later through Cookie settings in the footer, when the consent banner is shown. Withdrawal stops further analytics collection from this browser and removes the Google Analytics cookies that the website can delete. The consent record currently stored by the website is the preference and timestamp in your browser. It is not copied to a Coompass server.
+                You can reject analytics in the cookie banner, or change your choice later through Cookie settings in the footer, when the consent banner is shown. Withdrawal stops further analytics collection from this browser and removes the Google Analytics cookies that the website can delete. The consent record stored by the website is the preference, timestamp, consent policy version and a short local history in your browser. It is not copied to a Coompass server. The website does not collect names, email addresses, IP addresses or browser fingerprints for that consent record.
               </p>
 
               <h2 className="text-xl font-semibold mt-8">6. Recipients and external services</h2>
@@ -196,7 +196,7 @@ export default function PrivacyPolicy() {
                 </a>
               </p>
 
-              <p className="mt-8 text-sm text-gray-500">Last Updated: December 22, 2026</p>
+              <p className="mt-8 text-sm text-gray-500">Last Updated: December 23, 2026</p>
             </CardContent>
           </Card>
         </div>

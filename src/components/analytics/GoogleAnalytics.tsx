@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { canUseAnalytics, isBrowser } from "@/analytics/config";
 import { startClickTracking } from "@/analytics/clicks";
-import { denyAnalyticsConsent, readConsentPreference, subscribeConsent } from "@/analytics/consent";
+import { readConsentPreference, subscribeConsent } from "@/analytics/consent";
 import { applySanitizedPageContext, disableGoogleAnalytics, enableGoogleAnalytics } from "@/analytics/gtag";
 import { resetAnalyticsTrackingState, trackPageView } from "@/analytics/track";
 import { ConsentBanner } from "@/components/analytics/ConsentBanner";
@@ -17,6 +17,9 @@ export function GoogleAnalytics() {
     if (!isBrowser()) return;
     setConsent(readConsentPreference());
     setReady(true);
+    if (readConsentPreference() !== "granted") {
+      disableGoogleAnalytics();
+    }
     return subscribeConsent((preference) => {
       setConsent(preference);
       setSettingsOpen(false);
@@ -65,9 +68,6 @@ export function GoogleAnalytics() {
     <ConsentBanner
       onDecision={() => {
         setSettingsOpen(false);
-        if (readConsentPreference() !== "granted") {
-          denyAnalyticsConsent();
-        }
       }}
     />
   );

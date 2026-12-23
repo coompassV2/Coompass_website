@@ -41,7 +41,15 @@ export type AnalyticsParams = {
 
 export type ConsentPreference = "granted" | "denied";
 
+export type ConsentHistoryEntry = {
+  analytics: ConsentPreference;
+  updatedAt: string;
+  policyVersion: string;
+};
+
 export type StoredConsent = {
   analytics: ConsentPreference;
   updatedAt: string;
+  policyVersion: string;
+  history: ConsentHistoryEntry[];
 };
