@@ -10,7 +10,7 @@
     "lint": "node node_modules/eslint/bin/eslint.js .",
     "preview": "node ./node_modules/vite/bin/vite.js preview",
     "typecheck": "tsc -p tsconfig.website.json --noEmit",
-    "check": "npm run typecheck && npm run build"
+    "check": "npm run typecheck && node scripts/check-ask-ai.mjs && npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

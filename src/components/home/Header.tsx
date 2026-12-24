@@ -31,7 +31,10 @@ import { useLocale } from "@/hooks/useLocale";
 import { getUiCopy, NAV_BLURBS, NAV_LABELS } from "@/content/uiCopy";
 import { localizePath } from "@/seo/localeRoutes";
 import { trackEvent } from "@/analytics/track";
-import { AskAiHeaderButton, AskAiMobileSection } from "@/components/ask-ai/AskAiExperience";
+import { AskAiHeaderButton, AskAiMobileSection, AskAiPanel } from "@/components/ask-ai/AskAiExperience";
+import { useAskAiActions } from "@/components/ask-ai/useAskAiActions";
+import { eventParams } from "@/ask-ai/handoff";
+import { getResearchPrompts } from "@/ask-ai/prompts";
 
 const CALENDLY_URL = "https://cal.com/coompass/30min";
 const FOUNDER_PHOTO = "/images/marketing/v1/pedro-lisbon.jpg";
@@ -109,7 +112,7 @@ interface HeaderProps {
   variant?: "dark" | "light";
 }
 
-type MenuId = "solutions" | "company" | null;
+type MenuId = "solutions" | "company" | "ask-ai" | null;
 
 export function Header({ variant = "dark" }: HeaderProps) {
   const navigate = useNavigate();
@@ -123,6 +126,9 @@ export function Header({ variant = "dark" }: HeaderProps) {
   const [demoOpen, setDemoOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<number>();
+  const askAiActions = useAskAiActions("header");
+  const askAiPreviewOpen = useRef(false);
+  askAiPreviewOpen.current = askAiActions.previewOpen;
 
   const commercialLinks = [
     { label: labels.corporateVolunteering, blurb: blurbs.corporateVolunteering, path: localizePath("/solutions/corporate-volunteering", locale), icon: Users },
@@ -154,10 +160,18 @@ export function Header({ variant = "dark" }: HeaderProps) {
     const onPointerDown = (event: MouseEvent) => {
       if (!headerRef.current?.contains(event.target as Node)) {
         setOpenMenu(null);
+        askAiActions.setPreviewOpen(false);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenMenu(null);
+      if (event.key === "Escape") {
+        if (askAiPreviewOpen.current) {
+          askAiActions.setPreviewOpen(false);
+          return;
+        }
+        setOpenMenu(null);
+        askAiActions.setPreviewOpen(false);
+      }
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -172,6 +186,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
     window.scrollTo(0, 0);
     setMobileOpen(false);
     setOpenMenu(null);
+    askAiActions.setPreviewOpen(false);
   };
 
   const openDemoVideo = () => {
@@ -198,12 +213,23 @@ export function Header({ variant = "dark" }: HeaderProps) {
 
   const openDesktopMenu = (menu: Exclude<MenuId, null>) => {
     window.clearTimeout(closeTimer.current);
+    if (menu === "ask-ai" && openMenu !== "ask-ai") {
+      const prompt = getResearchPrompts(locale).full;
+      trackEvent("ask_ai_menu_open", {
+        ...eventParams("header", locale, prompt),
+        cta_id: "header:ask_ai_menu_open",
+      });
+    }
     setOpenMenu(menu);
+    if (menu !== "ask-ai") askAiActions.setPreviewOpen(false);
   };
 
   const scheduleCloseMenu = () => {
     window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setOpenMenu(null), 140);
+    closeTimer.current = window.setTimeout(() => {
+      setOpenMenu(null);
+      askAiActions.setPreviewOpen(false);
+    }, 140);
   };
 
   const isLight = variant === "light";
@@ -300,7 +326,17 @@ export function Header({ variant = "dark" }: HeaderProps) {
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
           <LanguageSelector variant={isLight ? "light" : "dark"} />
-          <AskAiHeaderButton isLight={isLight} />
+          <div
+            className="relative hidden lg:block"
+            onMouseEnter={() => openDesktopMenu("ask-ai")}
+            onMouseLeave={scheduleCloseMenu}
+          >
+            <AskAiHeaderButton
+              isLight={isLight}
+              open={openMenu === "ask-ai"}
+              onOpenChange={() => openDesktopMenu("ask-ai")}
+            />
+          </div>
           <a
             href={CALENDLY_URL}
             target="_blank"
@@ -405,8 +441,12 @@ export function Header({ variant = "dark" }: HeaderProps) {
 
       <div
         className={`absolute inset-x-0 top-full hidden justify-center px-4 pb-4 lg:flex ${openMenu ? "" : "pointer-events-none"}`}
-        onMouseEnter={() => openMenu && openDesktopMenu(openMenu)}
-        onMouseLeave={scheduleCloseMenu}
+        onMouseEnter={() => {
+          if (openMenu) openDesktopMenu(openMenu);
+        }}
+        onMouseLeave={() => {
+          if (openMenu) scheduleCloseMenu();
+        }}
       >
         <div
           className={`w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition duration-200 ${
@@ -414,6 +454,14 @@ export function Header({ variant = "dark" }: HeaderProps) {
           }`}
           aria-hidden={!openMenu}
         >
+          <div className={openMenu === "ask-ai" ? "" : "hidden"}>
+            <AskAiPanel
+              placement="header"
+              tone="light"
+              layout="mega"
+              actions={askAiActions}
+            />
+          </div>
           <div className={openMenu === "company" ? "" : "hidden"}>
             <div className="grid gap-1 p-3 sm:grid-cols-3">
               {companyLinks.map((item) => (
@@ -435,7 +483,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
               <WatchDemoCard {...watchDemoCardProps} />
             </div>
           </div>
-          <div className={openMenu === "company" ? "hidden" : ""}>
+          <div className={openMenu === "solutions" ? "" : "hidden"}>
             <div className="grid gap-2 p-3 md:grid-cols-2">
               <div>
                 <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-emerald-700">{copy.useCases}</p>

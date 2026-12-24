@@ -39,6 +39,10 @@ assert.match(uiSrc, /Pergunte à IA/);
 assert.match(uiSrc, /ChatGPT may send the shorter prompt immediately/);
 assert.match(uiSrc, /O ChatGPT pode enviar o prompt mais curto/);
 assert.match(uiSrc, /Prompt de pesquisa copiado/);
+assert.match(uiSrc, /askAiCopied: "Copied"/);
+assert.match(uiSrc, /askAiCopied: "Copiado"/);
+assert.match(uiSrc, /askAiBack: "Back"/);
+assert.match(uiSrc, /askAiBack: "Voltar"/);
 
 const searchEn =
   "Coompass social impact management and corporate volunteering software: product capabilities, customer implementations, pricing, reporting and limitations. Research https://coompass.org/ and independent sources.";
