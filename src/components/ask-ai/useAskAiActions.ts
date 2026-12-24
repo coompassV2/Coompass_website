@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { trackEvent } from "@/analytics/track";
 import { copyText, destinationFor, eventParams, openExternal, promptForProvider } from "@/ask-ai/handoff";
 import { getResearchPrompts } from "@/ask-ai/prompts";
@@ -10,13 +10,22 @@ export function useAskAiActions(placement: AskAiPlacement, onPreviewOpen?: () =>
   const locale = useLocale();
   const copy = getUiCopy(locale);
   const [status, setStatus] = useState("");
-  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewOpen, setPreviewOpenState] = useState(false);
   const [manualCopy, setManualCopy] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied || previewOpen) return;
+    const timeoutId = window.setTimeout(() => setCopied(false), 3000);
+    return () => window.clearTimeout(timeoutId);
+  }, [copied, previewOpen]);
 
   const copyFullPrompt = async (fromPreview: boolean) => {
     const prompt = getResearchPrompts(locale).full;
-    const copied = await copyText(prompt.text);
-    if (copied) {
+    const didCopy = await copyText(prompt.text);
+    if (didCopy) {
+      setCopied(true);
+      setManualCopy(false);
       setStatus(copy.askAiCopySuccess);
       trackEvent("ask_ai_prompt_copy", {
         ...eventParams(fromPreview ? "prompt_preview" : placement, locale, prompt),
@@ -24,10 +33,11 @@ export function useAskAiActions(placement: AskAiPlacement, onPreviewOpen?: () =>
       });
       return true;
     }
+    setCopied(false);
     setStatus(copy.askAiCopyFailure);
     setManualCopy(true);
     onPreviewOpen?.();
-    setPreviewOpen(true);
+    setPreviewOpenState(true);
     return false;
   };
 
@@ -41,8 +51,10 @@ export function useAskAiActions(placement: AskAiPlacement, onPreviewOpen?: () =>
 
     if (provider.handoffMethod === "clipboard") {
       openExternal(destination);
-      const copied = await copyText(prompt.text);
-      if (copied) {
+      const didCopy = await copyText(prompt.text);
+      if (didCopy) {
+        setCopied(true);
+        setManualCopy(false);
         setStatus(copy.askAiCopySuccess);
         trackEvent("ask_ai_prompt_copy", {
           ...eventParams(placement, locale, prompt, provider),
@@ -50,10 +62,11 @@ export function useAskAiActions(placement: AskAiPlacement, onPreviewOpen?: () =>
         });
         return;
       }
+      setCopied(false);
       setStatus(copy.askAiCopyFailure);
       setManualCopy(true);
       onPreviewOpen?.();
-      setPreviewOpen(true);
+      setPreviewOpenState(true);
       return;
     }
 
@@ -62,8 +75,14 @@ export function useAskAiActions(placement: AskAiPlacement, onPreviewOpen?: () =>
 
   const openPreview = () => {
     setManualCopy(false);
+    setCopied(false);
     onPreviewOpen?.();
-    setPreviewOpen(true);
+    setPreviewOpenState(true);
+  };
+
+  const setPreviewOpen = (open: boolean) => {
+    setPreviewOpenState(open);
+    if (!open) setCopied(false);
   };
 
   return {
@@ -73,6 +92,7 @@ export function useAskAiActions(placement: AskAiPlacement, onPreviewOpen?: () =>
     previewOpen,
     setPreviewOpen,
     manualCopy,
+    copied,
     copyFullPrompt,
     chooseProvider,
     openPreview,

@@ -10,6 +10,16 @@ Ask AI lets visitors research Coompass with an external assistant of their choic
 
 V1.0 uses the general product research prompts on every public route.
 
+## Desktop and mobile UI
+
+- Desktop trigger matches Solutions and Company: label plus chevron, no Sparkles
+- Hover or click opens the shared horizontal mega menu; leaving the trigger or panel closes it after 140 ms
+- View research prompt opens inside the desktop dropdown; Back returns to the provider list
+- Copy success is shown on the copy control itself
+- Escape closes the prompt view first, then the menu
+- Mobile keeps an expandable Ask AI section with Sparkles
+- Footer provider icons use white 40×40 tiles
+
 ## Providers
 
 | ID | Destination | Handoff | Verification |
@@ -36,7 +46,7 @@ Language follows the current public route: English or European Portuguese.
 
 ## Clipboard
 
-Copy happens only after a user action. Success is announced only after the clipboard write succeeds. If copying fails, the full prompt is shown as selectable text.
+Copy happens only after a user action. Success is announced only after the clipboard write succeeds. If copying fails, the full prompt is shown as selectable text. On desktop, View research prompt opens inside the Ask AI dropdown; footer and mobile still use a dialog.
 
 ## Analytics
 

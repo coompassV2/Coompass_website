@@ -86,6 +86,7 @@ export type UiCopy = {
   askAiCopyThenPaste: string;
   askAiViewPrompt: string;
   askAiCopyPrompt: string;
+  askAiCopied: string;
   askAiPromptTitle: string;
   askAiPromptNote: string;
   askAiCopySuccess: string;
@@ -94,6 +95,7 @@ export type UiCopy = {
   askAiSearchNotice: string;
   askAiChatGptNotice: string;
   askAiClose: string;
+  askAiBack: string;
   askAiOpenProvider: string;
 };
 
@@ -185,6 +187,7 @@ const EN: UiCopy = {
   askAiCopyThenPaste: "Copy, then paste",
   askAiViewPrompt: "View research prompt",
   askAiCopyPrompt: "Copy research prompt",
+  askAiCopied: "Copied",
   askAiPromptTitle: "Research prompt",
   askAiPromptNote:
     "This is the full research prompt. ChatGPT opens a shorter version. Perplexity and Google AI Mode start a search with a short query. Other assistants receive this full prompt through the clipboard.",
@@ -195,6 +198,7 @@ const EN: UiCopy = {
   askAiSearchNotice: "Selecting a search provider may start a search immediately.",
   askAiChatGptNotice: "ChatGPT may send the shorter prompt immediately if you are signed out.",
   askAiClose: "Close",
+  askAiBack: "Back",
   askAiOpenProvider: "Research Coompass with",
 };
 
@@ -286,6 +290,7 @@ const PT: UiCopy = {
   askAiCopyThenPaste: "Copiar e colar",
   askAiViewPrompt: "Ver prompt de pesquisa",
   askAiCopyPrompt: "Copiar prompt de pesquisa",
+  askAiCopied: "Copiado",
   askAiPromptTitle: "Prompt de pesquisa",
   askAiPromptNote:
     "Este é o prompt de pesquisa completo. O ChatGPT abre uma versão mais curta. O Perplexity e o Google AI Mode iniciam uma pesquisa com uma consulta breve. Os outros assistentes recebem este prompt completo através da área de transferência.",
@@ -297,6 +302,7 @@ const PT: UiCopy = {
   askAiSearchNotice: "Selecionar um fornecedor de pesquisa pode iniciar uma pesquisa de imediato.",
   askAiChatGptNotice: "O ChatGPT pode enviar o prompt mais curto de imediato se não tiver sessão iniciada.",
   askAiClose: "Fechar",
+  askAiBack: "Voltar",
   askAiOpenProvider: "Investigar a Coompass com",
 };
 

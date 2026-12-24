@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { IconBrandLinkedin, IconBrandX } from "@tabler/icons-react";
 import { openConsentSettings } from "@/components/analytics/GoogleAnalytics";
 import { LanguageSelector } from "@/components/home/LanguageSelector";
 import { useLocale } from "@/hooks/useLocale";
@@ -8,6 +7,8 @@ import { localizePath } from "@/seo/localeRoutes";
 import { AskAiFooter } from "@/components/ask-ai/AskAiExperience";
 
 const CALENDLY_URL = "https://cal.com/coompass/30min";
+const SOCIAL_ICON_CLASS =
+  "inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white transition hover:border-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93eac1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#10241f]";
 
 function FooterLink({ to, children }: { to: string; children: string }) {
   return (
@@ -78,19 +79,19 @@ export function Footer() {
               href="https://www.linkedin.com/company/coompass/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/15 p-2 text-white/70 transition hover:border-white/40 hover:text-white"
+              className={SOCIAL_ICON_CLASS}
               aria-label="LinkedIn"
             >
-              <IconBrandLinkedin className="h-4 w-4" stroke={1.75} aria-hidden="true" />
+              <img src="/images/marketing/v1/linkedin.svg" alt="" width={20} height={20} className="h-5 w-5 shrink-0" />
             </a>
             <a
               href="https://x.com/coompassio"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/15 p-2 text-white/70 transition hover:border-white/40 hover:text-white"
+              className={SOCIAL_ICON_CLASS}
               aria-label="X (Twitter)"
             >
-              <IconBrandX className="h-4 w-4" stroke={1.75} aria-hidden="true" />
+              <img src="/images/marketing/v1/x.svg" alt="" width={20} height={20} className="h-5 w-5 shrink-0" />
             </a>
           </div>
         </div>
