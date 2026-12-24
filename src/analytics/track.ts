@@ -52,7 +52,7 @@ export function trackEvent(name: AnalyticsEventName, params: AnalyticsParams = {
     ...currentPageParams(),
     ...params,
   });
-  const dedupeKey = `${name}:${payload.page_path}:${payload.cta_id ?? ""}:${payload.pricing_segment ?? ""}`;
+  const dedupeKey = `${name}:${payload.page_path}:${payload.cta_id ?? ""}:${payload.pricing_segment ?? ""}:${payload.provider ?? ""}:${payload.placement ?? ""}`;
   if (name !== "page_view" && isDuplicate(dedupeKey)) return;
 
   sendGtagEvent(name, payload);

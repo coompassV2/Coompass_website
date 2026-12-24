@@ -10,6 +10,9 @@ export const ANALYTICS_EVENTS = [
   "custom_solution_click",
   "demo_booking_complete",
   "contact_form_complete",
+  "ask_ai_menu_open",
+  "ask_ai_provider_click",
+  "ask_ai_prompt_copy",
 ] as const;
 
 export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];
@@ -41,6 +44,12 @@ export type AnalyticsParams = {
   pricing_segment?: string;
   page_location?: string;
   page_title?: string;
+  provider?: string;
+  placement?: string;
+  handoff_method?: string;
+  prompt_id?: string;
+  prompt_version?: string;
+  locale?: string;
 };
 
 export type ConsentPreference = "granted" | "denied";

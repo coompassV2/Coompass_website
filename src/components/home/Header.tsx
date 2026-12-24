@@ -31,6 +31,7 @@ import { useLocale } from "@/hooks/useLocale";
 import { getUiCopy, NAV_BLURBS, NAV_LABELS } from "@/content/uiCopy";
 import { localizePath } from "@/seo/localeRoutes";
 import { trackEvent } from "@/analytics/track";
+import { AskAiHeaderButton, AskAiMobileSection } from "@/components/ask-ai/AskAiExperience";
 
 const CALENDLY_URL = "https://cal.com/coompass/30min";
 const FOUNDER_PHOTO = "/images/marketing/v1/pedro-lisbon.jpg";
@@ -299,6 +300,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
           <LanguageSelector variant={isLight ? "light" : "dark"} />
+          <AskAiHeaderButton isLight={isLight} />
           <a
             href={CALENDLY_URL}
             target="_blank"
@@ -380,6 +382,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
                 <button type="button" onClick={() => handleNavigation(pricingPath)} className={mobileNavLink}>
                   {copy.pricing}
                 </button>
+                <AskAiMobileSection />
                 <div className="mt-4 px-1">
                   <WatchDemoCard {...watchDemoCardProps} tone="dark" />
                 </div>

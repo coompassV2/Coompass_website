@@ -76,6 +76,25 @@ export type UiCopy = {
   thankYouDemoBody: string;
   thankYouContactTitle: string;
   thankYouContactBody: string;
+  askAi: string;
+  askAiFooterHeading: string;
+  askAiFooterBody: string;
+  askAiMenuHeading: string;
+  askAiMenuBody: string;
+  askAiOpensWithPrompt: string;
+  askAiStartsSearch: string;
+  askAiCopyThenPaste: string;
+  askAiViewPrompt: string;
+  askAiCopyPrompt: string;
+  askAiPromptTitle: string;
+  askAiPromptNote: string;
+  askAiCopySuccess: string;
+  askAiCopyFailure: string;
+  askAiExternalNotice: string;
+  askAiSearchNotice: string;
+  askAiChatGptNotice: string;
+  askAiClose: string;
+  askAiOpenProvider: string;
 };
 
 const EN: UiCopy = {
@@ -154,6 +173,29 @@ const EN: UiCopy = {
   thankYouDemoBody: "Thank you for your interest in Coompass. We look forward to discussing your organization's social impact goals.",
   thankYouContactTitle: "Thank you for getting in touch.",
   thankYouContactBody: "Your request has been submitted. Our team will be in touch.",
+  askAi: "Ask AI",
+  askAiFooterHeading: "Explore Coompass with AI",
+  askAiFooterBody:
+    "Research our platform, capabilities and real-world implementations using your preferred AI assistant.",
+  askAiMenuHeading: "Research Coompass with AI",
+  askAiMenuBody:
+    "Explore our technology, customer stories and social impact solutions with your preferred AI assistant.",
+  askAiOpensWithPrompt: "Opens with the prompt",
+  askAiStartsSearch: "Starts a search",
+  askAiCopyThenPaste: "Copy, then paste",
+  askAiViewPrompt: "View research prompt",
+  askAiCopyPrompt: "Copy research prompt",
+  askAiPromptTitle: "Research prompt",
+  askAiPromptNote:
+    "This is the full research prompt. ChatGPT opens a shorter version. Perplexity and Google AI Mode start a search with a short query. Other assistants receive this full prompt through the clipboard.",
+  askAiCopySuccess: "Research prompt copied. Paste it into your AI assistant.",
+  askAiCopyFailure: "The prompt could not be copied automatically. Select the text below and copy it manually.",
+  askAiExternalNotice:
+    "Opens an external AI service. Responses may be inaccurate and are subject to the provider's own terms and privacy practices.",
+  askAiSearchNotice: "Selecting a search provider may start a search immediately.",
+  askAiChatGptNotice: "ChatGPT may send the shorter prompt immediately if you are signed out.",
+  askAiClose: "Close",
+  askAiOpenProvider: "Research Coompass with",
 };
 
 const PT: UiCopy = {
@@ -232,6 +274,30 @@ const PT: UiCopy = {
   thankYouDemoBody: "Obrigado pelo interesse na Coompass. Aguardamos a conversa sobre os objetivos de impacto social da sua organização.",
   thankYouContactTitle: "Obrigado pelo contacto.",
   thankYouContactBody: "O seu pedido foi submetido. A nossa equipa entrará em contacto.",
+  askAi: "Pergunte à IA",
+  askAiFooterHeading: "Explore a Coompass com IA",
+  askAiFooterBody:
+    "Conheça a nossa plataforma, as suas funcionalidades e os projetos desenvolvidos através do seu assistente de IA preferido.",
+  askAiMenuHeading: "Investigue a Coompass com IA",
+  askAiMenuBody:
+    "Conheça a nossa tecnologia, os casos de sucesso e as soluções de impacto social através do seu assistente de IA preferido.",
+  askAiOpensWithPrompt: "Abre com o prompt",
+  askAiStartsSearch: "Inicia uma pesquisa",
+  askAiCopyThenPaste: "Copiar e colar",
+  askAiViewPrompt: "Ver prompt de pesquisa",
+  askAiCopyPrompt: "Copiar prompt de pesquisa",
+  askAiPromptTitle: "Prompt de pesquisa",
+  askAiPromptNote:
+    "Este é o prompt de pesquisa completo. O ChatGPT abre uma versão mais curta. O Perplexity e o Google AI Mode iniciam uma pesquisa com uma consulta breve. Os outros assistentes recebem este prompt completo através da área de transferência.",
+  askAiCopySuccess: "Prompt de pesquisa copiado. Cole-o no seu assistente de IA.",
+  askAiCopyFailure:
+    "Não foi possível copiar o prompt automaticamente. Selecione o texto abaixo e copie-o manualmente.",
+  askAiExternalNotice:
+    "Abre um serviço de IA externo. As respostas podem conter erros e estão sujeitas aos termos e práticas de privacidade do respetivo fornecedor.",
+  askAiSearchNotice: "Selecionar um fornecedor de pesquisa pode iniciar uma pesquisa de imediato.",
+  askAiChatGptNotice: "O ChatGPT pode enviar o prompt mais curto de imediato se não tiver sessão iniciada.",
+  askAiClose: "Fechar",
+  askAiOpenProvider: "Investigar a Coompass com",
 };
 
 export function getUiCopy(locale: SiteLocale): UiCopy {
