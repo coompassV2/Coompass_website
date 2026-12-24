@@ -7,6 +7,7 @@ import {
   GraduationCap,
   HandHeart,
   Handshake,
+  Clock,
   Landmark,
   Layers3,
   LineChart,
@@ -25,6 +26,7 @@ import {
 } from "@/components/ui/sheet";
 import { LanguageSelector } from "@/components/home/LanguageSelector";
 import { DemoVideoModal, DEMO_VIDEO_DURATION } from "@/components/home/DemoVideoModal";
+import { productDemoAvailable } from "@/config/productDemo";
 import { useLocale } from "@/hooks/useLocale";
 import { getUiCopy, NAV_BLURBS, NAV_LABELS } from "@/content/uiCopy";
 import { localizePath } from "@/seo/localeRoutes";
@@ -37,31 +39,39 @@ function WatchDemoCard({
   title,
   body,
   meta,
+  status,
   photoAlt,
   tone = "light",
+  available,
   onClick,
 }: {
   title: string;
   body: string;
-  meta: string;
+  meta?: string;
+  status: string;
   photoAlt: string;
   tone?: "light" | "dark";
-  onClick: () => void;
+  available: boolean;
+  onClick?: () => void;
 }) {
   const isDark = tone === "dark";
-
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-        isDark ? "bg-white/10 hover:bg-white/15" : "bg-[#f7f8f6] hover:bg-[#eef1ee]"
-      }`}
-    >
+  const cardClass = `flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left ${
+    available
+      ? `transition ${isDark ? "bg-white/10 hover:bg-white/15" : "bg-[#f7f8f6] hover:bg-[#eef1ee]"}`
+      : isDark
+        ? "bg-white/10"
+        : "bg-[#f7f8f6]"
+  }`;
+  const content = (
+    <>
       <span className="relative shrink-0">
         <img src={FOUNDER_PHOTO} alt={photoAlt} className="h-14 w-14 rounded-lg object-cover" />
         <span className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/30">
-          <Play className="h-4 w-4 fill-white text-white" aria-hidden="true" />
+          {available ? (
+            <Play className="h-4 w-4 fill-white text-white" aria-hidden="true" />
+          ) : (
+            <Clock className="h-4 w-4 text-white" aria-hidden="true" />
+          )}
         </span>
       </span>
       <span className="min-w-0 flex-1">
@@ -72,12 +82,24 @@ function WatchDemoCard({
               isDark ? "bg-white/10 text-white/80" : "bg-white text-slate-600"
             }`}
           >
-            {DEMO_VIDEO_DURATION}
+            {status}
           </span>
         </span>
         <span className={`mt-0.5 block text-xs leading-relaxed ${isDark ? "text-white/70" : "text-slate-500"}`}>{body}</span>
-        <span className={`mt-1 block text-[11px] ${isDark ? "text-[#93eac1]" : "text-emerald-700"}`}>{meta}</span>
+        {available && meta ? (
+          <span className={`mt-1 block text-[11px] ${isDark ? "text-[#93eac1]" : "text-emerald-700"}`}>{meta}</span>
+        ) : null}
       </span>
+    </>
+  );
+
+  if (!available) {
+    return <div className={cardClass}>{content}</div>;
+  }
+
+  return (
+    <button type="button" onClick={onClick} className={cardClass}>
+      {content}
     </button>
   );
 }
@@ -152,6 +174,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
   };
 
   const openDemoVideo = () => {
+    if (!productDemoAvailable) return;
     setMobileOpen(false);
     setOpenMenu(null);
     setDemoOpen(true);
@@ -160,6 +183,16 @@ export function Header({ variant = "dark" }: HeaderProps) {
       cta_id: "header:watch_demo",
       destination: "/videos/marketing/v1/coompass-demo.mp4",
     });
+  };
+
+  const watchDemoCardProps = {
+    title: copy.watchDemo,
+    body: productDemoAvailable ? copy.watchDemoBody : copy.watchDemoComingSoonBody,
+    meta: copy.watchDemoMeta,
+    status: productDemoAvailable ? DEMO_VIDEO_DURATION : copy.watchDemoComingSoon,
+    photoAlt: copy.watchDemoPhotoAlt,
+    available: productDemoAvailable,
+    onClick: productDemoAvailable ? openDemoVideo : undefined,
   };
 
   const openDesktopMenu = (menu: Exclude<MenuId, null>) => {
@@ -348,14 +381,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
                   {copy.pricing}
                 </button>
                 <div className="mt-4 px-1">
-                  <WatchDemoCard
-                    title={copy.watchDemo}
-                    body={copy.watchDemoBody}
-                    meta={copy.watchDemoMeta}
-                    photoAlt={copy.watchDemoPhotoAlt}
-                    tone="dark"
-                    onClick={openDemoVideo}
-                  />
+                  <WatchDemoCard {...watchDemoCardProps} tone="dark" />
                 </div>
                 <a
                   href={CALENDLY_URL}
@@ -403,13 +429,7 @@ export function Header({ variant = "dark" }: HeaderProps) {
               ))}
             </div>
             <div className="border-t border-slate-100 px-3 py-3">
-              <WatchDemoCard
-                title={copy.watchDemo}
-                body={copy.watchDemoBody}
-                meta={copy.watchDemoMeta}
-                photoAlt={copy.watchDemoPhotoAlt}
-                onClick={openDemoVideo}
-              />
+              <WatchDemoCard {...watchDemoCardProps} />
             </div>
           </div>
           <div className={openMenu === "company" ? "hidden" : ""}>
@@ -460,23 +480,19 @@ export function Header({ variant = "dark" }: HeaderProps) {
               </div>
             </div>
             <div className="border-t border-slate-100 px-3 py-3">
-              <WatchDemoCard
-                title={copy.watchDemo}
-                body={copy.watchDemoBody}
-                meta={copy.watchDemoMeta}
-                photoAlt={copy.watchDemoPhotoAlt}
-                onClick={openDemoVideo}
-              />
+              <WatchDemoCard {...watchDemoCardProps} />
             </div>
           </div>
         </div>
       </div>
-      <DemoVideoModal
-        open={demoOpen}
-        onOpenChange={setDemoOpen}
-        title={copy.watchDemo}
-        closeLabel={copy.watchDemoClose}
-      />
+      {productDemoAvailable ? (
+        <DemoVideoModal
+          open={demoOpen}
+          onOpenChange={setDemoOpen}
+          title={copy.watchDemo}
+          closeLabel={copy.watchDemoClose}
+        />
+      ) : null}
     </header>
   );
 }

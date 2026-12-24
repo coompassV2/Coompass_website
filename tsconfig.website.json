@@ -103,6 +103,8 @@
     "src/components/ui/toaster.tsx",
     "src/components/ui/tooltip.tsx",
     "src/config/abTests.ts",
+    "src/config/productDemo.ts",
+    "src/components/home/DemoVideoModal.tsx",
     "src/entry-server.tsx",
     "src/hooks/use-toast.ts",
     "src/hooks/useLocale.ts",

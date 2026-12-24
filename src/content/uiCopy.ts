@@ -59,6 +59,8 @@ export type UiCopy = {
   watchDemo: string;
   watchDemoBody: string;
   watchDemoMeta: string;
+  watchDemoComingSoon: string;
+  watchDemoComingSoonBody: string;
   watchDemoPhotoAlt: string;
   watchDemoClose: string;
   consentTitle: string;
@@ -134,6 +136,8 @@ const EN: UiCopy = {
   watchDemo: "Watch demo",
   watchDemoBody: "See missions, partners and reporting in the product.",
   watchDemoMeta: "3:23 with Pedro",
+  watchDemoComingSoon: "Coming soon",
+  watchDemoComingSoonBody: "A new product walkthrough is coming soon.",
   watchDemoPhotoAlt: "Pedro Lisbon",
   watchDemoClose: "Close demo video",
   consentTitle: "Analytics cookies",
@@ -210,6 +214,8 @@ const PT: UiCopy = {
   watchDemo: "Ver demo",
   watchDemoBody: "Veja missões, parceiros e reporting no produto.",
   watchDemoMeta: "3:23 com o Pedro",
+  watchDemoComingSoon: "Brevemente",
+  watchDemoComingSoonBody: "Uma nova demonstração da plataforma estará disponível em breve.",
   watchDemoPhotoAlt: "Pedro Lisbon",
   watchDemoClose: "Fechar vídeo da demo",
   consentTitle: "Cookies de análise",
