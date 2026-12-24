@@ -1,10 +1,15 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import {
+  PRODUCT_DEMO_VIDEO_DURATION,
+  PRODUCT_DEMO_VIDEO_POSTER,
+  PRODUCT_DEMO_VIDEO_SRC,
+} from "@/config/productDemo";
 
-export const DEMO_VIDEO_SRC = "/videos/marketing/v1/coompass-demo.mp4";
-export const DEMO_VIDEO_POSTER = "/images/marketing/v1/coompass-demo-poster.jpg";
-export const DEMO_VIDEO_DURATION = "3:23";
+export const DEMO_VIDEO_SRC = PRODUCT_DEMO_VIDEO_SRC;
+export const DEMO_VIDEO_POSTER = PRODUCT_DEMO_VIDEO_POSTER;
+export const DEMO_VIDEO_DURATION = PRODUCT_DEMO_VIDEO_DURATION;
 
 type DemoVideoModalProps = {
   open: boolean;

@@ -85,4 +85,3 @@ Historical English blog articles remain at their original URLs.
 - Email: hello@coompass.org
 - Book a demo: https://cal.com/coompass/30min
 - Marcar demonstração: https://cal.com/coompass/30min
-- Product video: https://coompass.org/videos/marketing/v1/coompass-demo.mp4 (first-party product demonstration, distinct from the Cal.com booking page)

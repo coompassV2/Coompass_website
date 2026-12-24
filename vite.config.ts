@@ -1,9 +1,50 @@
 
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import { createReadStream, existsSync, readFileSync } from "node:fs";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { handleConsentRequest } from "./api/lib/consentRequest";
+
+function isProductDemoAvailable() {
+  const config = readFileSync(path.resolve(__dirname, "src/config/productDemo.ts"), "utf8");
+  return /export const productDemoAvailable = true\b/.test(config);
+}
+
+function productDemoVideoPlugin(): Plugin {
+  const publicPath = "/videos/marketing/v1/coompass-demo.mp4";
+  const archivePath = path.resolve(__dirname, "media/marketing/v1/coompass-demo.mp4");
+
+  const handle = (
+    req: { url?: string },
+    res: { statusCode: number; setHeader: (key: string, value: string) => void; end: (body?: string) => void },
+    next: () => void,
+  ) => {
+    const url = req.url?.split("?")[0];
+    if (url !== publicPath) {
+      next();
+      return;
+    }
+    if (!isProductDemoAvailable() || !existsSync(archivePath)) {
+      res.statusCode = 404;
+      res.end("Not found");
+      return;
+    }
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "video/mp4");
+    createReadStream(archivePath).pipe(res as unknown as NodeJS.WritableStream);
+  };
+
+  return {
+    name: "product-demo-video",
+    configureServer(server) {
+      server.middlewares.use(handle);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(handle);
+    },
+  };
+}
 
 function consentEvidencePlugin(): Plugin {
   const handle = async (
@@ -84,6 +125,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     consentEvidencePlugin(),
+    productDemoVideoPlugin(),
     mode === 'development' &&
     componentTagger(),
   ].filter(Boolean),
