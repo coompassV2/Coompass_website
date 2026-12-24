@@ -5,6 +5,7 @@ import { LanguageSelector } from "@/components/home/LanguageSelector";
 import { useLocale } from "@/hooks/useLocale";
 import { getUiCopy, NAV_LABELS } from "@/content/uiCopy";
 import { localizePath } from "@/seo/localeRoutes";
+import { AskAiFooter } from "@/components/ask-ai/AskAiExperience";
 
 const CALENDLY_URL = "https://cal.com/coompass/30min";
 
@@ -157,6 +158,8 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <AskAiFooter />
       </div>
 
       <div className="border-t border-black/5 bg-[#f7f8f6] text-gray-700">
