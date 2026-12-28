@@ -258,9 +258,9 @@ export function Header({ variant = "dark" }: HeaderProps) {
       ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-30 transition-all duration-300 ${headerBg}`}
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-4 py-3.5 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-12 lg:py-4">
-        <div className="flex min-w-0 items-center">
-          <Link to={homePath} onClick={() => window.scrollTo(0, 0)} className="inline-flex">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-12 lg:py-4">
+        <div className="flex min-w-0 items-center gap-2 lg:gap-3">
+          <Link to={homePath} onClick={() => window.scrollTo(0, 0)} className="inline-flex shrink-0">
             <img
               src={
                 isLight
@@ -271,58 +271,58 @@ export function Header({ variant = "dark" }: HeaderProps) {
               className="h-7 w-auto sm:h-8"
             />
           </Link>
+
+          <nav className="hidden items-center gap-1 lg:flex">
+            <div
+              className="relative"
+              onMouseEnter={() => openDesktopMenu("solutions")}
+              onMouseLeave={scheduleCloseMenu}
+            >
+              <button
+                className={`${navLink} inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm`}
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={openMenu === "solutions"}
+                onClick={() => openDesktopMenu("solutions")}
+              >
+                {copy.solutions}
+                <ChevronDown className={`h-4 w-4 transition ${openMenu === "solutions" ? "rotate-180" : ""}`} />
+              </button>
+            </div>
+
+            <div
+              className="relative"
+              onMouseEnter={() => openDesktopMenu("company")}
+              onMouseLeave={scheduleCloseMenu}
+            >
+              <button
+                className={`${navLink} inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm`}
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={openMenu === "company"}
+                onClick={() => openDesktopMenu("company")}
+              >
+                {copy.company}
+                <ChevronDown className={`h-4 w-4 transition ${openMenu === "company" ? "rotate-180" : ""}`} />
+              </button>
+            </div>
+
+            <Link
+              to={storiesPath}
+              onClick={() => window.scrollTo(0, 0)}
+              className={`${navLink} rounded-full px-3 py-2 text-sm`}
+            >
+              {copy.customerStories}
+            </Link>
+            <Link
+              to={pricingPath}
+              onClick={() => window.scrollTo(0, 0)}
+              className={`${navLink} rounded-full px-3 py-2 text-sm`}
+            >
+              {copy.pricing}
+            </Link>
+          </nav>
         </div>
-
-        <nav className="hidden items-center gap-1 lg:flex">
-          <div
-            className="relative"
-            onMouseEnter={() => openDesktopMenu("solutions")}
-            onMouseLeave={scheduleCloseMenu}
-          >
-            <button
-              className={`${navLink} inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm`}
-              type="button"
-              aria-haspopup="true"
-              aria-expanded={openMenu === "solutions"}
-              onClick={() => openDesktopMenu("solutions")}
-            >
-              {copy.solutions}
-              <ChevronDown className={`h-4 w-4 transition ${openMenu === "solutions" ? "rotate-180" : ""}`} />
-            </button>
-          </div>
-
-          <div
-            className="relative"
-            onMouseEnter={() => openDesktopMenu("company")}
-            onMouseLeave={scheduleCloseMenu}
-          >
-            <button
-              className={`${navLink} inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm`}
-              type="button"
-              aria-haspopup="true"
-              aria-expanded={openMenu === "company"}
-              onClick={() => openDesktopMenu("company")}
-            >
-              {copy.company}
-              <ChevronDown className={`h-4 w-4 transition ${openMenu === "company" ? "rotate-180" : ""}`} />
-            </button>
-          </div>
-
-          <Link
-            to={storiesPath}
-            onClick={() => window.scrollTo(0, 0)}
-            className={`${navLink} rounded-full px-3 py-2 text-sm`}
-          >
-            {copy.customerStories}
-          </Link>
-          <Link
-            to={pricingPath}
-            onClick={() => window.scrollTo(0, 0)}
-            className={`${navLink} rounded-full px-3 py-2 text-sm`}
-          >
-            {copy.pricing}
-          </Link>
-        </nav>
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
           <LanguageSelector variant={isLight ? "light" : "dark"} />
