@@ -69,6 +69,42 @@
       "altPt": "Colegas ilustrados a planear em conjunto numa mesa, ligados por uma linha pontilhada a uma cena de horta comunitária",
       "captionEn": "Conceptual editorial illustration created for Coompass.",
       "captionPt": "Ilustração editorial conceptual criada para a Coompass."
+    },
+    {
+      "translationId": "article-002",
+      "englishSlug": "what-is-social-impact-management",
+      "portugueseSlug": "o-que-e-gestao-de-impacto-social",
+      "sourceArtwork": ".cursor/editorial-sources/article-002.jpg",
+      "sourceFilename": "Courtyard_Care_and_Community_Growth.jpg",
+      "generationSource": "ChatGPT",
+      "approvalStatus": "founder-approved",
+      "sourceDimensions": {
+        "width": 1024,
+        "height": 682
+      },
+      "ogTreatment": {
+        "logo": "dark-lettering",
+        "highlight": "forest",
+        "fontFamily": "Roboto",
+        "fontWeight": "Medium",
+        "fontSize": 58,
+        "headlineMaxWidth": 792,
+        "ogFocusY": 0.5
+      },
+      "assets": {
+        "hero": "/images/blog/editorial/article-002/what-is-social-impact-management-hero-v1.webp",
+        "ogEn": "/images/blog/editorial/article-002/what-is-social-impact-management-og-en-v1.jpg",
+        "ogPt": "/images/blog/editorial/article-002/what-is-social-impact-management-og-pt-v1.jpg"
+      },
+      "outputDimensions": {
+        "hero": "1024x682",
+        "ogEn": "1200x630",
+        "ogPt": "1200x630"
+      },
+      "altEn": "Editorial photograph of a sunlit courtyard with lime line illustrations of assisted walking, shared delivery and community growth",
+      "altPt": "Fotografia editorial de um pátio soalheiro com ilustrações em linha lima de caminhada assistida, entrega partilhada e crescimento comunitário",
+      "captionEn": "Conceptual editorial illustration created for Coompass.",
+      "captionPt": "Ilustração editorial conceptual criada para a Coompass."
     }
   ]
 }

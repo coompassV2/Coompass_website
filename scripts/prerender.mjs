@@ -53,6 +53,7 @@ const requiredPortuguesePaths = [
   "/pt/casos-de-sucesso/brisa",
   "/pt/blog",
   "/pt/blog/como-criar-programa-voluntariado-empresarial",
+  "/pt/blog/o-que-e-gestao-de-impacto-social",
 ];
 if (requiredPortuguesePaths.some((path) => !publicPaths.includes(path))) {
   throw new Error("Expected Portuguese routes to be prerendered.");
@@ -63,6 +64,9 @@ if (articlePaths.length === 0) {
 }
 if (!publicPaths.includes("/blog/how-to-build-a-corporate-volunteering-programme")) {
   throw new Error("Expected the English Article 001 path to be prerendered.");
+}
+if (!publicPaths.includes("/blog/what-is-social-impact-management")) {
+  throw new Error("Expected the English Article 002 path to be prerendered.");
 }
 if (publicPaths.includes("/customer-stories/iseg") && process.env.VERCEL_ENV === "production") {
   throw new Error("ISEG must remain unpublished in production prerendering.");
@@ -166,6 +170,7 @@ const localePairs = [
   ["/privacy-policy", "/pt/politica-de-privacidade"],
   ["/blog", "/pt/blog"],
   ["/blog/how-to-build-a-corporate-volunteering-programme", "/pt/blog/como-criar-programa-voluntariado-empresarial"],
+  ["/blog/what-is-social-impact-management", "/pt/blog/o-que-e-gestao-de-impacto-social"],
 ];
 const pairByPath = new Map(localePairs.flatMap(([en, pt]) => [[en, { en, pt }], [pt, { en, pt }]]));
 

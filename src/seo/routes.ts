@@ -7,6 +7,7 @@ import { blogCatalog, type BlogCatalogEntry } from "@/content/blog/catalog";
 import { SOLUTION_PAGES } from "@/content/solutionPages";
 import { SOLUTION_PAGES_PT } from "@/content/solutionPages.pt";
 import { ARTICLE_001_FAQS, ARTICLE_001_ID } from "@/content/blog/article001";
+import { ARTICLE_002_FAQS, ARTICLE_002_ID } from "@/content/blog/article002";
 import type { BlogPost } from "@/content/blog/types";
 import { getLocaleRoutePair } from "@/seo/localeRoutes";
 import { PT_ROUTE_SEO } from "@/seo/ptSeo";
@@ -334,7 +335,16 @@ function blogRoute(post: BlogCatalogEntry): PublicRouteSeo {
   const imagePath = post.ogImage || post.coverImage;
   const image = imagePath ? `${SITE_ORIGIN}${imagePath}` : OG_IMAGE_URL;
   const portuguese = post.language === "pt" || post.language === "pt-PT";
-  const faqs = post.translationId === ARTICLE_001_ID ? (portuguese ? ARTICLE_001_FAQS.pt : ARTICLE_001_FAQS.en) : [];
+  const faqs =
+    post.translationId === ARTICLE_001_ID
+      ? portuguese
+        ? ARTICLE_001_FAQS.pt
+        : ARTICLE_001_FAQS.en
+      : post.translationId === ARTICLE_002_ID
+        ? portuguese
+          ? ARTICLE_002_FAQS.pt
+          : ARTICLE_002_FAQS.en
+        : [];
   return {
     path,
     title: `${post.title} | Coompass`,
