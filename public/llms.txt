@@ -40,6 +40,7 @@ Its website also presents solutions for nonprofits, universities and schools, mu
 
 - [Coompass Blog](https://coompass.org/blog): Articles on social impact management, corporate volunteering, ESG, nonprofit partnerships and company news.
 - [How to Build a Corporate Volunteering Programme in 2027](https://coompass.org/blog/how-to-build-a-corporate-volunteering-programme): Practical steps, measurement framework and a 90-day plan for employer-supported volunteering.
+- [What Is Social Impact Management and Why Does It Matter for Businesses?](https://coompass.org/blog/what-is-social-impact-management): Practical guide to coordinating social initiatives, measuring results and improving programmes.
 - [RSS feed](https://coompass.org/rss.xml): Machine-readable feed of published English articles.
 - Historical Medium articles are republished in the Coompass archive with their original publication dates.
 
@@ -76,6 +77,7 @@ These pages present the same Coompass platform in European Portuguese for the Po
 - [Termos e condições](https://coompass.org/pt/termos-e-condicoes): Termos do website e do serviço.
 - [Blog em português](https://coompass.org/pt/blog): Artigos originais em português e arquivo histórico em inglês, identificado em separado.
 - [Como criar um programa de voluntariado empresarial em 2027](https://coompass.org/pt/blog/como-criar-programa-voluntariado-empresarial): Passos práticos, indicadores e plano de 90 dias para voluntariado empresarial.
+- [O que é a gestão de impacto social e porque é importante para as empresas?](https://coompass.org/pt/blog/o-que-e-gestao-de-impacto-social): Guia prático para coordenar iniciativas sociais, medir resultados e melhorar programas.
 
 Historical English blog articles remain at their original URLs.
 

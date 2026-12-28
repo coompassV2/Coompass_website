@@ -69,6 +69,43 @@
       "altPt": "Colegas ilustrados a planear em conjunto numa mesa, ligados por uma linha pontilhada a uma cena de horta comunitária",
       "captionEn": "Conceptual editorial illustration created for Coompass.",
       "captionPt": "Ilustração editorial conceptual criada para a Coompass."
+    },
+    {
+      "translationId": "article-002",
+      "englishSlug": "what-is-social-impact-management",
+      "portugueseSlug": "o-que-e-gestao-de-impacto-social",
+      "sourceArtwork": ".cursor/editorial-sources/article-002-placeholder.png",
+      "sourceFilename": "article-002-placeholder.png",
+      "generationSource": "temporary-branded-placeholder",
+      "approvalStatus": "temporary-placeholder",
+      "temporary": true,
+      "replacementNote": "Replace independently with founder-approved artwork. Keep titles, content, slugs, translation identifiers, canonical URLs, publication dates, listing logic and website components unchanged. Use new versioned filenames for the final hero and OG assets.",
+      "sourceDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "ogTreatment": {
+        "logo": "white-lettering",
+        "highlight": "mint",
+        "fontFamily": "Roboto",
+        "fontWeight": "Medium",
+        "fontSize": 54,
+        "headlineMaxWidth": 780
+      },
+      "assets": {
+        "hero": "/images/blog/editorial/article-002/hero-placeholder-v1.webp",
+        "ogEn": "/images/blog/editorial/article-002/og-en-placeholder-v1.jpg",
+        "ogPt": "/images/blog/editorial/article-002/og-pt-placeholder-v1.jpg"
+      },
+      "outputDimensions": {
+        "hero": "1536x1024",
+        "ogEn": "1200x630",
+        "ogPt": "1200x630"
+      },
+      "altEn": "Mint nodes connected by a line on a forest background, with a simple bar chart suggesting coordinated evidence",
+      "altPt": "Nós em verde-menta ligados por uma linha sobre um fundo floresta, com um gráfico de barras simples a sugerir evidência coordenada",
+      "captionEn": "Conceptual editorial illustration created for Coompass.",
+      "captionPt": "Ilustração editorial conceptual criada para a Coompass."
     }
   ]
 }
