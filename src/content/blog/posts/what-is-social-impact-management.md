@@ -14,10 +14,10 @@ tags:
   - "Social Impact Measurement"
   - "Corporate Volunteering"
   - "Nonprofit Partnerships"
-coverImage: "/images/blog/editorial/article-002/hero-placeholder-v1.webp"
-coverImageAlt: "Mint nodes connected by a line on a forest background, with a simple bar chart suggesting coordinated evidence"
+coverImage: "/images/blog/editorial/article-002/what-is-social-impact-management-hero-v1.webp"
+coverImageAlt: "Editorial photograph of a sunlit courtyard with lime line illustrations of assisted walking, shared delivery and community growth"
 coverImageCaption: "Conceptual editorial illustration created for Coompass."
-ogImage: "/images/blog/editorial/article-002/og-en-placeholder-v1.jpg"
+ogImage: "/images/blog/editorial/article-002/what-is-social-impact-management-og-en-v1.jpg"
 historical: false
 publicationStatus: "published"
 language: "en"

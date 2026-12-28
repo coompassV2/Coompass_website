@@ -14,10 +14,10 @@ tags:
   - "Medição de impacto social"
   - "Voluntariado empresarial"
   - "Parcerias sociais"
-coverImage: "/images/blog/editorial/article-002/hero-placeholder-v1.webp"
-coverImageAlt: "Nós em verde-menta ligados por uma linha sobre um fundo floresta, com um gráfico de barras simples a sugerir evidência coordenada"
+coverImage: "/images/blog/editorial/article-002/what-is-social-impact-management-hero-v1.webp"
+coverImageAlt: "Fotografia editorial de um pátio soalheiro com ilustrações em linha lima de caminhada assistida, entrega partilhada e crescimento comunitário"
 coverImageCaption: "Ilustração editorial conceptual criada para a Coompass."
-ogImage: "/images/blog/editorial/article-002/og-pt-placeholder-v1.jpg"
+ogImage: "/images/blog/editorial/article-002/what-is-social-impact-management-og-pt-v1.jpg"
 historical: false
 publicationStatus: "published"
 language: "pt"

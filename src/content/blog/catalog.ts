@@ -19,8 +19,8 @@ export const blogCatalog: BlogCatalogEntry[] = [
       "Voluntariado empresarial",
       "Parcerias sociais"
     ],
-    "coverImage": "/images/blog/editorial/article-002/hero-placeholder-v1.webp",
-    "coverImageAlt": "Nós em verde-menta ligados por uma linha sobre um fundo floresta, com um gráfico de barras simples a sugerir evidência coordenada",
+    "coverImage": "/images/blog/editorial/article-002/what-is-social-impact-management-hero-v1.webp",
+    "coverImageAlt": "Fotografia editorial de um pátio soalheiro com ilustrações em linha lima de caminhada assistida, entrega partilhada e crescimento comunitário",
     "mediumUrl": "",
     "mediumId": "",
     "historical": false,
@@ -30,7 +30,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "series": "editorial",
     "translationOf": "what-is-social-impact-management",
     "translationId": "article-002",
-    "ogImage": "/images/blog/editorial/article-002/og-pt-placeholder-v1.jpg",
+    "ogImage": "/images/blog/editorial/article-002/what-is-social-impact-management-og-pt-v1.jpg",
     "coverImageCaption": "Ilustração editorial conceptual criada para a Coompass.",
     "categoryLabel": "Gestão de impacto social",
     "readingTimeMinutes": 8
@@ -51,8 +51,8 @@ export const blogCatalog: BlogCatalogEntry[] = [
       "Corporate Volunteering",
       "Nonprofit Partnerships"
     ],
-    "coverImage": "/images/blog/editorial/article-002/hero-placeholder-v1.webp",
-    "coverImageAlt": "Mint nodes connected by a line on a forest background, with a simple bar chart suggesting coordinated evidence",
+    "coverImage": "/images/blog/editorial/article-002/what-is-social-impact-management-hero-v1.webp",
+    "coverImageAlt": "Editorial photograph of a sunlit courtyard with lime line illustrations of assisted walking, shared delivery and community growth",
     "mediumUrl": "",
     "mediumId": "",
     "historical": false,
@@ -62,7 +62,7 @@ export const blogCatalog: BlogCatalogEntry[] = [
     "series": "editorial",
     "translationOf": "",
     "translationId": "article-002",
-    "ogImage": "/images/blog/editorial/article-002/og-en-placeholder-v1.jpg",
+    "ogImage": "/images/blog/editorial/article-002/what-is-social-impact-management-og-en-v1.jpg",
     "coverImageCaption": "Conceptual editorial illustration created for Coompass.",
     "categoryLabel": "Social Impact Management",
     "readingTimeMinutes": 7

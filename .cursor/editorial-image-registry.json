@@ -74,36 +74,35 @@
       "translationId": "article-002",
       "englishSlug": "what-is-social-impact-management",
       "portugueseSlug": "o-que-e-gestao-de-impacto-social",
-      "sourceArtwork": ".cursor/editorial-sources/article-002-placeholder.png",
-      "sourceFilename": "article-002-placeholder.png",
-      "generationSource": "temporary-branded-placeholder",
-      "approvalStatus": "temporary-placeholder",
-      "temporary": true,
-      "replacementNote": "Replace independently with founder-approved artwork. Keep titles, content, slugs, translation identifiers, canonical URLs, publication dates, listing logic and website components unchanged. Use new versioned filenames for the final hero and OG assets.",
+      "sourceArtwork": ".cursor/editorial-sources/article-002.jpg",
+      "sourceFilename": "Courtyard_Care_and_Community_Growth.jpg",
+      "generationSource": "ChatGPT",
+      "approvalStatus": "founder-approved",
       "sourceDimensions": {
-        "width": 1536,
-        "height": 1024
+        "width": 1024,
+        "height": 682
       },
       "ogTreatment": {
-        "logo": "white-lettering",
-        "highlight": "mint",
+        "logo": "dark-lettering",
+        "highlight": "forest",
         "fontFamily": "Roboto",
         "fontWeight": "Medium",
-        "fontSize": 54,
-        "headlineMaxWidth": 780
+        "fontSize": 58,
+        "headlineMaxWidth": 792,
+        "ogFocusY": 0.5
       },
       "assets": {
-        "hero": "/images/blog/editorial/article-002/hero-placeholder-v1.webp",
-        "ogEn": "/images/blog/editorial/article-002/og-en-placeholder-v1.jpg",
-        "ogPt": "/images/blog/editorial/article-002/og-pt-placeholder-v1.jpg"
+        "hero": "/images/blog/editorial/article-002/what-is-social-impact-management-hero-v1.webp",
+        "ogEn": "/images/blog/editorial/article-002/what-is-social-impact-management-og-en-v1.jpg",
+        "ogPt": "/images/blog/editorial/article-002/what-is-social-impact-management-og-pt-v1.jpg"
       },
       "outputDimensions": {
-        "hero": "1536x1024",
+        "hero": "1024x682",
         "ogEn": "1200x630",
         "ogPt": "1200x630"
       },
-      "altEn": "Mint nodes connected by a line on a forest background, with a simple bar chart suggesting coordinated evidence",
-      "altPt": "Nós em verde-menta ligados por uma linha sobre um fundo floresta, com um gráfico de barras simples a sugerir evidência coordenada",
+      "altEn": "Editorial photograph of a sunlit courtyard with lime line illustrations of assisted walking, shared delivery and community growth",
+      "altPt": "Fotografia editorial de um pátio soalheiro com ilustrações em linha lima de caminhada assistida, entrega partilhada e crescimento comunitário",
       "captionEn": "Conceptual editorial illustration created for Coompass.",
       "captionPt": "Ilustração editorial conceptual criada para a Coompass."
     }
