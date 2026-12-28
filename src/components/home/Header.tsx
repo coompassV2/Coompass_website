@@ -440,19 +440,19 @@ export function Header({ variant = "dark" }: HeaderProps) {
       </div>
 
       <div
-        className={`absolute inset-x-0 top-full hidden justify-center px-4 pb-4 lg:flex ${openMenu ? "" : "pointer-events-none"}`}
-        onMouseEnter={() => {
-          if (openMenu) openDesktopMenu(openMenu);
-        }}
-        onMouseLeave={() => {
-          if (openMenu) scheduleCloseMenu();
-        }}
+        className="pointer-events-none absolute inset-x-0 top-full hidden justify-center px-4 pb-4 lg:flex"
       >
         <div
           className={`w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition duration-200 ${
-            openMenu ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
+            openMenu ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
           }`}
           aria-hidden={!openMenu}
+          onMouseEnter={() => {
+            if (openMenu) openDesktopMenu(openMenu);
+          }}
+          onMouseLeave={() => {
+            if (openMenu) scheduleCloseMenu();
+          }}
         >
           <div className={openMenu === "ask-ai" ? "" : "hidden"}>
             <AskAiPanel
