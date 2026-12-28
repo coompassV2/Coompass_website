@@ -112,7 +112,7 @@ interface HeaderProps {
   variant?: "dark" | "light";
 }
 
-type MenuId = "solutions" | "company" | "ask-ai" | "language" | null;
+type MenuId = "solutions" | "company" | "ask-ai" | null;
 
 export function Header({ variant = "dark" }: HeaderProps) {
   const navigate = useNavigate();
@@ -233,7 +233,6 @@ export function Header({ variant = "dark" }: HeaderProps) {
   };
 
   const isLight = variant === "light";
-  const megaMenuOpen = openMenu === "solutions" || openMenu === "company" || openMenu === "ask-ai";
   const headerBg = isLight
     ? isScrolled || openMenu
       ? "bg-white/90 backdrop-blur-md shadow-sm"
@@ -325,22 +324,8 @@ export function Header({ variant = "dark" }: HeaderProps) {
           </nav>
         </div>
 
-        <div className="flex shrink-0 items-center justify-end gap-1 sm:gap-2">
-          <div
-            className="relative"
-            onMouseEnter={() => openDesktopMenu("language")}
-            onMouseLeave={scheduleCloseMenu}
-          >
-            <LanguageSelector
-              variant={isLight ? "light" : "dark"}
-              appearance="icon-menu"
-              open={openMenu === "language"}
-              onOpenChange={(next) => {
-                if (next) openDesktopMenu("language");
-                else setOpenMenu(null);
-              }}
-            />
-          </div>
+        <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
+          <LanguageSelector variant={isLight ? "light" : "dark"} />
           <div
             className="relative hidden lg:block"
             onMouseEnter={() => openDesktopMenu("ask-ai")}
@@ -459,14 +444,14 @@ export function Header({ variant = "dark" }: HeaderProps) {
       >
         <div
           className={`w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition duration-200 ${
-            megaMenuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
+            openMenu ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
           }`}
-          aria-hidden={!megaMenuOpen}
+          aria-hidden={!openMenu}
           onMouseEnter={() => {
-            if (megaMenuOpen && openMenu) openDesktopMenu(openMenu);
+            if (openMenu) openDesktopMenu(openMenu);
           }}
           onMouseLeave={() => {
-            if (megaMenuOpen) scheduleCloseMenu();
+            if (openMenu) scheduleCloseMenu();
           }}
         >
           <div className={openMenu === "ask-ai" ? "" : "hidden"}>
