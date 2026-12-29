@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { CapabilityAvailability } from "@/content/pricingCatalog";
+import { cn } from "@/lib/utils";
 
 type ComparisonPlan = {
   id: string;
@@ -22,6 +24,7 @@ type PricingComparisonProps = {
   groups: ComparisonGroup[];
   availabilityLabels: Record<CapabilityAvailability, string>;
   caption: string;
+  renderAudienceControl: () => ReactNode;
 };
 
 function AvailabilityValue({
@@ -42,10 +45,63 @@ export function PricingComparison({
   groups,
   availabilityLabels,
   caption,
+  renderAudienceControl,
 }: PricingComparisonProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [pin, setPin] = useState({ active: false, top: 68 });
+
+  useEffect(() => {
+    const updatePin = () => {
+      const section = sectionRef.current;
+      const body = bodyRef.current;
+      const bar = barRef.current;
+      if (!section || !body || !bar) return;
+
+      const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 68;
+      const sectionRect = section.getBoundingClientRect();
+      const bodyRect = body.getBoundingClientRect();
+      const barHeight = bar.offsetHeight;
+      const active = sectionRect.top <= headerHeight && bodyRect.bottom > headerHeight + barHeight;
+
+      setPin((current) => {
+        if (current.active === active && current.top === headerHeight) return current;
+        return { active, top: headerHeight };
+      });
+    };
+
+    updatePin();
+    window.addEventListener("scroll", updatePin, { passive: true });
+    window.addEventListener("resize", updatePin);
+    return () => {
+      window.removeEventListener("scroll", updatePin);
+      window.removeEventListener("resize", updatePin);
+    };
+  }, []);
+
+  const audienceBar = (fixed: boolean) => (
+    <div
+      ref={fixed ? undefined : barRef}
+      className={cn(
+        "border-b border-black/5 bg-[#f7f8f6]/95 backdrop-blur-md",
+        fixed && "fixed left-0 right-0 z-20",
+      )}
+      style={fixed ? { top: pin.top } : undefined}
+      aria-hidden={fixed ? undefined : pin.active}
+      {...(!fixed && pin.active ? { inert: "" } : {})}
+    >
+      <div className="mx-auto flex w-full max-w-7xl justify-center px-4 py-3 sm:px-6 lg:px-12">
+        {renderAudienceControl()}
+      </div>
+    </div>
+  );
+
   return (
-    <section className="bg-[#f7f8f6]">
-      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-12">
+    <section ref={sectionRef} className="bg-[#f7f8f6]">
+      {audienceBar(false)}
+      {pin.active ? audienceBar(true) : null}
+      <div ref={bodyRef} className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-12">
         <h2 className="text-3xl font-light tracking-[-0.02em] text-[#10241f] md:text-4xl">{title}</h2>
         <p className="mt-4 max-w-3xl text-sm font-light leading-relaxed text-[#10241f]/75 md:text-base">{body}</p>
 
