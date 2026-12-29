@@ -13,8 +13,8 @@ export const PT_ROUTE_SEO: Record<string, { title: string; description: string }
     description: "Estruture, execute e reporte programas de impacto social com uma plataforma operacional.",
   },
   "/pt/precos": {
-    title: "Planos e preços | Coompass",
-    description: "Planos públicos para empresas, organizações sociais e particulares, com uma conversa para implementações empresariais.",
+    title: "Preços para programas de impacto social | Coompass",
+    description: "Compare planos para empresas, organizações sociais e particulares. Os programas empresariais começam em 250€ por mês, com soluções à medida após uma conversa.",
   },
   "/pt/para-empresas": {
     title: "Gestão de impacto social para empresas | Coompass",
