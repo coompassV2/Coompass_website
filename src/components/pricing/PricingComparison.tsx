@@ -31,7 +31,7 @@ function AvailabilityValue({
   value: CapabilityAvailability | undefined;
   labels: Record<CapabilityAvailability, string>;
 }) {
-  const resolved = value ?? "unconfirmed";
+  const resolved = value ?? "not_included";
   return <span>{labels[resolved]}</span>;
 }
 

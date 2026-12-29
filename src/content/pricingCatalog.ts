@@ -2,7 +2,7 @@ import type { SiteLocale } from "@/i18n/locale";
 import { pickLocale } from "@/i18n/locale";
 
 export type PricingSegmentId = "companies" | "nonprofits" | "volunteers";
-export type CapabilityAvailability = "included" | "custom" | "not_included" | "not_applicable" | "unconfirmed";
+export type CapabilityAvailability = "included" | "custom" | "not_included" | "not_applicable";
 export type PricingCtaKind = "demo" | "custom" | "start" | "subscribe";
 
 export type LocalizedText = Record<SiteLocale, string>;
@@ -57,8 +57,8 @@ export const PRICING_PAGE_COPY = {
   compareTitle: t("Compare plans and capabilities", "Compare planos e capacidades"),
   capabilityLabel: t("Capability", "Capacidade"),
   compareBody: t(
-    "The comparison follows the selected audience. Included means the capability is part of the published plan description or verified public product documentation. Custom agreement means it is discussed for that organisation. Unconfirmed items are not presented as entitlements.",
-    "A comparação segue o público selecionado. Incluído significa que a capacidade faz parte da descrição publicada do plano ou da documentação pública verificada do produto. Acordo à medida significa que é definida para essa organização. Os itens por confirmar não são apresentados como direitos incluídos.",
+    "The comparison follows the selected audience. Included means the capability is part of that plan. Custom agreement means it is discussed for that organisation.",
+    "A comparação segue o público selecionado. Incluído significa que a capacidade faz parte desse plano. Acordo à medida significa que é definida para essa organização.",
   ),
   evidenceTitle: t("Real programmes. Real results.", "Programas reais. Resultados reais."),
   evidenceBody: t(
@@ -76,7 +76,6 @@ export const PRICING_PAGE_COPY = {
     custom: t("Custom agreement", "Acordo à medida"),
     not_included: t("Not included", "Não incluído"),
     not_applicable: t("Not applicable", "Não aplicável"),
-    unconfirmed: t("Confirm with our team", "Confirmar com a nossa equipa"),
   } satisfies Record<CapabilityAvailability, LocalizedText>,
 };
 
@@ -137,6 +136,7 @@ export const PRICING_PLANS: Record<PricingSegmentId, PricingPlan[]> = {
       highlights: [
         t("Post volunteer opportunities", "Publicar oportunidades de voluntariado"),
         t("Engage with volunteers", "Envolver voluntários"),
+        t("Volunteer management", "Gestão de voluntariado"),
       ],
       cta: "start",
       ctaLabel: t("Get Started", "Começar"),
@@ -154,6 +154,7 @@ export const PRICING_PLANS: Record<PricingSegmentId, PricingPlan[]> = {
       highlights: [
         t("Impact tracking", "Acompanhamento de impacto"),
         t("Volunteer management", "Gestão de voluntariado"),
+        t("AI-powered impact tools", "Ferramentas de impacto com IA"),
         t("Impact reports", "Relatórios de impacto"),
       ],
       cta: "subscribe",
@@ -191,6 +192,9 @@ export const PRICING_PLANS: Record<PricingSegmentId, PricingPlan[]> = {
       highlights: [
         t("Engagement tracking", "Acompanhamento do envolvimento"),
         t("Activity history", "Histórico de atividade"),
+        t("Impact certificate", "Certificado de impacto"),
+        t("Vote on causes", "Votar em causas"),
+        t("Access to international volunteering", "Acesso a voluntariado internacional"),
       ],
       cta: "subscribe",
       ctaLabel: t("Subscribe", "Subscrever"),
@@ -213,11 +217,6 @@ export const PRICING_COMPARISON: Record<PricingSegmentId, PricingCapabilityGroup
           id: "internal-programmes",
           label: t("Internal impact programmes", "Programas internos de impacto"),
           availability: { "company-basic": "included", "company-custom": "included" },
-        },
-        {
-          id: "multi-location",
-          label: t("Multi-location or group-wide programmes", "Programas em várias localizações ou em todo o grupo"),
-          availability: { "company-basic": "unconfirmed", "company-custom": "custom" },
         },
       ],
     },
@@ -264,7 +263,7 @@ export const PRICING_COMPARISON: Record<PricingSegmentId, PricingCapabilityGroup
         {
           id: "catalogue",
           label: t("Curated partner catalogue and matching workflows", "Catálogo de parceiros e fluxos de matching"),
-          availability: { "company-basic": "unconfirmed", "company-custom": "custom" },
+          availability: { "company-basic": "not_included", "company-custom": "custom" },
         },
       ],
     },
@@ -306,7 +305,7 @@ export const PRICING_COMPARISON: Record<PricingSegmentId, PricingCapabilityGroup
         {
           id: "onboarding",
           label: t("Dedicated onboarding and support", "Integração e apoio dedicados"),
-          availability: { "company-basic": "unconfirmed", "company-custom": "custom" },
+          availability: { "company-basic": "not_included", "company-custom": "custom" },
         },
       ],
     },
@@ -329,7 +328,7 @@ export const PRICING_COMPARISON: Record<PricingSegmentId, PricingCapabilityGroup
         {
           id: "volunteer-management",
           label: t("Volunteer management", "Gestão de voluntariado"),
-          availability: { "nonprofit-basic": "unconfirmed", "nonprofit-pro": "included" },
+          availability: { "nonprofit-basic": "included", "nonprofit-pro": "included" },
         },
       ],
     },
@@ -340,17 +339,17 @@ export const PRICING_COMPARISON: Record<PricingSegmentId, PricingCapabilityGroup
         {
           id: "tracking",
           label: t("Impact tracking", "Acompanhamento de impacto"),
-          availability: { "nonprofit-basic": "unconfirmed", "nonprofit-pro": "included" },
+          availability: { "nonprofit-basic": "not_included", "nonprofit-pro": "included" },
         },
         {
           id: "reports",
           label: t("Impact reports", "Relatórios de impacto"),
-          availability: { "nonprofit-basic": "unconfirmed", "nonprofit-pro": "included" },
+          availability: { "nonprofit-basic": "not_included", "nonprofit-pro": "included" },
         },
         {
           id: "ai-tools",
           label: t("AI-powered impact tools", "Ferramentas de impacto com IA"),
-          availability: { "nonprofit-basic": "unconfirmed", "nonprofit-pro": "unconfirmed" },
+          availability: { "nonprofit-basic": "not_included", "nonprofit-pro": "included" },
         },
       ],
     },
@@ -379,32 +378,27 @@ export const PRICING_COMPARISON: Record<PricingSegmentId, PricingCapabilityGroup
         {
           id: "engagement",
           label: t("Engagement tracking", "Acompanhamento do envolvimento"),
-          availability: { "individual-basic": "unconfirmed", "individual-member": "included" },
+          availability: { "individual-basic": "not_included", "individual-member": "included" },
         },
         {
           id: "history",
           label: t("Activity history", "Histórico de atividade"),
-          availability: { "individual-basic": "unconfirmed", "individual-member": "included" },
+          availability: { "individual-basic": "not_included", "individual-member": "included" },
         },
         {
           id: "certificate",
           label: t("Impact certificate", "Certificado de impacto"),
-          availability: { "individual-basic": "unconfirmed", "individual-member": "unconfirmed" },
+          availability: { "individual-basic": "not_included", "individual-member": "included" },
         },
         {
           id: "voting",
           label: t("Vote on causes", "Votar em causas"),
-          availability: { "individual-basic": "unconfirmed", "individual-member": "unconfirmed" },
-        },
-        {
-          id: "donations",
-          label: t("Donations", "Donativos"),
-          availability: { "individual-basic": "unconfirmed", "individual-member": "unconfirmed" },
+          availability: { "individual-basic": "not_included", "individual-member": "included" },
         },
         {
           id: "international",
           label: t("Access to international volunteering", "Acesso a voluntariado internacional"),
-          availability: { "individual-basic": "unconfirmed", "individual-member": "unconfirmed" },
+          availability: { "individual-basic": "not_included", "individual-member": "included" },
         },
       ],
     },
@@ -422,8 +416,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   {
     question: t("What is included in each plan?", "O que está incluído em cada plano?"),
     answer: t(
-      "Each plan card lists the published capabilities for that audience. The comparison table shows whether a capability is included, available through a custom agreement, not included, not applicable, or still to be confirmed.",
-      "Cada cartão de plano lista as capacidades publicadas para esse público. A tabela de comparação indica se uma capacidade está incluída, disponível através de acordo à medida, não incluída, não aplicável ou ainda por confirmar.",
+      "Each plan card lists the capabilities for that audience. The comparison table shows whether a capability is included, available through a custom agreement, not included, or not applicable.",
+      "Cada cartão de plano lista as capacidades para esse público. A tabela de comparação indica se uma capacidade está incluída, disponível através de acordo à medida, não incluída ou não aplicável.",
     ),
   },
   {
@@ -446,8 +440,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
       "A Coompass pode apoiar organizações com várias localizações?",
     ),
     answer: t(
-      "Published customer work includes group-wide programmes. Whether a multi-location setup belongs in the standard company plan or a custom agreement should be confirmed with our team.",
-      "O trabalho publicado com clientes inclui programas em todo um grupo. Se uma configuração com várias localizações pertence ao plano empresarial padrão ou a um acordo à medida deve ser confirmado com a nossa equipa.",
+      "Published customer work includes group-wide programmes. Book a demo to discuss a multi-location setup for your organisation.",
+      "O trabalho publicado com clientes inclui programas em todo um grupo. Marque uma demonstração para discutir uma configuração com várias localizações para a sua organização.",
     ),
   },
   {
@@ -545,7 +539,6 @@ export function getPricingPageCopy(locale: SiteLocale) {
       custom: localizePricingText(locale, PRICING_PAGE_COPY.availability.custom),
       not_included: localizePricingText(locale, PRICING_PAGE_COPY.availability.not_included),
       not_applicable: localizePricingText(locale, PRICING_PAGE_COPY.availability.not_applicable),
-      unconfirmed: localizePricingText(locale, PRICING_PAGE_COPY.availability.unconfirmed),
     },
   };
 }
