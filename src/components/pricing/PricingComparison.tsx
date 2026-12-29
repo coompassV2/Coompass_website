@@ -1,0 +1,146 @@
+import type { CapabilityAvailability } from "@/content/pricingCatalog";
+
+type ComparisonPlan = {
+  id: string;
+  name: string;
+};
+
+type ComparisonGroup = {
+  id: string;
+  title: string;
+  capabilities: {
+    id: string;
+    label: string;
+    availability: Record<string, CapabilityAvailability>;
+  }[];
+};
+
+type PricingComparisonProps = {
+  title: string;
+  body: string;
+  plans: ComparisonPlan[];
+  groups: ComparisonGroup[];
+  availabilityLabels: Record<CapabilityAvailability, string>;
+  caption: string;
+};
+
+function AvailabilityValue({
+  value,
+  labels,
+}: {
+  value: CapabilityAvailability | undefined;
+  labels: Record<CapabilityAvailability, string>;
+}) {
+  const resolved = value ?? "unconfirmed";
+  return <span>{labels[resolved]}</span>;
+}
+
+export function PricingComparison({
+  title,
+  body,
+  plans,
+  groups,
+  availabilityLabels,
+  caption,
+}: PricingComparisonProps) {
+  return (
+    <section className="bg-[#f7f8f6]">
+      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-12">
+        <h2 className="text-3xl font-light tracking-[-0.02em] text-[#10241f] md:text-4xl">{title}</h2>
+        <p className="mt-4 max-w-3xl text-sm font-light leading-relaxed text-[#10241f]/75 md:text-base">{body}</p>
+
+        <div className="mt-10 hidden overflow-hidden rounded-2xl border border-black/10 bg-white md:block">
+          <table className="w-full border-collapse text-left">
+            <caption className="sr-only">{caption}</caption>
+            <thead>
+              <tr className="border-b border-black/10">
+                <th scope="col" className="px-5 py-4 text-sm font-medium text-[#10241f]">
+                  {caption}
+                </th>
+                {plans.map((plan) => (
+                  <th key={plan.id} scope="col" className="px-5 py-4 text-sm font-medium text-[#10241f]">
+                    {plan.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {groups.map((group) => (
+                <FragmentGroup
+                  key={group.id}
+                  group={group}
+                  plans={plans}
+                  availabilityLabels={availabilityLabels}
+                />
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-8 space-y-6 md:hidden">
+          {groups.map((group) => (
+            <section key={group.id} className="rounded-2xl border border-black/10 bg-white p-4">
+              <h3 className="text-base font-medium text-[#10241f]">{group.title}</h3>
+              <div className="mt-4 space-y-4">
+                {group.capabilities.map((capability) => (
+                  <article key={capability.id} className="border-t border-black/5 pt-4 first:border-t-0 first:pt-0">
+                    <h4 className="text-sm font-medium text-[#10241f]">{capability.label}</h4>
+                    <dl className="mt-3 grid gap-2">
+                      {plans.map((plan) => (
+                        <div key={plan.id} className="flex items-start justify-between gap-3 text-sm">
+                          <dt className="text-[#10241f]/70">{plan.name}</dt>
+                          <dd className="text-right font-medium text-[#10241f]">
+                            <AvailabilityValue
+                              value={capability.availability[plan.id]}
+                              labels={availabilityLabels}
+                            />
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FragmentGroup({
+  group,
+  plans,
+  availabilityLabels,
+}: {
+  group: ComparisonGroup;
+  plans: ComparisonPlan[];
+  availabilityLabels: Record<CapabilityAvailability, string>;
+}) {
+  return (
+    <>
+      <tr className="bg-[#f7f8f6]">
+        <th
+          scope="colgroup"
+          colSpan={plans.length + 1}
+          className="px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#0f5f4d]"
+        >
+          {group.title}
+        </th>
+      </tr>
+      {group.capabilities.map((capability) => (
+        <tr key={capability.id} className="border-t border-black/5">
+          <th scope="row" className="px-5 py-3 text-sm font-normal text-[#10241f]">
+            {capability.label}
+          </th>
+          {plans.map((plan) => (
+            <td key={plan.id} className="px-5 py-3 text-sm text-[#10241f]/80">
+              <AvailabilityValue value={capability.availability[plan.id]} labels={availabilityLabels} />
+            </td>
+          ))}
+        </tr>
+      ))}
+    </>
+  );
+}

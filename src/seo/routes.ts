@@ -89,8 +89,8 @@ export const publicRoutes: PublicRouteSeo[] = [
   ),
   route(
     "/pricing",
-    "Plans & Pricing | Coompass",
-    "Public plans for companies, nonprofits and individuals, with a conversation for company rollouts.",
+    "Pricing for social impact programmes | Coompass",
+    "Compare company, nonprofit and individual plans. Company programmes start at 250€ per month, with custom solutions available after a conversation.",
   ),
   route(
     "/personas/companies",
