@@ -1,29 +1,21 @@
 import { type ComponentType } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import {
-  Activity,
   ArrowUpRight,
   BarChart3,
-  Bell,
   Building2,
-  CheckCircle2,
-  FileText,
-  Factory,
+  GraduationCap,
   Handshake,
   Landmark,
-  Leaf,
-  Link2,
-  Users2,
+  Layers3,
+  LineChart,
   UserCheck,
   Users,
-  Workflow,
 } from "lucide-react";
 import { Header } from "@/components/home/Header";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
-import { Reveal, RevealItem, RevealStagger } from "@/components/motion";
+import { HomeCtaSection } from "@/components/home/HomeCtaSection";
+import { ServicesHeroVisual } from "@/components/services/ServicesHeroVisual";
+import { getPublishedCustomerStories } from "@/content/customerStories";
 import { getServicesCopy } from "@/content/institutionalCopy";
 import { getUiCopy } from "@/content/uiCopy";
 import { useLocale } from "@/hooks/useLocale";
@@ -31,379 +23,330 @@ import { localizePath } from "@/seo/localeRoutes";
 
 const talkToUsUrl = "https://cal.com/coompass/30min";
 
-const orgIcons: ComponentType<{ className?: string }>[] = [Building2, Users, Landmark, Factory];
+const orgIcons: ComponentType<{ className?: string }>[] = [
+  Building2,
+  Users,
+  GraduationCap,
+  Landmark,
+  LineChart,
+];
 const orgImages = [
   "/covers/services-org-companies.png",
   "/covers/services-org-nonprofits.png",
+  "/covers/universities-schools-hero.png",
   "/covers/services-org-municipalities.png",
   "/covers/services-org-stakeholders.png",
 ];
 
-const heroCarouselImages = [
-  "/covers/services-carousel-1.png",
-  "/covers/services-carousel-2.png",
-  "/covers/services-carousel-3.png",
-  "/covers/services-carousel-4.png",
-  "/covers/services-carousel-5.png",
-];
-
-const toolIcons = [Workflow, Users2, FileText, Handshake, BarChart3, Link2, UserCheck, Building2, Factory, Leaf];
+const solutionIcons = [Users, Layers3, BarChart3, Handshake, UserCheck];
+const toolIcons = [Users, Handshake, Layers3, UserCheck, BarChart3, Building2];
 
 export default function Services() {
   const locale = useLocale();
   const services = getServicesCopy(locale);
   const copy = getUiCopy(locale);
+  const stories = getPublishedCustomerStories(locale);
 
   return (
     <div className="min-h-screen bg-white">
       <Header />
 
       <main>
-        <section className="relative overflow-hidden bg-[linear-gradient(115deg,#0b1a3a_0%,#123268_48%,#9bd9b3_100%)] pb-20 pt-32 lg:pt-36">
-          <div className="pointer-events-none absolute inset-0 opacity-20 [background:radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.35),transparent_40%),radial-gradient(circle_at_10%_80%,rgba(255,255,255,0.2),transparent_35%)]" />
-          <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
-            <RevealStagger className="mx-auto max-w-3xl text-center" immediate>
-              <RevealItem>
-                <p className="mb-4 text-sm font-light tracking-[0.12em] text-white/80">{services.eyebrow}</p>
-              </RevealItem>
-              <RevealItem>
-                <h1 className="text-3xl font-light leading-[1.02] tracking-[-0.02em] text-white sm:text-4xl md:text-5xl lg:text-6xl">
-                  {services.title}
-                </h1>
-              </RevealItem>
-              <RevealItem>
-                <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-slate-100 md:text-lg">
-                  {services.body}
-                </p>
-              </RevealItem>
-            </RevealStagger>
-            <div className="relative mx-auto mt-14 w-full max-w-6xl md:mt-16">
-              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0d2148] to-transparent md:w-16" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#3f7f97] to-transparent md:w-16" />
-
-              <div className="overflow-hidden">
-                <motion.div
-                  className="flex w-max gap-4 p-2 md:p-3"
-                  animate={{ x: ["0%", "-50%"] }}
-                  transition={{ duration: 55, repeat: Infinity, ease: "linear" }}
+        <section className="bg-[#10241f] pb-16 pt-28 lg:pb-20">
+          <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:px-12">
+            <div className="max-w-xl">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#93eac1]">{services.eyebrow}</p>
+              <h1 className="mt-4 text-4xl font-light leading-[1.05] tracking-[-0.02em] text-white md:text-5xl lg:text-6xl">
+                {services.title}
+              </h1>
+              <p className="mt-5 max-w-lg text-base font-light leading-relaxed text-white/75 md:text-lg">{services.body}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={talkToUsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-location="services_hero"
+                  data-cta-id="services_hero:book_demo"
+                  className="inline-flex items-center justify-center rounded-full bg-[#93eac1] px-6 py-3 text-sm font-medium text-[#10241f] transition hover:bg-[#7fe0b3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93eac1]"
                 >
-                  {[...heroCarouselImages, ...heroCarouselImages].map((imageSrc, index) => (
-                    <div
-                      key={`${imageSrc}-${index}`}
-                      className="h-[170px] w-[280px] shrink-0 overflow-hidden rounded-xl md:h-[230px] md:w-[390px] lg:h-[270px] lg:w-[460px]"
-                    >
-                      <img
-                        src={imageSrc}
-                        alt={services.carouselAlt}
-                        className="h-full w-full object-cover"
-                        loading={index < heroCarouselImages.length ? "eager" : "lazy"}
-                      />
-                    </div>
-                  ))}
-                </motion.div>
+                  {copy.bookDemo}
+                </a>
+                <a
+                  href="#commercial-solutions"
+                  className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93eac1]"
+                >
+                  {services.exploreSolutions}
+                </a>
               </div>
             </div>
 
+            <ServicesHeroVisual
+              caption={services.visualCaption}
+              flow={services.visualFlow}
+              note={services.visualNote}
+              capabilities={services.heroCapabilities}
+            />
           </div>
         </section>
 
-        <Reveal as="section" className="bg-white py-20 lg:py-24">
+        <section className="bg-[#f7f8f6] py-16 lg:py-20">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
-            <Reveal>
-            <h2 className="text-center text-3xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-4xl">{services.builtFor}</h2>
-            </Reveal>
-            <RevealStagger className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <div className="max-w-3xl">
+              <h2 className="text-3xl font-light tracking-[-0.02em] text-[#10241f] md:text-4xl">{services.builtFor}</h2>
+              <p className="mt-4 text-sm font-light leading-relaxed text-[#10241f]/75 md:text-base">{services.builtForBody}</p>
+            </div>
+            <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {services.orgs.map((item, index) => {
                 const Icon = orgIcons[index];
                 return (
-                  <RevealItem key={item.title}>
-                  <Card
-                    className="flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_22px_45px_-32px_rgba(15,23,42,0.38)]"
-                  >
-                    <div className="h-36 w-full overflow-hidden border-b border-black/10">
+                  <article key={item.title} className="flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white">
+                    <div className="h-40 w-full overflow-hidden border-b border-black/10">
                       <img src={orgImages[index]} alt={item.imageAlt} className="h-full w-full object-cover" loading="lazy" />
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eaf8ef]">
+                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#93eac1]/35">
                         <Icon className="h-5 w-5 text-[#0f5f4d]" />
                       </div>
-                      <h3 className="mt-4 text-xl font-medium text-[#174c43]">{item.title}</h3>
-                      <p className="mt-2 flex-1 text-sm font-light leading-relaxed text-[#174c43]/85">{item.description}</p>
+                      <h3 className="mt-4 text-xl font-medium text-[#10241f]">{item.title}</h3>
+                      <p className="mt-2 flex-1 text-sm font-light leading-relaxed text-[#10241f]/75">{item.description}</p>
                       <Link
                         to={localizePath(item.href, locale)}
-                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#0f5f4d] transition-colors hover:text-[#174c43]"
+                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#0f5f4d] transition-colors hover:text-[#10241f]"
                       >
-                        {services.readMore}
+                        {services.viewAudience}
                         <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
                       </Link>
                     </div>
-                  </Card>
-                  </RevealItem>
+                  </article>
                 );
               })}
-            </RevealStagger>
+            </div>
           </div>
-        </Reveal>
+        </section>
 
-        <Reveal as="section" className="bg-[#f3f4f6] py-20 lg:py-24">
+        <section className="bg-white py-16 lg:py-20">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
-            <div className="mx-auto max-w-4xl text-center">
-              <h2 className="text-4xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-5xl">
-                {services.clarityTitle}
-              </h2>
-              <p className="mx-auto mt-4 max-w-3xl text-sm font-light leading-relaxed text-gray-600 md:text-base">
-                {services.clarityBody}
-              </p>
+            <div className="max-w-3xl">
+              <h2 className="text-3xl font-light tracking-[-0.02em] text-[#10241f] md:text-4xl">{services.clarityTitle}</h2>
+              <p className="mt-4 text-sm font-light leading-relaxed text-[#10241f]/75 md:text-base">{services.clarityBody}</p>
             </div>
 
             <div className="mt-10 space-y-5">
-              <Card className="relative overflow-hidden rounded-2xl border border-black/10 bg-white p-5 shadow-[0_20px_40px_-30px_rgba(15,23,42,0.3)] md:p-6">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(ellipse_at_top_right,rgba(59,130,246,0.14),transparent_48%),radial-gradient(ellipse_at_bottom_left,rgba(15,95,77,0.11),transparent_52%)]"
-                />
-                <div className="grid gap-5 lg:grid-cols-[1.35fr_2fr]">
-                  <div className="relative z-10">
-                    <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">{services.movementsTitle}</h3>
-                    <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-gray-600">
-                      {services.movementsBody}
-                    </p>
+              <article className="overflow-hidden rounded-2xl border border-black/10 bg-[#f7f8f6] p-5 md:p-6">
+                <div className="grid gap-6 lg:grid-cols-[1.2fr_1.8fr] lg:items-center">
+                  <div>
+                    <h3 className="text-2xl font-light tracking-[-0.02em] text-[#10241f] md:text-3xl">{services.movementsTitle}</h3>
+                    <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-[#10241f]/75">{services.movementsBody}</p>
                   </div>
-                  <div className="relative z-10 overflow-hidden rounded-xl border border-black/10 bg-[#f8fafc] p-4">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,rgba(148,163,184,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.16)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,rgba(0,0,0,0.95)_45%,rgba(0,0,0,0)_100%)]"
-                    />
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-[28px] font-medium tracking-[-0.02em] text-[#1f2937]">{services.recentActivity}</h4>
-                      <Activity className="h-5 w-5 text-gray-500" />
+                  <div className="rounded-xl border border-black/10 bg-white p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <h4 className="text-sm font-medium text-[#10241f]">{services.recentActivity}</h4>
+                      <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#0f5f4d]">
+                        {services.illustrativeLabel}
+                      </span>
                     </div>
-                    <ul className="mt-4 space-y-3">
+                    <ul className="mt-4 space-y-2">
                       {services.recentItems.map((item) => (
-                        <li key={item} className="relative z-10 flex items-center justify-between rounded-lg border border-black/10 bg-white px-3 py-2">
-                          <span className="text-sm text-gray-700">{item}</span>
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        <li key={item} className="rounded-lg border border-black/10 bg-[#f7f8f6] px-3 py-2 text-sm text-[#10241f]">
+                          {item}
                         </li>
                       ))}
                     </ul>
                   </div>
                 </div>
-              </Card>
+              </article>
 
               <div className="grid gap-5 lg:grid-cols-2">
-                <Card className="rounded-2xl border border-black/10 bg-white p-4 shadow-[0_20px_40px_-30px_rgba(15,23,42,0.3)] md:p-5">
-                  <div className="grid gap-4 sm:grid-cols-[170px_minmax(0,1fr)] sm:items-start">
-                    <div className="overflow-hidden rounded-xl border border-black/10">
-                      <img
-                        src="/covers/services-support-collab.png"
-                        alt={services.supportAlt}
-                        className="h-40 w-full object-cover sm:h-full"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">{services.supportTitle}</h3>
-                      <p className="mt-4 text-sm font-light leading-relaxed text-gray-600">
-                        {services.supportBody}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-
-                <Card className="relative overflow-hidden rounded-2xl border border-transparent bg-[linear-gradient(130deg,rgba(141,124,246,1)_0%,rgba(79,70,229,1)_68%,rgba(59,130,246,1)_100%)] p-5 text-white shadow-[0_24px_48px_-28px_rgba(79,70,229,0.75)]">
-                  <div className="pointer-events-none absolute -bottom-6 -right-6 z-0 w-[62%] overflow-hidden rounded-xl border border-white/20 bg-white/10 opacity-35 shadow-[0_16px_30px_-22px_rgba(2,6,23,0.85)]">
+                <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
+                  <div className="grid gap-0 sm:grid-cols-[180px_minmax(0,1fr)]">
                     <img
-                      src="/covers/services-dashboard-preview.png"
-                      alt=""
-                      className="h-full w-full object-cover blur-[1.5px]"
+                      src="/covers/services-support-collab.png"
+                      alt={services.supportAlt}
+                      className="h-44 w-full object-cover sm:h-full"
                       loading="lazy"
-                      aria-hidden="true"
                     />
+                    <div className="p-5 md:p-6">
+                      <h3 className="text-2xl font-light tracking-[-0.02em] text-[#10241f] md:text-3xl">{services.supportTitle}</h3>
+                      <p className="mt-4 text-sm font-light leading-relaxed text-[#10241f]/75">{services.supportBody}</p>
+                    </div>
                   </div>
-                  <div className="relative z-10 max-w-sm">
-                    <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl">{services.workflowsTitle}</h3>
-                    <p className="mt-4 text-sm font-light leading-relaxed text-blue-100">
-                      {services.workflowsBody}
+                </article>
+
+                <article className="rounded-2xl bg-[#10241f] p-5 text-white md:p-6">
+                  <h3 className="text-2xl font-light tracking-[-0.02em] md:text-3xl">{services.workflowsTitle}</h3>
+                  <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-white/75">{services.workflowsBody}</p>
+                  <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3">
+                    <p className="px-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#93eac1]">
+                      {services.illustrativeLabel}
                     </p>
+                    <ul className="mt-2 space-y-2">
+                      {services.workflowItems.map((item) => (
+                        <li key={item} className="rounded-lg bg-white/5 px-3 py-2 text-sm text-white/90">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="relative z-10 mt-5 rounded-xl border border-white/20 bg-white/15 p-3 backdrop-blur-sm">
-                    {[
-                      { label: services.workflowItems[0], icon: CheckCircle2 },
-                      { label: services.workflowItems[1], icon: UserCheck },
-                      { label: services.workflowItems[2], icon: BarChart3 },
-                      { label: services.workflowItems[3], icon: FileText },
-                    ].map(({ label, icon: Icon }) => (
-                      <div key={label} className="flex items-center justify-between py-2 text-sm">
-                        <span>{label}</span>
-                        <Icon className="h-4 w-4 text-white" />
+                </article>
+              </div>
+
+              <article className="overflow-hidden rounded-2xl border border-black/10 bg-[#f7f8f6] p-5 md:p-6">
+                <div className="grid gap-6 lg:grid-cols-[1.2fr_1.8fr] lg:items-center">
+                  <div>
+                    <h3 className="text-2xl font-light tracking-[-0.02em] text-[#10241f] md:text-3xl">{services.informedTitle}</h3>
+                    <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-[#10241f]/75">{services.informedBody}</p>
+                  </div>
+                  <div className="rounded-xl border border-black/10 bg-white p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <h4 className="text-sm font-medium text-[#10241f]">{services.activityRecords}</h4>
+                      <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#0f5f4d]">
+                        {services.illustrativeLabel}
+                      </span>
+                    </div>
+                    <ul className="mt-4 space-y-2">
+                      {services.notificationItems.map((item) => (
+                        <li key={item} className="flex items-center justify-between gap-3 rounded-lg border border-black/10 px-3 py-2 text-sm text-[#10241f]">
+                          <span>{item}</span>
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f5f4d]" aria-hidden />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <div className="grid gap-5 lg:grid-cols-2">
+                <article className="rounded-2xl bg-[#0f5f4d] p-5 text-white md:p-6">
+                  <h3 className="max-w-sm text-2xl font-light tracking-[-0.02em] md:text-3xl">{services.reportingTitle}</h3>
+                  <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-white/80">{services.reportingBody}</p>
+                  <div className="mt-5 grid gap-2 rounded-xl border border-white/15 bg-white/10 p-3">
+                    <p className="px-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#93eac1]">
+                      {services.illustrativeLabel}
+                    </p>
+                    {services.reportingItems.map((item) => (
+                      <div key={item} className="rounded-lg bg-white/5 px-3 py-2 text-sm">
+                        {item}
                       </div>
                     ))}
                   </div>
-                  <div className="pointer-events-none absolute -right-8 -top-12 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
-                </Card>
-              </div>
+                </article>
 
-              <Card className="relative overflow-hidden rounded-2xl border border-black/10 bg-white p-5 shadow-[0_20px_40px_-30px_rgba(15,23,42,0.3)] md:p-6">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(ellipse_at_top_right,rgba(59,130,246,0.14),transparent_48%),radial-gradient(ellipse_at_bottom_left,rgba(15,95,77,0.11),transparent_52%)]"
-                />
-                <div className="grid gap-5 lg:grid-cols-[1.35fr_2fr]">
-                  <div className="relative z-10">
-                    <h3 className="text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">{services.informedTitle}</h3>
-                    <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-gray-600">
-                      {services.informedBody}
-                    </p>
-                  </div>
-                  <div className="relative z-10 overflow-hidden rounded-xl border border-black/10 bg-[#f8fafc] p-4">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,rgba(148,163,184,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.16)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,rgba(0,0,0,0.95)_45%,rgba(0,0,0,0)_100%)]"
-                    />
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-[28px] font-medium tracking-[-0.02em] text-[#1f2937]">{services.notifications}</h4>
-                      <Bell className="h-5 w-5 text-gray-500" />
-                    </div>
-                    <ul className="mt-4 space-y-3">
-                      {services.notificationItems.map((item) => (
-                        <li key={item} className="relative z-10 flex items-center justify-between rounded-lg border border-black/10 bg-white px-3 py-2">
-                          <span className="text-sm text-gray-700">{item}</span>
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#3b82f6]" />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Card>
-
-              <div className="grid gap-5 lg:grid-cols-2">
-                <Card className="relative overflow-hidden rounded-2xl border border-transparent bg-[linear-gradient(130deg,#5f7cf8_0%,#3b82f6_45%,#0f5f4d_100%)] p-5 text-white shadow-[0_24px_48px_-28px_rgba(37,99,235,0.7)]">
-                  <h3 className="relative z-10 max-w-sm text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl">{services.reportingTitle}</h3>
-                  <p className="relative z-10 mt-4 max-w-md text-sm font-light leading-relaxed text-blue-100">
-                    {services.reportingBody}
-                  </p>
-                  <div className="relative z-10 mt-5 grid gap-2 rounded-xl border border-white/20 bg-white/15 p-3 backdrop-blur-sm">
-                    <div className="flex items-center justify-between text-sm">
-                      <span>{services.reportingItems[0]}</span>
-                      <BarChart3 className="h-4 w-4" />
-                    </div>
-                    <div className="flex items-center justify-between text-sm">
-                      <span>{services.reportingItems[1]}</span>
-                      <Handshake className="h-4 w-4" />
-                    </div>
-                    <div className="flex items-center justify-between text-sm">
-                      <span>{services.reportingItems[2]}</span>
-                      <Users2 className="h-4 w-4" />
-                    </div>
-                    <div className="flex items-center justify-between text-sm">
-                      <span>{services.reportingItems[3]}</span>
-                      <Workflow className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="pointer-events-none absolute -bottom-3 right-3 w-[55%] rounded-xl border border-white/20 bg-white/20 p-4 blur-[2px]">
-                    <div className="space-y-2">
-                      <div className="h-2 w-4/5 rounded bg-white/70" />
-                      <div className="h-2 w-3/5 rounded bg-white/60" />
-                      <div className="h-2 w-2/3 rounded bg-white/50" />
-                    </div>
-                  </div>
-                </Card>
-
-                <Card className="relative overflow-hidden rounded-2xl border border-black/10 bg-white p-5 shadow-[0_20px_40px_-30px_rgba(15,23,42,0.3)]">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(ellipse_at_top_right,rgba(59,130,246,0.14),transparent_48%),radial-gradient(ellipse_at_bottom_left,rgba(15,95,77,0.11),transparent_52%)]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-50 [background-image:linear-gradient(to_right,rgba(148,163,184,0.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.14)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,rgba(0,0,0,0.95)_42%,rgba(0,0,0,0)_100%)]"
-                  />
-                  <h3 className="relative z-10 max-w-sm text-2xl font-light leading-[1.04] tracking-[-0.02em] sm:text-3xl lg:text-4xl text-[#1f2937]">{services.toolsTitle}</h3>
-                  <p className="relative z-10 mt-4 max-w-md text-sm font-light leading-relaxed text-gray-600">
-                    {services.toolsBody}
-                  </p>
-                  <div className="relative z-10 mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+                <article className="rounded-2xl border border-black/10 bg-white p-5 md:p-6">
+                  <h3 className="max-w-sm text-2xl font-light tracking-[-0.02em] text-[#10241f] md:text-3xl">{services.toolsTitle}</h3>
+                  <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-[#10241f]/75">{services.toolsBody}</p>
+                  <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {services.toolLabels.map((label, index) => {
                       const Icon = toolIcons[index];
                       return (
-                      <div key={label} className="rounded-lg border border-gray-200 bg-gray-50 p-2 text-center">
-                        <Icon className="mx-auto h-4 w-4 text-[#0f5f4d]" />
-                        <p className="mt-1 text-[11px] font-medium text-gray-600">{label}</p>
-                      </div>
+                        <div key={label} className="rounded-lg border border-black/10 bg-[#f7f8f6] p-3 text-center">
+                          <Icon className="mx-auto h-4 w-4 text-[#0f5f4d]" />
+                          <p className="mt-2 text-xs font-medium text-[#10241f]">{label}</p>
+                        </div>
                       );
                     })}
                   </div>
-                </Card>
+                </article>
               </div>
             </div>
           </div>
-        </Reveal>
+        </section>
 
-        <Reveal as="section" className="bg-white py-16">
+        <section id="commercial-solutions" className="scroll-mt-28 bg-[#f7f8f6] py-16 lg:py-20">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
-            <h2 className="text-3xl font-light tracking-[-0.02em] text-[#111827] md:text-4xl">{services.commercialTitle}</h2>
-            <p className="mt-4 max-w-3xl text-sm font-light leading-relaxed text-gray-600 md:text-base">
-              {services.commercialBody}
-            </p>
-            <ul className="mt-6 grid gap-3 md:grid-cols-2">
-              {services.commercialLinks.map((link) => (
-                <li key={link.href}>
-                  <Link to={localizePath(link.href, locale)} className="text-[#0f5f4d] underline-offset-4 hover:underline">
-                    {link.label}
+            <div className="max-w-3xl">
+              <h2 className="text-3xl font-light tracking-[-0.02em] text-[#10241f] md:text-4xl">{services.commercialTitle}</h2>
+              <p className="mt-4 text-sm font-light leading-relaxed text-[#10241f]/75 md:text-base">{services.commercialBody}</p>
+            </div>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {services.commercialLinks.map((link, index) => {
+                const Icon = solutionIcons[index];
+                return (
+                  <Link
+                    key={link.href}
+                    to={localizePath(link.href, locale)}
+                    className="flex h-full flex-col rounded-2xl border border-black/10 bg-white p-5 transition hover:border-[#0f5f4d]/30"
+                  >
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#93eac1]/35">
+                      <Icon className="h-5 w-5 text-[#0f5f4d]" />
+                    </div>
+                    <h3 className="mt-4 text-lg font-medium text-[#10241f]">{link.label}</h3>
+                    <p className="mt-2 flex-1 text-sm font-light leading-relaxed text-[#10241f]/75">{link.body}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#0f5f4d]">
+                      {services.viewSolution}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden />
+                    </span>
                   </Link>
-                </li>
-              ))}
-            </ul>
+                );
+              })}
+            </div>
           </div>
-        </Reveal>
+        </section>
 
-        <Reveal as="section" className="bg-[linear-gradient(180deg,#f5fbf7_0%,#ffffff_100%)] py-20 lg:py-24">
-          <div className="mx-auto grid w-full max-w-7xl gap-10 px-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:px-12">
+        <section className="bg-white py-16 lg:py-20">
+          <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:px-12">
             <div>
-              <h2 className="text-4xl font-light leading-tight tracking-[-0.02em] text-[#111827] md:text-5xl">{services.whyTitle}</h2>
-              <div className="mt-6 space-y-6 text-base font-light leading-relaxed text-gray-700 md:text-lg">
+              <h2 className="text-3xl font-light tracking-[-0.02em] text-[#10241f] md:text-4xl">{services.whyTitle}</h2>
+              <div className="mt-6 space-y-5 text-base font-light leading-relaxed text-[#10241f]/80">
                 {services.whyParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
             </div>
-            <Card className="rounded-2xl border border-[#0f5f4d]/20 bg-white p-6 shadow-[0_22px_44px_-28px_rgba(15,95,77,0.4)]">
-              <div className="grid grid-cols-1 gap-3">
-                {services.pills.map((pill, index) => (
-                  <div
-                    key={pill}
-                    className={cn(
-                      "rounded-xl border px-4 py-3 text-sm font-medium",
-                      index % 2 === 0
-                        ? "border-[#0f5f4d]/20 bg-[#eaf8ef] text-[#174c43]"
-                        : "border-slate-200 bg-slate-50 text-slate-700"
-                    )}
-                  >
+            <div className="rounded-2xl border border-black/10 bg-[#f7f8f6] p-5">
+              <div className="grid gap-3">
+                {services.pills.map((pill) => (
+                  <div key={pill} className="rounded-xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-[#10241f]">
                     {pill}
                   </div>
                 ))}
               </div>
-            </Card>
-          </div>
-        </Reveal>
-
-        <Reveal as="section" className="bg-[#0b1a3a] py-20 lg:py-24">
-          <div className="mx-auto w-full max-w-5xl px-8 text-center lg:px-12">
-            <h2 className="text-4xl font-light leading-tight tracking-[-0.02em] text-white md:text-5xl">
-              {services.ctaTitle}
-            </h2>
-            <p className="mx-auto mt-6 max-w-3xl text-base font-light leading-relaxed text-slate-200 md:text-lg">
-              {services.ctaBody}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button asChild size="lg" className="rounded-full bg-sky-500 px-8 text-white hover:bg-sky-600">
-                <a href={talkToUsUrl} target="_blank" rel="noopener noreferrer">
-                  {copy.bookDemo}
-                </a>
-              </Button>
             </div>
           </div>
-        </Reveal>
+        </section>
+
+        {stories.length > 0 ? (
+          <section className="bg-[#f7f8f6] py-16 lg:py-20">
+            <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
+              <div className="max-w-3xl">
+                <h2 className="text-3xl font-light tracking-[-0.02em] text-[#10241f] md:text-4xl">{services.evidenceTitle}</h2>
+                <p className="mt-4 text-sm font-light leading-relaxed text-[#10241f]/75 md:text-base">{services.evidenceBody}</p>
+              </div>
+              <div className="mt-8 grid gap-4 md:grid-cols-3">
+                {stories.map((story) => (
+                  <Link
+                    key={story.slug}
+                    to={localizePath(story.path, locale)}
+                    className="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-[#0f5f4d]/30"
+                  >
+                    <p className="text-sm font-medium text-[#10241f]">{story.displayName}</p>
+                    {story.headline ? (
+                      <p className="mt-2 text-sm font-light leading-relaxed text-[#10241f]/75">{story.headline}</p>
+                    ) : null}
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#0f5f4d]">
+                      {copy.viewStory}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+              <Link
+                to={localizePath("/customer-stories", locale)}
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#0f5f4d] hover:text-[#10241f]"
+              >
+                {services.storiesCta}
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+          </section>
+        ) : null}
+
+        <HomeCtaSection
+          title={services.ctaTitle}
+          description={services.ctaBody}
+          buttonText={copy.bookDemo}
+          ctaLocation="services_cta"
+          ctaId="services_cta:book_demo"
+        />
       </main>
     </div>
   );
