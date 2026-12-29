@@ -76,6 +76,7 @@
     "src/content/institutionalCopy.ts",
     "src/content/pricingCatalog.ts",
     "src/components/pricing/PricingOfferCard.tsx",
+    "src/components/pricing/PricingAudienceTabs.tsx",
     "src/components/pricing/PricingComparison.tsx",
     "src/components/pricing/PricingEvidence.tsx",
     "src/components/pricing/PricingFaq.tsx",
