@@ -10,7 +10,8 @@ export const PT_ROUTE_SEO: Record<string, { title: string; description: string }
   },
   "/pt/servicos": {
     title: "Plataforma de gestão de impacto social | Coompass",
-    description: "Estruture, execute e reporte programas de impacto social com uma plataforma operacional.",
+    description:
+      "Gira voluntariado, envolvimento dos colaboradores, parcerias e registos de impacto numa plataforma de gestão de impacto social.",
   },
   "/pt/precos": {
     title: "Preços para programas de impacto social | Coompass",

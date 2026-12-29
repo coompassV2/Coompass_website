@@ -149,6 +149,7 @@
     "src/pages/Pricing.tsx",
     "src/pages/PrivacyPolicy.tsx",
     "src/pages/Services.tsx",
+    "src/components/services/ServicesHeroVisual.tsx",
     "src/pages/TermsConditions.tsx",
     "src/pages/personas/CompaniesPersona.tsx",
     "src/pages/personas/InvestorsStakeholdersPersona.tsx",

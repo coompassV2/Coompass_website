@@ -85,7 +85,7 @@ export const publicRoutes: PublicRouteSeo[] = [
   route(
     "/services",
     "Social Impact Management Platform | Coompass",
-    "Structure, run and report social impact programs with one operating platform.",
+    "Manage volunteering, employee engagement, partnerships and impact records in one social impact management platform.",
   ),
   route(
     "/pricing",
