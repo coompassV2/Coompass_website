@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Header } from "@/components/home/Header";
 import { HomeCtaSection } from "@/components/home/HomeCtaSection";
 import { TrustLogosSection } from "@/components/home/TrustLogosSection";
+import { PricingAudienceTabs } from "@/components/pricing/PricingAudienceTabs";
 import { PricingComparison } from "@/components/pricing/PricingComparison";
 import { PricingEvidence } from "@/components/pricing/PricingEvidence";
 import { PricingFaq } from "@/components/pricing/PricingFaq";
@@ -16,7 +17,6 @@ import {
 } from "@/content/pricingCatalog";
 import { getUiCopy } from "@/content/uiCopy";
 import { useLocale } from "@/hooks/useLocale";
-import { cn } from "@/lib/utils";
 
 export default function Pricing() {
   const locale = useLocale();
@@ -31,6 +31,22 @@ export default function Pricing() {
     { id: "nonprofits", label: copy.nonprofits },
     { id: "volunteers", label: copy.individuals },
   ];
+
+  const selectSegment = (segment: PricingSegmentId) => {
+    if (segment === selectedSegment) return;
+    setSelectedSegment(segment);
+    trackEvent("pricing_segment_select", { pricing_segment: segment });
+  };
+
+  const audienceTabs = (tone: "dark" | "light") => (
+    <PricingAudienceTabs
+      segments={segments}
+      selectedSegment={selectedSegment}
+      label={copy.audienceLabel}
+      tone={tone}
+      onSelect={selectSegment}
+    />
+  );
 
   return (
     <div className="min-h-screen bg-white">
@@ -48,49 +64,7 @@ export default function Pricing() {
               </p>
             </div>
 
-            <div className="mt-8 flex justify-center">
-              <div
-                className="inline-flex max-w-full flex-wrap justify-center rounded-full border border-white/15 bg-white/5 p-1"
-                role="tablist"
-                aria-label={copy.audienceLabel}
-                onKeyDown={(event) => {
-                  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-                  event.preventDefault();
-                  const index = segments.findIndex((segment) => segment.id === selectedSegment);
-                  const delta = event.key === "ArrowRight" ? 1 : -1;
-                  const next = segments[(index + delta + segments.length) % segments.length];
-                  if (!next || next.id === selectedSegment) return;
-                  setSelectedSegment(next.id);
-                  trackEvent("pricing_segment_select", { pricing_segment: next.id });
-                  const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>("[role='tab']");
-                  buttons[segments.findIndex((segment) => segment.id === next.id)]?.focus();
-                }}
-              >
-                {segments.map((segment) => {
-                  const selected = selectedSegment === segment.id;
-                  return (
-                    <button
-                      key={segment.id}
-                      type="button"
-                      role="tab"
-                      tabIndex={selected ? 0 : -1}
-                      aria-selected={selected}
-                      className={cn(
-                        "rounded-full px-4 py-2 text-sm font-light tracking-[0.01em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93eac1] sm:px-5",
-                        selected ? "bg-[#93eac1] text-[#10241f]" : "text-white/80 hover:text-white",
-                      )}
-                      onClick={() => {
-                        if (segment.id === selectedSegment) return;
-                        setSelectedSegment(segment.id);
-                        trackEvent("pricing_segment_select", { pricing_segment: segment.id });
-                      }}
-                    >
-                      {segment.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <div className="mt-8 flex justify-center">{audienceTabs("dark")}</div>
 
             {selectedSegment !== "companies" ? (
               <div className="mt-3 flex justify-center">
@@ -130,6 +104,7 @@ export default function Pricing() {
           groups={comparison}
           availabilityLabels={copy.availability}
           caption={copy.capabilityLabel}
+          renderAudienceControl={() => audienceTabs("light")}
         />
 
         <PricingEvidence title={copy.evidenceTitle} body={copy.evidenceBody} />
